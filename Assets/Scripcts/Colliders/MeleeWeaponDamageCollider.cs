@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class MeleeWeaponDamageCollider : DamageCollider
 {
+    [Header("Damage Weapon Class")]
+    public int weaponClass = -1;
+
     [Header("Attacking Character")]
     public CharacterManager characterCasuingDamage;
 

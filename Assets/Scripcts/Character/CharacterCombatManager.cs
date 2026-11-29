@@ -29,6 +29,8 @@ public class CharacterCombatManager : NetworkBehaviour
     public bool canBlock = true;
     public bool canBeBackstabbed = true;
 
+    public virtual bool CanBeBackstabbed => canBeBackstabbed;
+
     [Header("Critical Attack")]
     [SerializeField] Transform riposteReceiverTransform;
     [SerializeField] Transform backstabReceiverTransform;
@@ -99,7 +101,7 @@ public class CharacterCombatManager : NetworkBehaviour
                 }
 
                 // Backstab
-                if (targetCharacter.characterCombatManager.canBeBackstabbed)
+                if (targetCharacter.characterCombatManager.CanBeBackstabbed)
                 {
                     if ((targetViewAngle >= 145 && targetViewAngle <= 180) || (targetViewAngle >= -180 && targetViewAngle <= -140))
                     {
@@ -275,6 +277,11 @@ public class CharacterCombatManager : NetworkBehaviour
     public virtual void CloseAllDamageColliders()
     {
 
+    }
+
+    public virtual bool CanPlayInterruptAnimation()
+    {
+        return true;
     }
 
     public virtual void DestoryAllAttemptedActions()

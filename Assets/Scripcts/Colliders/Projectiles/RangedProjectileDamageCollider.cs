@@ -116,6 +116,8 @@ public class RangedProjectileDamageCollider : DamageCollider
 
         damageEffect.contactPoint = contactPoint;
 
+        damageEffect.angleHitFrom = Vector3.SignedAngle(transform.forward, damageTarget.transform.forward, Vector3.up);
+
         if (characterShootingProjectile.IsOwner)
         {
             // 只有攻击者的客户端才会处理伤害效果，其他客户端通过网络同步伤害结果
@@ -123,7 +125,7 @@ public class RangedProjectileDamageCollider : DamageCollider
             damageTarget.characterNetworkManager.NotifyTheServerOfCharacterDamageServerRpc(
                 damageTarget.NetworkObjectId, characterShootingProjectile.NetworkObjectId,
                 damageEffect.physicalDamage, damageEffect.magicalDamage, damageEffect.fireDamage, damageEffect.holyDamage, damageEffect.lightningDamage,
-                damageEffect.angleHitFrom, damageEffect.poiseDamage, damageEffect.contactPoint.x, damageEffect.contactPoint.y, damageEffect.contactPoint.z);
+                damageEffect.angleHitFrom, damageEffect.poiseDamage, damageEffect.contactPoint.x, damageEffect.contactPoint.y, damageEffect.contactPoint.z, (int)WeaponClass.Bow);
         }
     }
 

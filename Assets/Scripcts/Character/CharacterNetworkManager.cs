@@ -281,11 +281,12 @@ public class CharacterNetworkManager : NetworkBehaviour
         float poiseDamage,
         float contactPointX,
         float contactPointY,
-        float contactPointZ)
+        float contactPointZ,
+        int weaponClass = -1)
     {
         if (IsServer)
         {
-            NotifyTheServerOfCharacterDamageClientRpc(damageCharacterID, charcterCausingDamageID, physicalDamage, magicalDamage, fireDamage, holyDamage, lightningDamage, angleHitFrom, poiseDamage, contactPointX, contactPointY, contactPointZ);
+            NotifyTheServerOfCharacterDamageClientRpc(damageCharacterID, charcterCausingDamageID, physicalDamage, magicalDamage, fireDamage, holyDamage, lightningDamage, angleHitFrom, poiseDamage, contactPointX, contactPointY, contactPointZ, weaponClass);
         }
     }
 
@@ -302,9 +303,10 @@ public class CharacterNetworkManager : NetworkBehaviour
         float poiseDamage,
         float contactPointX,
         float contactPointY,
-        float contactPointZ)
+        float contactPointZ,
+        int weaponClass = -1)
     {
-        ProcessCharacterDamageFromServer(damageCharacterID, charcterCausingDamageID, physicalDamage, magicalDamage, fireDamage, holyDamage, lightningDamage, angleHitFrom, poiseDamage, contactPointX, contactPointY, contactPointZ);
+        ProcessCharacterDamageFromServer(damageCharacterID, charcterCausingDamageID, physicalDamage, magicalDamage, fireDamage, holyDamage, lightningDamage, angleHitFrom, poiseDamage, contactPointX, contactPointY, contactPointZ, weaponClass);
     }
 
     public void ProcessCharacterDamageFromServer(
@@ -319,7 +321,8 @@ public class CharacterNetworkManager : NetworkBehaviour
         float poiseDamage,
         float contactPointX,
         float contactPointY,
-        float contactPointZ)
+        float contactPointZ,
+        int weaponClass = -1)
     {
         CharacterManager damageCharacter = NetworkManager.SpawnManager.SpawnedObjects[damageCharacterID].GetComponent<CharacterManager>();
         CharacterManager characterCausingDamage = NetworkManager.SpawnManager.SpawnedObjects[charcterCausingDamageID].GetComponent<CharacterManager>();
@@ -334,6 +337,8 @@ public class CharacterNetworkManager : NetworkBehaviour
         damageEffect.poiseDamage = poiseDamage;
         damageEffect.angleHitFrom = angleHitFrom;
         damageEffect.contactPoint = new Vector3(contactPointX, contactPointY, contactPointZ);
+
+        damageEffect.weaponClass = weaponClass;
 
         damageCharacter.characterEffectsManager.ProcessInstantEffect(damageEffect);
     }

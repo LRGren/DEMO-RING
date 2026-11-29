@@ -158,5 +158,10 @@ public class CharacterAnimatorManager : MonoBehaviour
     }
 
     //Animation Event Calls
+    public virtual string ResolveStaggerAnimation(
+    string directionalState, int hitWeaponClass)
+    {
+        return directionalState;
+    }
 
 }

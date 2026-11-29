@@ -41,6 +41,9 @@ public class PursueTargetState : AIState
         aiCharacterManager.navMeshAgent.CalculatePath(aiCharacterManager.aiCharacterCombatManager.currentTarget.transform.position, navMeshPath);
         aiCharacterManager.navMeshAgent.SetPath(navMeshPath);
 
+        //如果现在距离是Far，且目标距离大于Far，则需要提高速度
+
+
         return this;
     }
 }

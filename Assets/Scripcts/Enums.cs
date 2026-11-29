@@ -202,3 +202,11 @@ public enum PlayerAtrribute
     Faith,
     Arcane
 }
+
+public enum DistanceType
+{
+    PointBlank,
+    Near,
+    Mid,
+    Far,
+}

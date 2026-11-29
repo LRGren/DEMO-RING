@@ -16,6 +16,8 @@ public class WeaponManager : MonoBehaviour
         if (meleeWeaponDamageCollider == null)
             return;
 
+        meleeWeaponDamageCollider.weaponClass = (int)weaponItem.weaponClass;
+
         meleeWeaponDamageCollider.characterCasuingDamage = characterWeildingDamage;
         meleeWeaponDamageCollider.physicalDamage = weaponItem.physicalDamage;
         meleeWeaponDamageCollider.magicalDamage = weaponItem.magicalDamage;

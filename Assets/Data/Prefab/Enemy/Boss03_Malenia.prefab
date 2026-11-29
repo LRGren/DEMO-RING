@@ -121,8 +121,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 84
-  dragForce: 0.54
+  stiffnessForce: 68
+  dragForce: 0.51
   springForce: {x: -0, y: -1.3, z: -0.78}
   windInfluence: 1
   pivotNode: {fileID: 6842042368178262803}
@@ -241,7 +241,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 122
+  stiffnessForce: 115
   dragForce: 0.56
   springForce: {x: -0, y: -1.3, z: -0.78}
   windInfluence: 1
@@ -316,22 +316,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 148
-  dragForce: 0.64
+  stiffnessForce: 175
+  dragForce: 0.98
   springForce: {x: -0, y: -1.75, z: -0}
-  windInfluence: 1
+  windInfluence: 0
   pivotNode: {fileID: 7289535943392962453}
   angularStiffness: 90
   yAngleLimits:
     active: 1
-    min: -45
-    max: 45
+    min: -38
+    max: 38
   zAngleLimits:
     active: 1
-    min: -45
-    max: 45
+    min: -38
+    max: 38
   lengthLimitTargets: []
-  radius: 0.026
+  radius: 0.032
   sphereColliders: []
   capsuleColliders:
   - {fileID: 6334509440926417989}
@@ -531,8 +531,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 84
-  dragForce: 0.54
+  stiffnessForce: 68
+  dragForce: 0.51
   springForce: {x: -0, y: -1.3, z: -0.78}
   windInfluence: 1
   pivotNode: {fileID: 5936438264936898081}
@@ -607,22 +607,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 200
-  dragForce: 0.64
+  stiffnessForce: 235
+  dragForce: 0.98
   springForce: {x: -0, y: -1.75, z: -0}
-  windInfluence: 1
+  windInfluence: 0
   pivotNode: {fileID: 6188850971648793263}
   angularStiffness: 90
   yAngleLimits:
     active: 1
-    min: -39
-    max: 39
+    min: -31
+    max: 31
   zAngleLimits:
     active: 1
-    min: -39
-    max: 39
+    min: -31
+    max: 31
   lengthLimitTargets: []
-  radius: 0.026
+  radius: 0.032
   sphereColliders: []
   capsuleColliders:
   - {fileID: 6334509440926417989}
@@ -676,22 +676,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 148
-  dragForce: 0.64
+  stiffnessForce: 175
+  dragForce: 0.98
   springForce: {x: -0, y: -1.75, z: -0}
-  windInfluence: 1
+  windInfluence: 0
   pivotNode: {fileID: 4106159255031927685}
   angularStiffness: 90
   yAngleLimits:
     active: 1
-    min: -45
-    max: 45
+    min: -38
+    max: 38
   zAngleLimits:
     active: 1
-    min: -45
-    max: 45
+    min: -38
+    max: 38
   lengthLimitTargets: []
-  radius: 0.026
+  radius: 0.032
   sphereColliders: []
   capsuleColliders:
   - {fileID: 6334509440926417989}
@@ -789,22 +789,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 148
-  dragForce: 0.64
+  stiffnessForce: 175
+  dragForce: 0.98
   springForce: {x: -0, y: -1.75, z: -0}
-  windInfluence: 1
+  windInfluence: 0
   pivotNode: {fileID: 339704873259757026}
   angularStiffness: 90
   yAngleLimits:
     active: 1
-    min: -45
-    max: 45
+    min: -38
+    max: 38
   zAngleLimits:
     active: 1
-    min: -45
-    max: 45
+    min: -38
+    max: 38
   lengthLimitTargets: []
-  radius: 0.026
+  radius: 0.032
   sphereColliders: []
   capsuleColliders:
   - {fileID: 6334509440926417989}
@@ -1014,22 +1014,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 200
-  dragForce: 0.64
+  stiffnessForce: 235
+  dragForce: 0.98
   springForce: {x: -0, y: -1.75, z: -0}
-  windInfluence: 1
+  windInfluence: 0
   pivotNode: {fileID: 2768294216727935324}
   angularStiffness: 90
   yAngleLimits:
     active: 1
-    min: -39
-    max: 39
+    min: -31
+    max: 31
   zAngleLimits:
     active: 1
-    min: -39
-    max: 39
+    min: -31
+    max: 31
   lengthLimitTargets: []
-  radius: 0.026
+  radius: 0.032
   sphereColliders: []
   capsuleColliders:
   - {fileID: 6334509440926417989}
@@ -1678,7 +1678,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 122
+  stiffnessForce: 115
   dragForce: 0.56
   springForce: {x: -0, y: -1.3, z: -0.78}
   windInfluence: 1
@@ -2111,22 +2111,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 200
-  dragForce: 0.64
+  stiffnessForce: 235
+  dragForce: 0.98
   springForce: {x: -0, y: -1.75, z: -0}
-  windInfluence: 1
+  windInfluence: 0
   pivotNode: {fileID: 8363152572628915916}
   angularStiffness: 90
   yAngleLimits:
     active: 1
-    min: -39
-    max: 39
+    min: -31
+    max: 31
   zAngleLimits:
     active: 1
-    min: -39
-    max: 39
+    min: -31
+    max: 31
   lengthLimitTargets: []
-  radius: 0.026
+  radius: 0.032
   sphereColliders: []
   capsuleColliders:
   - {fileID: 6334509440926417989}
@@ -2518,7 +2518,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4067055195360602977}
   m_Father: {fileID: 9164718539365207881}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3357730625936914892
@@ -2589,7 +2590,6 @@ GameObject:
   - component: {fileID: 10399693318297095}
   - component: {fileID: 8719757477914813834}
   - component: {fileID: 5053119395929565532}
-  - component: {fileID: 5460487759498022089}
   - component: {fileID: 8453815643625844864}
   - component: {fileID: 3679994168122117659}
   - component: {fileID: 8982258508351795880}
@@ -2599,9 +2599,10 @@ GameObject:
   - component: {fileID: 1233225204940292075}
   - component: {fileID: 1061296782873835042}
   - component: {fileID: 8696944777385259027}
-  - component: {fileID: 3759607644839723377}
   - component: {fileID: 1838794424453242227}
   - component: {fileID: 6455569224412714693}
+  - component: {fileID: -1905695557924885609}
+  - component: {fileID: 9200491161975789362}
   - component: {fileID: 1778686534250682890}
   m_Layer: 6
   m_Name: Boss03_Malenia
@@ -2648,7 +2649,7 @@ Animator:
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: e6d41c08a3a94cb4e838e6938bd443eb, type: 3}
   m_Controller: {fileID: 9100000, guid: fae94a5a023a4b54d948819002bf4a68, type: 2}
-  m_CullingMode: 1
+  m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 1
   m_LinearVelocityBlending: 0
@@ -2753,28 +2754,6 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
---- !u!114 &5460487759498022089
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3480635486226872556}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fe572f8fed575244934a0d194d600d1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  applyRootMotion: 0
-  hit_Forward_Medium_01: Hit_Forward_Medium_01
-  hit_Back_Medium_01: Hit_Back_Medium_01
-  hit_Left_Medium_01: Hit_Left_Medium_01
-  hit_Right_Medium_01: Hit_Right_Medium_01
-  hasPingHitAnimation: 0
-  hit_Forward_Ping_01: Hit_Forward_Ping_01
-  hit_Back_Ping_01: Hit_Back_Ping_01
-  hit_Left_Ping_01: Hit_Left_Ping_01
-  hit_Right_Ping_01: Hit_Right_Ping_01
 --- !u!114 &8453815643625844864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2844,7 +2823,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7d2efb8ea5842b48be8bf121e854090, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  staminaRegenerationAmount: 10
+  staminaRegenerationAmount: 21
   staminaRegenerationDelay: 0.5
   blockingPhysicalAbsorption: 0
   blockingMagicalAbsorption: 0
@@ -2852,18 +2831,18 @@ MonoBehaviour:
   blockingLightningAbsorption: 0
   blockingHolyAbsorption: 0
   blockingStaminaAbsorption: 0
-  armorPhysicalDamageAbsorption: 0
-  armorMagicDamageAbsorption: 0
+  armorPhysicalDamageAbsorption: 10
+  armorMagicDamageAbsorption: 20
   armorFireDamageAbsorption: 0
-  armorLightningDamageAbsorption: 0
-  armorHolyDamageAbsorption: 0
+  armorLightningDamageAbsorption: 20
+  armorHolyDamageAbsorption: 40
   armorImmunity: 0
   armorRobustness: 0
   armorFocus: 0
   armorVitality: 0
   totalPoiseDamage: 0
   offensivePoiseBonus: 0
-  basePoiseDefense: 85
+  basePoiseDefense: 0
   defaultPoiseResetTimer: 4
   poiseResetTimer: 0
 --- !u!143 &6501493891298833481
@@ -3194,22 +3173,22 @@ MonoBehaviour:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 0
+    m_InternalValue: 101
   maxStamina:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 0
+    m_InternalValue: 101
   currentHealth:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 2100
+    m_InternalValue: 18473
   maxHealth:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 2100
+    m_InternalValue: 18473
   currentFocusPoints:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -3220,48 +3199,6 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
---- !u!114 &3759607644839723377
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3480635486226872556}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a4d15f5a2893aa4081edfd92de5233d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
-  currentTarget: {fileID: 0}
-  previousPoiseDamageTaken: 0
-  lastAttackAnimation: 
-  currentAttackType: 0
-  lockOnTransform: {fileID: 6820720698402259878}
-  canPerformRollingAttack: 0
-  canPerformBackstepAttack: 0
-  canPerformJumpAttack: 0
-  canBlock: 0
-  canBeBackstabbed: 0
-  riposteReceiverTransform: {fileID: 6240010697746502798}
-  backstabReceiverTransform: {fileID: 0}
-  criticalAttackMaxDistance: 1.5
-  pendingCriticalAttackDamage: 0
-  actionRecoveryTimer: 0
-  enablePivot: 0
-  distanceFromTarget: 0
-  viewableAngle: 0
-  targetDirection: {x: 0, y: 0, z: 0}
-  detectionRadius: 15
-  minimumFOV: -35
-  maximumFOV: 35
-  attackRotationSpeed: 240
-  maxStance: 110
-  currentStance: 110
-  stanceRegenRationPerSecond: 15
-  ignoreStanceBreak: 0
-  stanceRegenerationTimer: 15
-  defaultTimeUntilStanceRegenerationBegins: 15
 --- !u!114 &1838794424453242227
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3303,6 +3240,82 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dropItemChance: 50
   lootItems: []
+--- !u!114 &-1905695557924885609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3480635486226872556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a732b852a347a042b84eabd7d18cb44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AIMaleniaCharacterAnimatorManager
+  applyRootMotion: 0
+  hit_Forward_Medium_01: Hit_Forward_Medium_01
+  hit_Back_Medium_01: Hit_Back_Medium_01
+  hit_Left_Medium_01: Hit_Left_Medium_01
+  hit_Right_Medium_01: Hit_Right_Medium_01
+  hasPingHitAnimation: 0
+  hit_Forward_Ping_01: Hit_Forward_Ping_01
+  hit_Back_Ping_01: Hit_Back_Ping_01
+  hit_Left_Ping_01: Hit_Left_Ping_01
+  hit_Right_Ping_01: Hit_Right_Ping_01
+--- !u!114 &9200491161975789362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3480635486226872556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa2a4202a462a7b4db186857f955c8f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AIMaleniaCharacterCombatManager
+  ShowTopMostFoldoutHeaderGroup: 1
+  currentTarget: {fileID: 0}
+  previousPoiseDamageTaken: 0
+  lastAttackAnimation: 
+  currentAttackType: 0
+  lockOnTransform: {fileID: 6820720698402259878}
+  canPerformRollingAttack: 0
+  canPerformBackstepAttack: 0
+  canPerformJumpAttack: 0
+  canBlock: 0
+  canBeBackstabbed: 0
+  riposteReceiverTransform: {fileID: 6240010697746502798}
+  backstabReceiverTransform: {fileID: 0}
+  criticalAttackMaxDistance: 0.7
+  pendingCriticalAttackDamage: 0
+  actionRecoveryTimer: 0
+  enablePivot: 1
+  distanceFromTarget: 0
+  viewableAngle: 0
+  targetDirection: {x: 0, y: 0, z: 0}
+  detectionRadius: 15
+  minimumFOV: -35
+  maximumFOV: 35
+  attackRotationSpeed: 180
+  maxStance: 90
+  currentStance: 90
+  stanceRegenRationPerSecond: 15
+  ignoreStanceBreak: 0
+  stanceRegenerationTimer: 15
+  defaultTimeUntilStanceRegenerationBegins: 15
+  currentDistanceBand: 3
+  range: 0.3
+  pointBlankDistance: 1.5
+  nearDistance: 3
+  midDistance: 6
+  swordDamageCollider: {fileID: 6060877121488676188}
+  canCombo: 0
+  attackInterrupted: 0
+  canInterruptAttack: 0
+  baseDamage: 50
+  basePoiseDamage: 25
+  attack01Modifier: 1
 --- !u!114 &1778686534250682890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3312,9 +3325,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 3480635486226872556}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26a2988ee08188a42816bafea469936b, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b37be72d07be2a489f9309cdfbd466a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::AIMaleniaCharacterManager
   ShowTopMostFoldoutHeaderGroup: 1
   isDead:
     UpdateTraits:
@@ -3325,28 +3338,28 @@ MonoBehaviour:
   characterNetworkManager: {fileID: 8696944777385259027}
   animator: {fileID: 10399693318297095}
   characterEffectsManager: {fileID: 8453815643625844864}
-  characterAnimatorManager: {fileID: 5460487759498022089}
+  characterAnimatorManager: {fileID: -1905695557924885609}
   characterStatsManager: {fileID: 62077065180215212}
-  characterCombatManager: {fileID: 3759607644839723377}
+  characterCombatManager: {fileID: 9200491161975789362}
   characterSoundFXManager: {fileID: 1838794424453242227}
   characterLocomotionManager: {fileID: 8982258508351795880}
   characterUIManager: {fileID: 1061296782873835042}
   characterGroup: 1
   isPerformingAction: 0
-  characterName: "\u739B\u83B2\u59AE\u4E9A"
-  aiCharacterCombatManager: {fileID: 3759607644839723377}
+  characterName: Malenia
+  aiCharacterCombatManager: {fileID: 9200491161975789362}
   aiCharacterNetworkManager: {fileID: 8696944777385259027}
   aiCharacterLocomotionManager: {fileID: 8982258508351795880}
   aiCharacterInventoryManager: {fileID: 6455569224412714693}
-  goldDropAmount: 500
-  goldDropRandomRange: 100
+  goldDropAmount: 480000
+  goldDropRandomRange: 0
   currentState: {fileID: 0}
   navMeshAgent: {fileID: 4165050796516130450}
   idle: {fileID: 11400000, guid: 3950407832589bd48b426df82db3ef51, type: 2}
-  pursueTarget: {fileID: 11400000, guid: a606fa0846a483d498a6d07a9cfb1bb8, type: 2}
-  combatStance: {fileID: 11400000, guid: 1b7532807a294af4bbd1a1d1fdaf5453, type: 2}
-  attack: {fileID: 11400000, guid: e7411df54f0034f47afafb7629dbb28d, type: 2}
-  bossID: Boss_Malenia
+  pursueTarget: {fileID: 11400000, guid: f700ab25d77a92e47ac97c5be99f9a6d, type: 2}
+  combatStance: {fileID: 11400000, guid: e2610b5f05aa4a749bd4e64a8cd5e22f, type: 2}
+  attack: {fileID: 11400000, guid: 93d8d88a71d730e488c10e4cb6fceeb3, type: 2}
+  bossID: Boss_003
   bossIntroMusic: {fileID: 8300000, guid: 3ad8df087fc8b8d4d87460c304619e62, type: 3}
   bossLoopMusic: {fileID: 8300000, guid: 67033a6ace935ee4e8d913fdf9711235, type: 3}
   fogWalls: []
@@ -3365,12 +3378,13 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
-  sleepAnimation: malenia_main_idle_01
-  awakenAnimation: malenia_main_idle_01
+  sleepAnimation: Idle
+  awakenAnimation: Awaken_01
   phaseShiftHealthThresholdPercent: 0
-  phaseChangeAnimation: PhaseChange_01
+  phaseChangeAnimation: 
   phaseTwoCombatStance: {fileID: 0}
   bossSleepState: {fileID: 11400000, guid: 5dd90b7230018bc4ba6c86fcfc005787, type: 2}
+  maleniaCombatManager: {fileID: 0}
 --- !u!1 &3556964087933476508
 GameObject:
   m_ObjectHideFlags: 0
@@ -3628,22 +3642,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 200
-  dragForce: 0.64
+  stiffnessForce: 235
+  dragForce: 0.98
   springForce: {x: -0, y: -1.75, z: -0}
-  windInfluence: 1
+  windInfluence: 0
   pivotNode: {fileID: 4718293746324556973}
   angularStiffness: 90
   yAngleLimits:
     active: 1
-    min: -39
-    max: 39
+    min: -31
+    max: 31
   zAngleLimits:
     active: 1
-    min: -39
-    max: 39
+    min: -31
+    max: 31
   lengthLimitTargets: []
-  radius: 0.026
+  radius: 0.032
   sphereColliders: []
   capsuleColliders:
   - {fileID: 6334509440926417989}
@@ -3698,8 +3712,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 84
-  dragForce: 0.54
+  stiffnessForce: 68
+  dragForce: 0.51
   springForce: {x: -0, y: -1.3, z: -0.78}
   windInfluence: 1
   pivotNode: {fileID: 3544237330137978433}
@@ -3804,22 +3818,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 148
-  dragForce: 0.64
+  stiffnessForce: 175
+  dragForce: 0.98
   springForce: {x: -0, y: -1.75, z: -0}
-  windInfluence: 1
+  windInfluence: 0
   pivotNode: {fileID: 5306189164595952}
   angularStiffness: 90
   yAngleLimits:
     active: 1
-    min: -45
-    max: 45
+    min: -38
+    max: 38
   zAngleLimits:
     active: 1
-    min: -45
-    max: 45
+    min: -38
+    max: 38
   lengthLimitTargets: []
-  radius: 0.026
+  radius: 0.032
   sphereColliders: []
   capsuleColliders:
   - {fileID: 6334509440926417989}
@@ -3874,8 +3888,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 68
-  dragForce: 0.52
+  stiffnessForce: 46
+  dragForce: 0.48
   springForce: {x: -0, y: -1.3, z: -0.78}
   windInfluence: 1
   pivotNode: {fileID: 5505618609881746898}
@@ -4231,8 +4245,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 84
-  dragForce: 0.54
+  stiffnessForce: 68
+  dragForce: 0.51
   springForce: {x: -0, y: -1.3, z: -0.78}
   windInfluence: 1
   pivotNode: {fileID: 4815292850094519930}
@@ -4350,22 +4364,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 148
-  dragForce: 0.64
+  stiffnessForce: 175
+  dragForce: 0.98
   springForce: {x: -0, y: -1.75, z: -0}
-  windInfluence: 1
+  windInfluence: 0
   pivotNode: {fileID: 3765364517545309094}
   angularStiffness: 90
   yAngleLimits:
     active: 1
-    min: -45
-    max: 45
+    min: -38
+    max: 38
   zAngleLimits:
     active: 1
-    min: -45
-    max: 45
+    min: -38
+    max: 38
   lengthLimitTargets: []
-  radius: 0.026
+  radius: 0.032
   sphereColliders: []
   capsuleColliders:
   - {fileID: 6334509440926417989}
@@ -4618,8 +4632,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 68
-  dragForce: 0.52
+  stiffnessForce: 46
+  dragForce: 0.48
   springForce: {x: -0, y: -1.3, z: -0.78}
   windInfluence: 1
   pivotNode: {fileID: 3473718273321102321}
@@ -4693,22 +4707,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 148
-  dragForce: 0.64
+  stiffnessForce: 175
+  dragForce: 0.98
   springForce: {x: -0, y: -1.75, z: -0}
-  windInfluence: 1
+  windInfluence: 0
   pivotNode: {fileID: 895102080332669776}
   angularStiffness: 90
   yAngleLimits:
     active: 1
-    min: -45
-    max: 45
+    min: -38
+    max: 38
   zAngleLimits:
     active: 1
-    min: -45
-    max: 45
+    min: -38
+    max: 38
   lengthLimitTargets: []
-  radius: 0.026
+  radius: 0.032
   sphereColliders: []
   capsuleColliders:
   - {fileID: 6334509440926417989}
@@ -4763,22 +4777,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 200
-  dragForce: 0.64
+  stiffnessForce: 235
+  dragForce: 0.98
   springForce: {x: -0, y: -1.75, z: -0}
-  windInfluence: 1
+  windInfluence: 0
   pivotNode: {fileID: 5633216056449107444}
   angularStiffness: 90
   yAngleLimits:
     active: 1
-    min: -39
-    max: 39
+    min: -31
+    max: 31
   zAngleLimits:
     active: 1
-    min: -39
-    max: 39
+    min: -31
+    max: 31
   lengthLimitTargets: []
-  radius: 0.026
+  radius: 0.032
   sphereColliders: []
   capsuleColliders:
   - {fileID: 6334509440926417989}
@@ -5055,22 +5069,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 200
-  dragForce: 0.64
+  stiffnessForce: 235
+  dragForce: 0.98
   springForce: {x: -0, y: -1.75, z: -0}
-  windInfluence: 1
+  windInfluence: 0
   pivotNode: {fileID: 5243210962595035992}
   angularStiffness: 90
   yAngleLimits:
     active: 1
-    min: -39
-    max: 39
+    min: -31
+    max: 31
   zAngleLimits:
     active: 1
-    min: -39
-    max: 39
+    min: -31
+    max: 31
   lengthLimitTargets: []
-  radius: 0.026
+  radius: 0.032
   sphereColliders: []
   capsuleColliders:
   - {fileID: 6334509440926417989}
@@ -5182,7 +5196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 122
+  stiffnessForce: 115
   dragForce: 0.56
   springForce: {x: -0, y: -1.3, z: -0.78}
   windInfluence: 1
@@ -5669,22 +5683,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 148
-  dragForce: 0.64
+  stiffnessForce: 175
+  dragForce: 0.98
   springForce: {x: -0, y: -1.75, z: -0}
-  windInfluence: 1
+  windInfluence: 0
   pivotNode: {fileID: 6955121631493007048}
   angularStiffness: 90
   yAngleLimits:
     active: 1
-    min: -45
-    max: 45
+    min: -38
+    max: 38
   zAngleLimits:
     active: 1
-    min: -45
-    max: 45
+    min: -38
+    max: 38
   lengthLimitTargets: []
-  radius: 0.026
+  radius: 0.032
   sphereColliders: []
   capsuleColliders:
   - {fileID: 6334509440926417989}
@@ -6031,22 +6045,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 200
-  dragForce: 0.64
+  stiffnessForce: 235
+  dragForce: 0.98
   springForce: {x: -0, y: -1.75, z: -0}
-  windInfluence: 1
+  windInfluence: 0
   pivotNode: {fileID: 67266312596165590}
   angularStiffness: 90
   yAngleLimits:
     active: 1
-    min: -39
-    max: 39
+    min: -31
+    max: 31
   zAngleLimits:
     active: 1
-    min: -39
-    max: 39
+    min: -31
+    max: 31
   lengthLimitTargets: []
-  radius: 0.026
+  radius: 0.032
   sphereColliders: []
   capsuleColliders:
   - {fileID: 6334509440926417989}
@@ -6087,6 +6101,38 @@ Transform:
   - {fileID: 7159131770113710640}
   m_Father: {fileID: 4237107941987638185}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6135172072227248111
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4067055195360602977}
+  m_Layer: 6
+  m_Name: Pivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4067055195360602977
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6135172072227248111}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.09684148, y: 0.7333841, z: 0.6719817, w: 0.03478657}
+  m_LocalPosition: {x: 0.033, y: 0.187, z: 0.002}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 9044732761549621067}
+  m_Father: {fileID: 1185917951942865884}
+  m_LocalEulerAnglesHint: {x: 258.21, y: -62.463013, z: -112.48001}
 --- !u!1 &6177597636626979456
 GameObject:
   m_ObjectHideFlags: 0
@@ -6325,22 +6371,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 200
-  dragForce: 0.64
+  stiffnessForce: 235
+  dragForce: 0.98
   springForce: {x: -0, y: -1.75, z: -0}
-  windInfluence: 1
+  windInfluence: 0
   pivotNode: {fileID: 1296921663291194478}
   angularStiffness: 90
   yAngleLimits:
     active: 1
-    min: -39
-    max: 39
+    min: -31
+    max: 31
   zAngleLimits:
     active: 1
-    min: -39
-    max: 39
+    min: -31
+    max: 31
   lengthLimitTargets: []
-  radius: 0.026
+  radius: 0.032
   sphereColliders: []
   capsuleColliders:
   - {fileID: 6334509440926417989}
@@ -7193,7 +7239,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 122
+  stiffnessForce: 115
   dragForce: 0.56
   springForce: {x: -0, y: -1.3, z: -0.78}
   windInfluence: 1
@@ -7313,7 +7359,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 122
+  stiffnessForce: 115
   dragForce: 0.56
   springForce: {x: -0, y: -1.3, z: -0.78}
   windInfluence: 1
@@ -7446,8 +7492,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 84
-  dragForce: 0.54
+  stiffnessForce: 68
+  dragForce: 0.51
   springForce: {x: -0, y: -1.3, z: -0.78}
   windInfluence: 1
   pivotNode: {fileID: 7122959533822988629}
@@ -7765,8 +7811,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 68
-  dragForce: 0.52
+  stiffnessForce: 46
+  dragForce: 0.48
   springForce: {x: -0, y: -1.3, z: -0.78}
   windInfluence: 1
   pivotNode: {fileID: 5236698464495527634}
@@ -8811,6 +8857,143 @@ MonoBehaviour:
   - {fileID: 8866255008087482803}
   - {fileID: 8007283345045176139}
   panelColliders: []
+--- !u!1 &9047779425617400415
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9044732761549621067}
+  - component: {fileID: 9070517325502387261}
+  - component: {fileID: 9063044499982994599}
+  - component: {fileID: 8408648845180830830}
+  - component: {fileID: 6060877121488676188}
+  m_Layer: 10
+  m_Name: SM_Wep_Sword_Large_01
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9044732761549621067
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9047779425617400415}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.00000008661298, y: 0.00000006705521, z: -0.08914387, w: 0.99601877}
+  m_LocalPosition: {x: 0.019, y: 0.009, z: -0.039}
+  m_LocalScale: {x: 1, y: 2, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4067055195360602977}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -10.229}
+--- !u!33 &9070517325502387261
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9047779425617400415}
+  m_Mesh: {fileID: 4300000, guid: 8c62a730971cc934c88a622c7237487c, type: 3}
+--- !u!23 &9063044499982994599
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9047779425617400415}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: ea128b040f8b0af4c9d2de400aaff30a, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!136 &8408648845180830830
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9047779425617400415}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 2
+  m_Radius: 0.8
+  m_Height: 1.7
+  m_Direction: 1
+  m_Center: {x: 0.00001649286, y: 0.58, z: 0.0096237715}
+--- !u!114 &6060877121488676188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9047779425617400415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83e4a7b9f1f0ab24a8d92ab51ef68f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BOSS03DamageCollider
+  damageCollider: {fileID: 8408648845180830830}
+  physicalDamage: 0
+  magicalDamage: 0
+  fireDamage: 0
+  lightningDamage: 0
+  holyDamage: 0
+  poiseDamage: 0
+  contactPoint: {x: 0, y: 0, z: 0}
+  characterDamaged: []
+  bossCharacter: {fileID: 1778686534250682890}
 --- !u!1 &9048900220167751672
 GameObject:
   m_ObjectHideFlags: 0
@@ -9019,22 +9202,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 148
-  dragForce: 0.64
+  stiffnessForce: 175
+  dragForce: 0.98
   springForce: {x: -0, y: -1.75, z: -0}
-  windInfluence: 1
+  windInfluence: 0
   pivotNode: {fileID: 2195064961731291314}
   angularStiffness: 90
   yAngleLimits:
     active: 1
-    min: -45
-    max: 45
+    min: -38
+    max: 38
   zAngleLimits:
     active: 1
-    min: -45
-    max: 45
+    min: -38
+    max: 38
   lengthLimitTargets: []
-  radius: 0.026
+  radius: 0.032
   sphereColliders: []
   capsuleColliders:
   - {fileID: 6334509440926417989}
@@ -9132,8 +9315,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 68
-  dragForce: 0.52
+  stiffnessForce: 46
+  dragForce: 0.48
   springForce: {x: -0, y: -1.3, z: -0.78}
   windInfluence: 1
   pivotNode: {fileID: 7528820980684092811}
@@ -9251,8 +9434,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03118221f4bfcd74ba0ad8075da02411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBone
-  stiffnessForce: 68
-  dragForce: 0.52
+  stiffnessForce: 46
+  dragForce: 0.48
   springForce: {x: -0, y: -1.3, z: -0.78}
   windInfluence: 1
   pivotNode: {fileID: 7317222890586895475}

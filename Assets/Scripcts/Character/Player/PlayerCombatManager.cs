@@ -116,7 +116,7 @@ public class PlayerCombatManager : CharacterCombatManager
         if (targetCharacter == null)
             return;
 
-        if (!targetCharacter.characterCombatManager.canBeBackstabbed)
+        if (!targetCharacter.characterCombatManager.CanBeBackstabbed)
             return;
 
         if (targetCharacter.characterNetworkManager.isBeingRiposted.Value)

@@ -6,7 +6,6 @@ public class AIBOSS02CharacterCombatManager : AICharacterCombatManager
 {
     AIBOSS02CharacterManager aiBOSS02CharacterManager;
 
-
     [Header("BOSS02 Damage Colliders")]
     [SerializeField] private BOSS02DamageCollider swordDamageCollider;
     [SerializeField] private BOSS02DamageCollider shieldDamageCollider;

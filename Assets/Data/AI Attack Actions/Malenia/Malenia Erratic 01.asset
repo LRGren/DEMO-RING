@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a56e0df9add54ca4a8200523268c58e1, type: 3}
+  m_Name: Malenia Erratic 01
+  m_EditorClassIdentifier: 
+  actionAnimation: Malenia_Erratic_01
+  comboAction: {fileID: 11400000, guid: 7040ea1306914f4db7272ba052320a76, type: 2}
+  isParryableAttack: 1
+  attackType: 0
+  attackWeight: 50
+  attackRecoveryTime: 0.5
+  maximumAttackAngle: 80
+  minimumAttackAngle: -80
+  maximumAttackDistance: 5
+  minimumAttackDistance: 0

@@ -8,6 +8,9 @@ public class TakeDamageEffect : InstantCharacterEffect
     [Header("Character Causing Damage")]
     public CharacterManager characterCausingDamage;
 
+    [Header("Damage Weapon Class")]
+    public int weaponClass = -1;
+
     [Header("Damage")]
     public float physicalDamage = 0;
     public float magicalDamage = 0;
@@ -162,6 +165,11 @@ public class TakeDamageEffect : InstantCharacterEffect
         //失衡
         if (poiseIsBroken)
         {
+            if (!character.characterCombatManager.CanPlayInterruptAnimation())
+            {
+                return;
+            }
+
             if (angleHitFrom >= -180 && angleHitFrom <= -145 || angleHitFrom >= 145 && angleHitFrom <= 180)
             {
                 // front
@@ -182,44 +190,37 @@ public class TakeDamageEffect : InstantCharacterEffect
                 // right
                 damageAnimation = character.characterAnimatorManager.hit_Right_Medium_01;
             }
-        }
-        else
-        {
-            if (angleHitFrom >= -180 && angleHitFrom <= -145 || angleHitFrom >= 145 && angleHitFrom <= 180)
-            {
-                // front
-                damageAnimation = character.characterAnimatorManager.hit_Forward_Ping_01;
-            }
-            else if (angleHitFrom >= -45 && angleHitFrom <= 45)
-            {
-                // back
-                damageAnimation = character.characterAnimatorManager.hit_Back_Ping_01;
-            }
-            else if (angleHitFrom >= -144 && angleHitFrom < -45)
-            {
-                // left
-                damageAnimation = character.characterAnimatorManager.hit_Left_Ping_01;
-            }
-            else if (angleHitFrom > 45 && angleHitFrom <= 144)
-            {
-                // right
-                damageAnimation = character.characterAnimatorManager.hit_Right_Ping_01;
-            }
-        }
 
+            var animatorManager = character.characterAnimatorManager;
+            string state = animatorManager.ResolveStaggerAnimation(
+                damageAnimation, weaponClass);
 
-        if (poiseIsBroken)
-        {
-            character.characterAnimatorManager.PlayerTargetActionAnimation(damageAnimation, true);
+            animatorManager.PlayerTargetActionAnimation(state, true);
             character.characterCombatManager.DestoryAllAttemptedActions();
+            return;
         }
-        else
-        {
-            if (!character.characterAnimatorManager.hasPingHitAnimation)
-                return;
 
-            character.characterAnimatorManager.PlayerTargetActionAnimation(damageAnimation, false, false, true, true);
+        if (!character.characterAnimatorManager.hasPingHitAnimation)
+            return;
+
+        if (angleHitFrom >= -180 && angleHitFrom <= -145 || angleHitFrom >= 145 && angleHitFrom <= 180)
+        {
+            damageAnimation = character.characterAnimatorManager.hit_Forward_Ping_01;
         }
+        else if (angleHitFrom >= -45 && angleHitFrom <= 45)
+        {
+            damageAnimation = character.characterAnimatorManager.hit_Back_Ping_01;
+        }
+        else if (angleHitFrom >= -144 && angleHitFrom < -45)
+        {
+            damageAnimation = character.characterAnimatorManager.hit_Left_Ping_01;
+        }
+        else if (angleHitFrom > 45 && angleHitFrom <= 144)
+        {
+            damageAnimation = character.characterAnimatorManager.hit_Right_Ping_01;
+        }
+
+        character.characterAnimatorManager.PlayerTargetActionAnimation(damageAnimation, false, false, true, true);
     }
 
 }

@@ -20324,6 +20324,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fog Wall Interactable
       objectReference: {fileID: 0}
+    - target: {fileID: 5564331562722237262, guid: 8ffc36b6e163bbc4b9adcfcfd1c52094,
+        type: 3}
+      propertyPath: bossID
+      value: Boss_003
+      objectReference: {fileID: 0}
     - target: {fileID: 7697029196688679569, guid: 8ffc36b6e163bbc4b9adcfcfd1c52094,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -102970,7 +102975,7 @@ PrefabInstance:
         type: 3}
       propertyPath: aiCharacterPrefab
       value: 
-      objectReference: {fileID: 6199065445168199212, guid: 66a6a37749801be4abe842620805c85e,
+      objectReference: {fileID: 3480635486226872556, guid: 7a9f6572979ffae40b6f6483e76a8755,
         type: 3}
     - target: {fileID: 7515229964025963088, guid: 59111e24c971ab84e821b00de23f81f5,
         type: 3}
@@ -109694,6 +109699,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7827209784482979216, guid: 06298f66882f5ff499134441f30a145d,
+        type: 3}
+      propertyPath: bossID
+      value: Boss_003
       objectReference: {fileID: 0}
     - target: {fileID: 8785938330231604039, guid: 06298f66882f5ff499134441f30a145d,
         type: 3}
