@@ -15,8 +15,17 @@ MonoBehaviour:
   aiCharacterAttacks:
   - {fileID: 11400000, guid: 8ab93948df174d9e93f45f8f4a412b4a, type: 2}
   - {fileID: 11400000, guid: 81a11ed9ff284ce4a020c5787e845f01, type: 2}
+  - {fileID: 11400000, guid: f1b7fa0ca82e7c54a8bb8ed994fdeedc, type: 2}
+  - {fileID: 11400000, guid: e93a767f94b26dc4da096f4b5c0a7dd2, type: 2}
+  - {fileID: 11400000, guid: e018ca0e32c2f3140a0c9315257b3ae7, type: 2}
   canPerformCombo: 0
   chanceToPerformCombo: 25
   maximumEngagementDistance: 7
   midLungeAttackAction: {fileID: 11400000, guid: 357765ad63619b849a54df6bf5c31ac6,
+    type: 2}
+  sideEvadeLeftAttackAction: {fileID: 11400000, guid: 09a1a2b8a993e1447b5b64d81f19ea29,
+    type: 2}
+  sideEvadeRightAttackAction: {fileID: 11400000, guid: 8e9a704b91ae4ca409124bfa88a3478d,
+    type: 2}
+  dashForwardAttackAction: {fileID: 11400000, guid: e018ca0e32c2f3140a0c9315257b3ae7,
     type: 2}

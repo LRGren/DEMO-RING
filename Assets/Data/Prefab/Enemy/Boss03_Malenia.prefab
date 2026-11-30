@@ -936,6 +936,84 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 625e9c3b94e3dc64ea82f6e29062b3d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBonePivot
+--- !u!1 &1533443422567927088
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6421860891706380983}
+  - component: {fileID: 8345838211341775224}
+  - component: {fileID: 7411616565305060831}
+  m_Layer: 10
+  m_Name: RightFootDamageCollider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6421860891706380983
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1533443422567927088}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8320846285117936895}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &8345838211341775224
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1533443422567927088}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 2
+  m_Radius: 0.3
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7411616565305060831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1533443422567927088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83e4a7b9f1f0ab24a8d92ab51ef68f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BOSS03DamageCollider
+  damageCollider: {fileID: 8345838211341775224}
+  physicalDamage: 0
+  magicalDamage: 0
+  fireDamage: 0
+  lightningDamage: 0
+  holyDamage: 0
+  poiseDamage: 0
+  contactPoint: {x: 0, y: 0, z: 0}
+  characterDamaged: []
+  bossCharacter: {fileID: 0}
 --- !u!1 &1562358423711429787
 GameObject:
   m_ObjectHideFlags: 0
@@ -1475,6 +1553,7 @@ Transform:
   m_Children:
   - {fileID: 7710879639301103390}
   - {fileID: 6323502489169578899}
+  - {fileID: 6421860891706380983}
   m_Father: {fileID: 4055869357084382979}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &3908297833882872997
@@ -2636,6 +2715,7 @@ Transform:
   - {fileID: 6960964304697637192}
   - {fileID: 6063366698895574484}
   - {fileID: 6240010697746502798}
+  - {fileID: 8487084589586752770}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &10399693318297095
@@ -3310,12 +3390,23 @@ MonoBehaviour:
   nearDistance: 3
   midDistance: 6
   swordDamageCollider: {fileID: 6060877121488676188}
+  kick01DamageCollider: {fileID: 7411616565305060831}
+  kick02DamageCollider: {fileID: 6889695116740032855}
+  bodyDamageCollider: {fileID: 5240846752451366232}
+  aerialFlurry_01_DamageCollider: {fileID: 0}
+  aerialFlurry_02_DamageCollider: {fileID: 0}
+  aerialFlurry_03_DamageCollider: {fileID: 0}
   canCombo: 0
   attackInterrupted: 0
   canInterruptAttack: 0
   baseDamage: 50
   basePoiseDamage: 25
-  attack01Modifier: 1
+  katanaAttackModifier: 1
+  bodyAttackModifier: 1
+  kickAttackModifier: 1
+  aerialFlurry_01_Modifier: 1
+  aerialFlurry_02_Modifier: 1
+  aerialFlurry_03_Modifier: 1
 --- !u!114 &1778686534250682890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4587,6 +4678,38 @@ SkinnedMeshRenderer:
     m_Center: {x: -0.188, y: 2.556494, z: 0.012724899}
     m_Extent: {x: 0.08899999, y: 0.13216448, z: 0.087040044}
   m_DirtyAABB: 0
+--- !u!1 &4324073894613055017
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8487084589586752770}
+  m_Layer: 6
+  m_Name: WholeBodyDamageColliders
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8487084589586752770
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4324073894613055017}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4782201629794287912}
+  m_Father: {fileID: 4237107941987638185}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4473624826856987286
 GameObject:
   m_ObjectHideFlags: 0
@@ -5023,6 +5146,84 @@ MonoBehaviour:
   - {fileID: 8866255008087482803}
   - {fileID: 8007283345045176139}
   panelColliders: []
+--- !u!1 &4972131289638347730
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5199710149119230071}
+  - component: {fileID: 6889695116740032855}
+  - component: {fileID: 8238105535117187775}
+  m_Layer: 10
+  m_Name: LeftFootDamageCollider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5199710149119230071
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4972131289638347730}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1531649509373616855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6889695116740032855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4972131289638347730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83e4a7b9f1f0ab24a8d92ab51ef68f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BOSS03DamageCollider
+  damageCollider: {fileID: 8238105535117187775}
+  physicalDamage: 0
+  magicalDamage: 0
+  fireDamage: 0
+  lightningDamage: 0
+  holyDamage: 0
+  poiseDamage: 0
+  contactPoint: {x: 0, y: 0, z: 0}
+  characterDamaged: []
+  bossCharacter: {fileID: 0}
+--- !u!136 &8238105535117187775
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4972131289638347730}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.3
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4976986261695856531
 GameObject:
   m_ObjectHideFlags: 0
@@ -5125,6 +5326,7 @@ Transform:
   m_Children:
   - {fileID: 4737393477888115646}
   - {fileID: 40714609817569109}
+  - {fileID: 5199710149119230071}
   m_Father: {fileID: 7143914027347301382}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &5195890355537434603
@@ -7313,6 +7515,84 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 625e9c3b94e3dc64ea82f6e29062b3d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.unity.animations.springbone::Unity.Animations.SpringBones.SpringBonePivot
+--- !u!1 &7004746381394332453
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4782201629794287912}
+  - component: {fileID: 5240846752451366232}
+  - component: {fileID: 6113155829853063746}
+  m_Layer: 10
+  m_Name: Lunge
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4782201629794287912
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7004746381394332453}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8487084589586752770}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5240846752451366232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7004746381394332453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83e4a7b9f1f0ab24a8d92ab51ef68f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BOSS03DamageCollider
+  damageCollider: {fileID: 6113155829853063746}
+  physicalDamage: 0
+  magicalDamage: 0
+  fireDamage: 0
+  lightningDamage: 0
+  holyDamage: 0
+  poiseDamage: 0
+  contactPoint: {x: 0, y: 0, z: 0}
+  characterDamaged: []
+  bossCharacter: {fileID: 0}
+--- !u!136 &6113155829853063746
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7004746381394332453}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 2
+  m_Radius: 1.3
+  m_Height: 5.5
+  m_Direction: 2
+  m_Center: {x: 0, y: 0.99802744, z: 1.1576979}
 --- !u!1 &7090356025614660880
 GameObject:
   m_ObjectHideFlags: 0

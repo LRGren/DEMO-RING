@@ -12,7 +12,13 @@ public class MaleniaCombatStanceState : CombatStanceState
 
     [Header("Lunge Attack")]
     private float nextLungeAttackTime = 0f;
+    private float nextEvadeLeftAttackTime = 0f;
+    private float nextEvadeRightAttackTime = 0f;
+    private float nextDashForwardAttackTime = 0f;
     [SerializeField] private AICharacterAttackAction midLungeAttackAction;
+    [SerializeField] private AICharacterAttackAction sideEvadeLeftAttackAction;
+    [SerializeField] private AICharacterAttackAction sideEvadeRightAttackAction;
+    [SerializeField] private AICharacterAttackAction dashForwardAttackAction;
 
 
     override public AIState Tick(AICharacterManager aiCharacterManager)
@@ -48,7 +54,26 @@ public class MaleniaCombatStanceState : CombatStanceState
 
                 malenia.characterAnimatorManager.UpdateAnimatorMovementParameters(orbitDirection, 0, false);
             }
-            else if (CanPerformLungeAttack(malenia))
+            else if (CanPerformAction(malenia, dashForwardAttackAction, ref nextDashForwardAttackTime))
+            {
+                aiCharacterManager.attack.currentAttack = dashForwardAttackAction;
+                return SwitchState(aiCharacterManager, aiCharacterManager.attack);
+            }
+            // 左闪 或者 右闪
+            else if (CanPerformAction(malenia, sideEvadeLeftAttackAction, ref nextEvadeLeftAttackTime) && CanPerformAction(malenia, sideEvadeRightAttackAction, ref nextEvadeRightAttackTime))
+            {
+                if (Random.Range(0, 2) == 0)
+                {
+                    aiCharacterManager.attack.currentAttack = sideEvadeLeftAttackAction;
+                }
+                else
+                {
+                    aiCharacterManager.attack.currentAttack = sideEvadeRightAttackAction;
+                }
+                return SwitchState(aiCharacterManager, aiCharacterManager.attack);
+            }
+            // 中刺
+            else if (CanPerformAction(malenia, midLungeAttackAction, ref nextLungeAttackTime))
             {
                 aiCharacterManager.attack.currentAttack = midLungeAttackAction;
                 return SwitchState(aiCharacterManager, aiCharacterManager.attack);
@@ -78,22 +103,22 @@ public class MaleniaCombatStanceState : CombatStanceState
         return this;
     }
 
-    private bool CanPerformLungeAttack(AIMaleniaCharacterManager malenia)
+    private bool CanPerformAction(AIMaleniaCharacterManager malenia, AICharacterAttackAction action, ref float nextActionTime)
     {
-        if (Time.time >= nextLungeAttackTime && malenia.maleniaCombatManager.currentDistanceBand == DistanceType.Mid)
+        if (Time.time >= nextActionTime)
         {
             if (malenia.maleniaCombatManager.currentTarget != null)
             {
                 Vector3 directionToTarget = malenia.maleniaCombatManager.currentTarget.transform.position - malenia.transform.position;
                 float angleToTarget = Vector3.Angle(malenia.transform.forward, directionToTarget);
 
-                if (angleToTarget <= midLungeAttackAction.maximumAttackAngle && angleToTarget >= midLungeAttackAction.minimumAttackAngle)
+                if (angleToTarget <= action.maximumAttackAngle && angleToTarget >= action.minimumAttackAngle)
                 {
                     float distanceToTarget = directionToTarget.magnitude;
 
-                    if (distanceToTarget <= midLungeAttackAction.maximumAttackDistance && distanceToTarget >= midLungeAttackAction.minimumAttackDistance)
+                    if (distanceToTarget <= action.maximumAttackDistance && distanceToTarget >= action.minimumAttackDistance)
                     {
-                        nextLungeAttackTime = Time.time + midLungeAttackAction.attackRecoveryTime;
+                        nextActionTime = Time.time + action.attackRecoveryTime;
                         return true;
                     }
                 }
@@ -101,4 +126,5 @@ public class MaleniaCombatStanceState : CombatStanceState
         }
         return false;
     }
+
 }

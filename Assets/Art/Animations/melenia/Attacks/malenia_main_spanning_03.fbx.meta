@@ -57,7 +57,7 @@ ModelImporter:
       curves: []
       events:
       - time: 0
-        functionName: SetAttack01Damage
+        functionName: SetKatanaDamage
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0
@@ -70,8 +70,8 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.04747899
-        functionName: EnableDamageCollider
+      - time: 0.051716264
+        functionName: EnableSwordDamageCollider
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0

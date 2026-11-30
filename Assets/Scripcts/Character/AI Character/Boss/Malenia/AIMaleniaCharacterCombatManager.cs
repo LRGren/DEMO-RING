@@ -14,6 +14,12 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
 
     [Header("BOSS03 Damage Colliders")]
     [SerializeField] private BOSS03DamageCollider swordDamageCollider;
+    [SerializeField] private BOSS03DamageCollider kick01DamageCollider;
+    [SerializeField] private BOSS03DamageCollider kick02DamageCollider;
+    [SerializeField] private BOSS03DamageCollider bodyDamageCollider;
+    [SerializeField] private BOSS03DamageCollider aerialFlurry_01_DamageCollider;
+    [SerializeField] private BOSS03DamageCollider aerialFlurry_02_DamageCollider;
+    [SerializeField] private BOSS03DamageCollider aerialFlurry_03_DamageCollider;
 
     [Header("BOSS03 Attack Damage")]
     public bool canCombo = false;
@@ -21,7 +27,12 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
     public bool canInterruptAttack = false;
     [SerializeField] private int baseDamage = 50;
     [SerializeField] private float basePoiseDamage = 25;
-    [SerializeField] private float attack01Modifier = 1f;
+    [SerializeField] private float katanaAttackModifier = 1f;
+    [SerializeField] private float bodyAttackModifier = 1f;
+    [SerializeField] private float kickAttackModifier = 1f;
+    [SerializeField] private float aerialFlurry_01_Modifier = 1f;
+    [SerializeField] private float aerialFlurry_02_Modifier = 1f;
+    [SerializeField] private float aerialFlurry_03_Modifier = 1f;
 
     public override bool CanBeBackstabbed => !characterManager.isDead.Value
         && (base.CanBeBackstabbed || characterManager.characterNetworkManager.isRipostable.Value);
@@ -109,13 +120,49 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
         }
     }
 
-    public void SetAttack01Damage()
+    public void SetKatanaDamage()
     {
-        swordDamageCollider.physicalDamage = baseDamage * attack01Modifier;
-        swordDamageCollider.poiseDamage = basePoiseDamage * attack01Modifier;
+        swordDamageCollider.physicalDamage = baseDamage * katanaAttackModifier;
+        swordDamageCollider.poiseDamage = basePoiseDamage * katanaAttackModifier;
     }
 
-    public void EnableDamageCollider()
+    public void SetKick01Damage()
+    {
+        kick01DamageCollider.physicalDamage = baseDamage * kickAttackModifier;
+        kick01DamageCollider.poiseDamage = basePoiseDamage * kickAttackModifier;
+    }
+
+    public void SetKick02Damage()
+    {
+        kick02DamageCollider.physicalDamage = baseDamage * kickAttackModifier;
+        kick02DamageCollider.poiseDamage = basePoiseDamage * kickAttackModifier;
+    }
+
+    public void SetBodyDamage()
+    {
+        bodyDamageCollider.physicalDamage = baseDamage * bodyAttackModifier;
+        bodyDamageCollider.poiseDamage = basePoiseDamage * bodyAttackModifier;
+    }
+
+    public void SetAerialFlurry_01_Damage()
+    {
+        aerialFlurry_01_DamageCollider.physicalDamage = baseDamage * aerialFlurry_01_Modifier;
+        aerialFlurry_01_DamageCollider.poiseDamage = basePoiseDamage * aerialFlurry_01_Modifier;
+    }
+
+    public void SetAerialFlurry_02_Damage()
+    {
+        aerialFlurry_02_DamageCollider.physicalDamage = baseDamage * aerialFlurry_02_Modifier;
+        aerialFlurry_02_DamageCollider.poiseDamage = basePoiseDamage * aerialFlurry_02_Modifier;
+    }
+
+    public void SetAerialFlurry_03_Damage()
+    {
+        aerialFlurry_03_DamageCollider.physicalDamage = baseDamage * aerialFlurry_03_Modifier;
+        aerialFlurry_03_DamageCollider.poiseDamage = basePoiseDamage * aerialFlurry_03_Modifier;
+    }
+
+    public void EnableSwordDamageCollider()
     {
         if (attackInterrupted)
             return;
@@ -123,9 +170,70 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
         swordDamageCollider.EnableDamageCollider();
     }
 
+    public void EnableKick01DamageCollider()
+    {
+        if (attackInterrupted)
+            return;
+
+        kick01DamageCollider.EnableDamageCollider();
+    }
+
+    public void EnableKick02DamageCollider()
+    {
+        if (attackInterrupted)
+            return;
+
+        kick02DamageCollider.EnableDamageCollider();
+    }
+
+    public void EnableBodyDamageCollider()
+    {
+        if (attackInterrupted)
+            return;
+
+        bodyDamageCollider.EnableDamageCollider();
+    }
+
+    public void EnableAerialFlurry_01_DamageCollider()
+    {
+        if (attackInterrupted)
+            return;
+
+        aerialFlurry_01_DamageCollider.EnableDamageCollider();
+    }
+
+    public void EnableAerialFlurry_02_DamageCollider()
+    {
+        if (attackInterrupted)
+            return;
+
+        aerialFlurry_02_DamageCollider.EnableDamageCollider();
+    }
+
+    public void EnableAerialFlurry_03_DamageCollider()
+    {
+        if (attackInterrupted)
+            return;
+
+        aerialFlurry_03_DamageCollider.EnableDamageCollider();
+    }
+
     public void DisableDamageCollider()
     {
-        swordDamageCollider.DisableDamageCollider();
+        if (swordDamageCollider)
+            swordDamageCollider.DisableDamageCollider();
+        if (kick01DamageCollider)
+            kick01DamageCollider.DisableDamageCollider();
+        if (kick02DamageCollider)
+            kick02DamageCollider.DisableDamageCollider();
+        if (bodyDamageCollider)
+            bodyDamageCollider.DisableDamageCollider();
+        if (aerialFlurry_01_DamageCollider)
+            aerialFlurry_01_DamageCollider.DisableDamageCollider();
+        if (aerialFlurry_02_DamageCollider)
+            aerialFlurry_02_DamageCollider.DisableDamageCollider();
+        if (aerialFlurry_03_DamageCollider)
+            aerialFlurry_03_DamageCollider.DisableDamageCollider();
     }
 
     public override void PivotTowardsTarget(AICharacterManager aiCharacter)
