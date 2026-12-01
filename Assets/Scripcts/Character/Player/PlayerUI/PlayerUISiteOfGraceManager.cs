@@ -28,6 +28,8 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
     private int currentCost = 0;
     private PlayerAtrributeDraft currentPlayerAtrributeDraft;
     private PlayerAtrributeDraft temporaryPlayerAtrributeDraft;
+
+    [Header("Level Up Menu Attributes")]
     public TextMeshProUGUI vigorValueText;
     public TextMeshProUGUI mindValueText;
     public TextMeshProUGUI enduranceValueText;
@@ -139,6 +141,8 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
 
             // Debug.Log($"Teleporting player to Site of Grace ID: {siteOfGraceID} at position: {targetSiteOfGrace.teleportPosition.position}");
             player.transform.position = targetSiteOfGrace.teleportPosition.position;
+
+            WorldAIManager.instance.ResetAllCharacters();
 
             PlayerUIManager.instance.playerUILoadingScreenManager.DeactivateLoadingScreen();
 

@@ -16,9 +16,9 @@ MonoBehaviour:
   comboAction: {fileID: 11400000, guid: f1b7fa0ca82e7c54a8bb8ed994fdeedc, type: 2}
   isParryableAttack: 0
   attackType: 0
-  attackWeight: 38
-  attackRecoveryTime: 0.65
-  maximumAttackAngle: 55
-  minimumAttackAngle: -55
-  maximumAttackDistance: 5.4
-  minimumAttackDistance: 3
+  attackWeight: 48
+  attackRecoveryTime: 0.32
+  maximumAttackAngle: 60
+  minimumAttackAngle: -60
+  maximumAttackDistance: 6.4
+  minimumAttackDistance: 2.75

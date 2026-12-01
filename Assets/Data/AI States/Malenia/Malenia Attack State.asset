@@ -15,7 +15,7 @@ MonoBehaviour:
   currentAttack: {fileID: 0}
   willPerformCombo: 0
   pivotAfterAttack: 0
-  stepBackAttackChance: 20
+  stepBackAttackChance: 28
   stepBackAttackAction: {fileID: 11400000, guid: d0a3aa4615f6e0a4a907321df8bd3a5f,
     type: 2}
   maxEvadeDistance: 0.5

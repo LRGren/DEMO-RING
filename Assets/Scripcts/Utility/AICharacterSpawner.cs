@@ -44,6 +44,8 @@ public class AICharacterSpawner : MonoBehaviour
 
         aiCharacrer.aiCharacterNetworkManager.currentHealth.Value = aiCharacrer.aiCharacterNetworkManager.maxHealth.Value;
 
+        aiCharacrer.aiCharacterCombatManager.previousPoiseDamageTaken = 0f;
+
         aiCharacrer.currentState = aiCharacrer.idle;
         aiCharacrer.navMeshAgent.Warp(transform.position);
 

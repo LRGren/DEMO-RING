@@ -41017,7 +41017,7 @@ PrefabInstance:
     - target: {fileID: 967622315426626320, guid: 59111e24c971ab84e821b00de23f81f5,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -20
+      value: -23
       objectReference: {fileID: 0}
     - target: {fileID: 967622315426626320, guid: 59111e24c971ab84e821b00de23f81f5,
         type: 3}
@@ -41073,7 +41073,7 @@ PrefabInstance:
     - target: {fileID: 7515229964025963088, guid: 59111e24c971ab84e821b00de23f81f5,
         type: 3}
       propertyPath: m_Name
-      value: AI_Spawner (Boss_002)
+      value: AI_Spawner (Boss_001)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -48631,7 +48631,7 @@ PrefabInstance:
     - target: {fileID: 8785938330231604039, guid: 06298f66882f5ff499134441f30a145d,
         type: 3}
       propertyPath: m_Name
-      value: EventTriggerForBoss(Boss_002)
+      value: EventTriggerForBoss(Boss_001)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

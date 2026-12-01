@@ -18,38 +18,38 @@ MonoBehaviour:
   maximumEngagementDistance: 7
   openingAttacks:
   - action: {fileID: 11400000, guid: 09a1a2b8a993e1447b5b64d81f19ea29, type: 2}
-    allowedBands: 02000000
-    cooldownAfterUse: 3.2
+    allowedBands: 0200000001000000
+    cooldownAfterUse: 1.35
   - action: {fileID: 11400000, guid: 8e9a704b91ae4ca409124bfa88a3478d, type: 2}
-    allowedBands: 02000000
-    cooldownAfterUse: 3.2
+    allowedBands: 0200000001000000
+    cooldownAfterUse: 1.35
   - action: {fileID: 11400000, guid: 357765ad63619b849a54df6bf5c31ac6, type: 2}
     allowedBands: 0200000003000000
-    cooldownAfterUse: 5.5
+    cooldownAfterUse: 2.8
   - action: {fileID: 11400000, guid: 5aa786e86c216664e805411091f1c03e, type: 2}
     allowedBands: 00000000010000000200000003000000
-    cooldownAfterUse: 25
+    cooldownAfterUse: 32
   - action: {fileID: 11400000, guid: e018ca0e32c2f3140a0c9315257b3ae7, type: 2}
     allowedBands: 02000000
-    cooldownAfterUse: 4.2
+    cooldownAfterUse: 2.9
   - action: {fileID: 11400000, guid: 80cdce6ae851f9d4296e11a586f95ad6, type: 2}
     allowedBands: 02000000
-    cooldownAfterUse: 5
+    cooldownAfterUse: 3.6
   - action: {fileID: 11400000, guid: aede8cf1c26945d7a39edbf613c97b90, type: 2}
     allowedBands: 02000000
-    cooldownAfterUse: 5.5
-  - action: {fileID: 11400000, guid: 9312f9ed883a42c48f1f1a1803012fe2, type: 2}
-    allowedBands: 02000000
-    cooldownAfterUse: 4.5
+    cooldownAfterUse: 4.4
   - action: {fileID: 11400000, guid: f1b7fa0ca82e7c54a8bb8ed994fdeedc, type: 2}
     allowedBands: 0000000001000000
-    cooldownAfterUse: 1.15
+    cooldownAfterUse: 0.85
   - action: {fileID: 11400000, guid: e93a767f94b26dc4da096f4b5c0a7dd2, type: 2}
     allowedBands: 0000000001000000
-    cooldownAfterUse: 1.45
+    cooldownAfterUse: 1.1
   - action: {fileID: 11400000, guid: 81a11ed9ff284ce4a020c5787e845f01, type: 2}
     allowedBands: 0000000001000000
-    cooldownAfterUse: 1.5
-  - action: {fileID: 11400000, guid: 8ab93948df174d9e93f45f8f4a412b4a, type: 2}
+    cooldownAfterUse: 1.35
+  - action: {fileID: 11400000, guid: 0434c4b27680456488bcc5bdd037285d, type: 2}
     allowedBands: 0000000001000000
-    cooldownAfterUse: 1.3
+    cooldownAfterUse: 3.6
+  - action: {fileID: 11400000, guid: f9f525ed4630e7f44a7db1d2790b0497, type: 2}
+    allowedBands: 02000000
+    cooldownAfterUse: 18

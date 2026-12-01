@@ -16,10 +16,10 @@ MonoBehaviour:
   comboAction: {fileID: 0}
   isParryableAttack: 0
   attackType: 0
-  attackWeight: 6
+  attackWeight: 3
   attackRecoveryTime: 1.5
   attackRotationSpeedOverride: 360
   maximumAttackAngle: 100
   minimumAttackAngle: -100
-  maximumAttackDistance: 8.5
+  maximumAttackDistance: 9.0
   minimumAttackDistance: 0

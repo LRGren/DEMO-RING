@@ -107,7 +107,8 @@ public class SiteOfGraceInteractable : Interactable
     {
         player.playerNetworkManager.HideWeaponsServerRpc();
         player.playerAnimatorManager.PlayerTargetActionAnimation("Rest_Site_Of_Grace_01", true);
-        PlayerUIManager.instance.playerUILoadingScreenManager.ActivateLoadingScreen();
+
+
 
         //Debug.Log("Player is resting at the Site of Grace");
         //Play The Rest Animation
@@ -126,23 +127,24 @@ public class SiteOfGraceInteractable : Interactable
 
         interactableCollider.enabled = true;
 
+        var loadingScreen = PlayerUIManager.instance.playerUILoadingScreenManager;
+        loadingScreen.ActivateLoadingScreen();
+
         // TODO: 当这个站点被激活时，重置所有怪物和敌人，但是如果当人物太多的时候，可能会导致性能问题，所以需要优化
         WorldAIManager.instance.ResetAllCharacters();
 
         PlayerUIManager.instance.playerUIHudManager.RefreshHUDFromPlayer(player);
 
-        PlayerUIManager.instance.playerUILoadingScreenManager.DeactivateLoadingScreen();
-
         PlayerUIManager.instance.playerUISiteOfGraceManager.UpdateCurrentSiteOfGraceID(siteOfGraceID);
         PlayerUIManager.instance.playerUISiteOfGraceManager.OpenMainMenu();
+
+        loadingScreen.DeactivateLoadingScreen();
     }
 
     public void StandUpFromResting(PlayerManager player)
     {
         player.playerAnimatorManager.UpdateAnimatorTriggerParameters("StandUpAtSiteOfGrace");
-        PlayerUIManager.instance.playerUILoadingScreenManager.ActivateLoadingScreen();
         player.playerEquipmentManager.UnhideWeaponModels();
-        PlayerUIManager.instance.playerUILoadingScreenManager.DeactivateLoadingScreen();
     }
 
     private IEnumerator WaitForAnimationToFinish(PlayerManager player)

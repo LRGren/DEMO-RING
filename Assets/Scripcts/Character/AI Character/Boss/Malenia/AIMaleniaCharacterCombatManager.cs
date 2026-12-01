@@ -14,6 +14,10 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
     [SerializeField] private float nearDistance = 3f;
     [SerializeField] private float midDistance = 6f;
 
+    [Header("Grab")]
+    [SerializeField] private Transform grabCheckTransform;
+    [SerializeField] private Transform grabVictimAnchor;
+
     [Header("BOSS03 Damage Colliders")]
     [SerializeField] private BOSS03DamageCollider swordDamageCollider;
     [SerializeField] private BOSS03DamageCollider kick01DamageCollider;
@@ -48,6 +52,24 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
 
         RestoreTargetAfterCritical();
         ChangeDistanceBand();
+    }
+
+    public void TryGrabPlayer()
+    {
+        if (malenia.isDead.Value || !malenia.IsOwner)
+            return;
+
+        var colls = Physics.OverlapSphere(grabCheckTransform.position, 1f, WorldUtilityManager.instance.GetCharacterLayers());
+        foreach (var coll in colls)
+        {
+            var target = coll.GetComponentInParent<PlayerManager>();
+            if (target != null && !target.isDead.Value)
+            {
+                Debug.Log($"Grabbed player: {target.name}");
+                malenia.characterAnimatorManager.PlayerTargetActionAnimation("Malenia_Throw_End", true);
+                break;
+            }
+        }
     }
 
     public void RememberCriticalAttacker(CharacterManager attacker)

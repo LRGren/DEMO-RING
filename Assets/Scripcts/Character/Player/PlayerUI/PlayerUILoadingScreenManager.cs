@@ -33,9 +33,9 @@ public class PlayerUILoadingScreenManager : MonoBehaviour
         if (!loadingScreen.activeSelf)
             return; // If the loading screen is already inactive, do nothing
 
-        if (fadeCoroutine != null)
+        /*if (fadeCoroutine != null)
             return; // If a fade coroutine is already running, do nothing
-
+        */
         fadeCoroutine = StartCoroutine(FadeOutLoadingScreen(1, delay));
     }
 
@@ -66,4 +66,5 @@ public class PlayerUILoadingScreenManager : MonoBehaviour
         loadingScreen.SetActive(false); // Deactivate the loading screen
         fadeCoroutine = null; // Reset the coroutine reference
     }
+
 }

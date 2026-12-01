@@ -18,6 +18,7 @@ MonoBehaviour:
   attackType: 0
   attackWeight: 28
   attackRecoveryTime: 1.5
+  attackRotationSpeedOverride: 0
   maximumAttackAngle: 65
   minimumAttackAngle: -65
   maximumAttackDistance: 4.6
