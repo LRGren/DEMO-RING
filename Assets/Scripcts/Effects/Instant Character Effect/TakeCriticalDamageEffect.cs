@@ -24,7 +24,8 @@ public class TakeCriticalDamageEffect : TakeDamageEffect
 
         character.characterCombatManager.pendingCriticalAttackDamage = finalDamageDealt;
 
-        //如果是 AI 将敌人设置为发动攻击的人
+        if (character.IsOwner && character is AIMaleniaCharacterManager malenia)
+            malenia.maleniaCombatManager.RememberCriticalAttacker(characterCausingDamage);
     }
 
     protected override void CalculteDamage(CharacterManager character)

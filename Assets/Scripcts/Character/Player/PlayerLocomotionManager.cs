@@ -39,7 +39,9 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     private const float JumpAttackBlend = 0.10f;
 
     [Header("Dodge")]
-    private Vector3 rollDirection;
+    private const string ForwardRollState = "Roll_Forward_01";
+    private const string ChainedRollState = "Roll_Forward_Chain";
+    private const float RollChainStart = 0.67f;
     [SerializeField] private float dodgeStaminaCost = 25;
 
     protected override void Awake()
@@ -265,39 +267,72 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
 
     }
 
-    public void AttemptToPerformDodge()
+    public Vector3 GetRollDirection()
     {
-        if (!canRoll)
-            return;
+        var input = PlayerInputManager.instance;
+        if (input.moveAmount <= 0f)
+            return Vector3.zero;
 
-        //如果当前体力小于等于0，那么无法翻滚
+        Transform cameraTransform = PlayerCamera.instance.cameraObject.transform;
+        Vector3 direction = cameraTransform.forward * input.verticalInput +
+                            cameraTransform.right * input.horizontalInput;
+        direction.y = 0f;
+        if (direction == Vector3.zero)
+            direction = transform.forward;
+
+        return direction.normalized;
+    }
+
+    public bool AttemptToPerformDodge(Vector3 rollDirection)
+    {
         if (player.playerNetworkManager.currentStamina.Value <= 0)
-            return;
+            return false;
 
-        if (PlayerInputManager.instance.moveAmount > 0)
+        if (rollDirection != Vector3.zero)
         {
-            //翻滚
-            rollDirection = PlayerCamera.instance.cameraObject.transform.forward *
-                            PlayerInputManager.instance.verticalInput;
-            rollDirection += PlayerCamera.instance.cameraObject.transform.right *
-                             PlayerInputManager.instance.horizontalInput;
-            rollDirection.y = 0;
-            rollDirection.Normalize();
+            if (!TryGetRollAnimation(out string rollAnimation))
+                return false;
 
-            Quaternion playerRotation = Quaternion.LookRotation(rollDirection);
-            player.transform.rotation = playerRotation;
-
-            player.playerAnimatorManager.PlayerTargetActionAnimation("Roll_Forward_01", true, true);
-            player.playerLocomotionManager.isRolling = true;
+            player.transform.rotation = Quaternion.LookRotation(rollDirection);
+            player.playerCombatManager.DisableCanPerformRollingAttack();
+            player.playerAnimatorManager.PlayerTargetActionAnimation(rollAnimation, true, true);
+            isRolling = true;
         }
         else
         {
-            //后跳
+            if (!canRoll)
+                return false;
+
+            // 后跳
             player.playerAnimatorManager.PlayerTargetActionAnimation("Back_Step_01", true, true);
         }
 
         player.playerNetworkManager.currentStamina.Value -= dodgeStaminaCost;
         player.playerCombatManager.DestoryAllAttemptedActions();
+        return true;
+    }
+
+    private bool TryGetRollAnimation(out string rollAnimation)
+    {
+        rollAnimation = ForwardRollState;
+
+        int layer = player.animator.GetLayerIndex("Action Override");
+        if (layer < 0)
+            return canRoll;
+
+        AnimatorStateInfo state = player.animator.GetCurrentAnimatorStateInfo(layer);
+        if (!state.IsTag("Roll"))
+            return canRoll;
+
+        if (!canRoll && (!isRolling || !player.isPerformingAction ||
+                         player.animator.IsInTransition(layer) || state.normalizedTime < RollChainStart))
+            return false;
+
+        // 即使正在从翻滚过渡回 Empty，也从另一状态的起点开始下一滚。
+        if (state.shortNameHash == Animator.StringToHash(ForwardRollState))
+            rollAnimation = ChainedRollState;
+
+        return true;
     }
 
     public void HandleSprinting()

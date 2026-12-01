@@ -70,6 +70,8 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] private bool que_RB_Input = false;
     [SerializeField] private bool que_LB_Input = false;
     [SerializeField] private bool que_RT_Input = false;
+    [SerializeField] private bool que_Dodge_Input = false;
+    private Vector3 queuedRollDirection;
 
     [Header("UI Inputs")]
     [SerializeField] private bool openCharacterMenuInput = false;
@@ -504,17 +506,26 @@ public class PlayerInputManager : MonoBehaviour
 
     private void HandleDodgeInput()
     {
-        if (dodge_Input)
+        if (!dodge_Input)
+            return;
+
+        dodge_Input = false;
+        que_Dodge_Input = false;
+
+        if (player.isDead.Value || PlayerUIManager.instance.menuWindowIsOpen)
+            return;
+
+        var locomotion = player.playerLocomotionManager;
+        Vector3 direction = locomotion.GetRollDirection();
+        if (locomotion.AttemptToPerformDodge(direction))
+            return;
+
+        // 受动作限制时保留这次有方向的翻滚输入。
+        if (direction != Vector3.zero && !locomotion.canRoll &&
+            player.playerNetworkManager.currentStamina.Value > 0)
         {
-            dodge_Input = false;
-
-            if (PlayerUIManager.instance.menuWindowIsOpen)
-            {
-                return;
-            }
-
-            //后跳或者翻滚
-            player.playerLocomotionManager.AttemptToPerformDodge();
+            QueInput(ref que_Dodge_Input);
+            queuedRollDirection = direction;
         }
     }
 
@@ -859,6 +870,7 @@ public class PlayerInputManager : MonoBehaviour
             que_RB_Input = false;
             que_LB_Input = false;
             que_RT_Input = false;
+            que_Dodge_Input = false;
             return;
         }
 
@@ -867,12 +879,14 @@ public class PlayerInputManager : MonoBehaviour
             que_RB_Input = false;
             que_LB_Input = false;
             que_RT_Input = false;
+            que_Dodge_Input = false;
             return;
         }
 
         que_RB_Input = false;
         que_LB_Input = false;
         que_RT_Input = false;
+        que_Dodge_Input = false;
 
         if (player.isPerformingAction || !player.playerNetworkManager.isJumping.Value)
         {
@@ -885,11 +899,26 @@ public class PlayerInputManager : MonoBehaviour
 
     private void ProcessQueInput()
     {
-        if (player.isDead.Value)
+        if (player.isDead.Value || PlayerUIManager.instance.menuWindowIsOpen)
+        {
+            que_Dodge_Input = false;
             return;
+        }
 
-        if (PlayerUIManager.instance.menuWindowIsOpen)
-            return;
+        if (que_Dodge_Input && que_Input_Timer > 0f)
+        {
+            var locomotion = player.playerLocomotionManager;
+            Vector3 direction = locomotion.GetRollDirection();
+            if (direction == Vector3.zero)
+                direction = queuedRollDirection;
+
+            if (locomotion.AttemptToPerformDodge(direction))
+            {
+                que_Dodge_Input = false;
+                que_Input_Is_Active = false;
+                que_Input_Timer = 0f;
+            }
+        }
 
         if (que_LB_Input)
             LB_Input = true;
@@ -919,6 +948,7 @@ public class PlayerInputManager : MonoBehaviour
                 que_RB_Input = false;
                 que_LB_Input = false;
                 que_RT_Input = false;
+                que_Dodge_Input = false;
             }
         }
     }

@@ -212,7 +212,7 @@ public class AICharacterCombatManager : CharacterCombatManager
         }
     }
 
-    public void RotateTowardsTargetWhilstAttacking(AICharacterManager aiCharacter)
+    public void RotateTowardsTargetWhilstAttacking(AICharacterManager aiCharacter, float rotationSpeedOverride = 0f)
     {
         if (currentTarget == null)
             return;
@@ -238,8 +238,12 @@ public class AICharacterCombatManager : CharacterCombatManager
 
         Quaternion tmp_TargetRotation = Quaternion.LookRotation(tmp_TargetDirection);
 
-        /*aiCharacter.transform.rotation = Quaternion.Slerp(aiCharacter.transform.rotation, tmp_TargetRotation, attackRotationSpeed * Time.deltaTime);*/
-        aiCharacter.transform.rotation = Quaternion.RotateTowards(aiCharacter.transform.rotation, tmp_TargetRotation, attackRotationSpeed * Time.deltaTime);
+        float windowSpeed = aiCharacter.characterLocomotionManager.AttackTurnWindowSpeed;
+        float rotationSpeed = rotationSpeedOverride > 0f ? rotationSpeedOverride : attackRotationSpeed;
+        if (windowSpeed > 0f)
+            rotationSpeed = windowSpeed;
+
+        aiCharacter.transform.rotation = Quaternion.RotateTowards(aiCharacter.transform.rotation, tmp_TargetRotation, rotationSpeed * Time.deltaTime);
     }
 
     public void HandleActionRecovery(AICharacterManager aiCharacter)

@@ -32,6 +32,15 @@ public class MaleniaPursueTargetState : PursueTargetState
 
         aiCharacterManager.aiCharacterLocomotionManager.RotateTowardsAgent(aiCharacterManager);
 
+        // 检查是否突进攻击，如果是，返回AttackState
+        if (malenia.maleniaCombatManager.currentDistanceBand == DistanceType.Far &&
+            aiCharacterManager.combatStance is MaleniaCombatStanceState stance &&
+            stance.TryChooseOpeningAttack(malenia, out AICharacterAttackAction chosenAttack))
+        {
+            aiCharacterManager.attack.currentAttack = chosenAttack;
+            return SwitchState(aiCharacterManager, aiCharacterManager.attack);
+        }
+
         //检测是否在攻击范围内，如果是，返回CombatStanceState
         if (malenia.maleniaCombatManager.currentDistanceBand != DistanceType.Far)
             return SwitchState(aiCharacterManager, aiCharacterManager.combatStance);

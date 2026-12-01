@@ -384,6 +384,82 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 219899932d784cc428d1c4e8e35009da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &783145903482748957
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5022220055222499778}
+  - component: {fileID: 511525945680484025}
+  - component: {fileID: 9189529089734169037}
+  m_Layer: 10
+  m_Name: AerialFlurry
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5022220055222499778
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 783145903482748957}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.45, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8487084589586752770}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &511525945680484025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 783145903482748957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83e4a7b9f1f0ab24a8d92ab51ef68f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BOSS03DamageCollider
+  damageCollider: {fileID: 9189529089734169037}
+  physicalDamage: 0
+  magicalDamage: 0
+  fireDamage: 0
+  lightningDamage: 0
+  holyDamage: 0
+  poiseDamage: 0
+  contactPoint: {x: 0, y: 0, z: 0}
+  characterDamaged: []
+  bossCharacter: {fileID: 0}
+--- !u!135 &9189529089734169037
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 783145903482748957}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 3
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &892785439020776370
 GameObject:
   m_ObjectHideFlags: 0
@@ -2699,7 +2775,7 @@ Transform:
   m_GameObject: {fileID: 3480635486226872556}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3385,17 +3461,15 @@ MonoBehaviour:
   stanceRegenerationTimer: 15
   defaultTimeUntilStanceRegenerationBegins: 15
   currentDistanceBand: 3
-  range: 0.3
-  pointBlankDistance: 1.5
-  nearDistance: 3
-  midDistance: 6
+  range: 0.25
+  pointBlankDistance: 1.35
+  nearDistance: 2.95
+  midDistance: 7.25
   swordDamageCollider: {fileID: 6060877121488676188}
   kick01DamageCollider: {fileID: 7411616565305060831}
   kick02DamageCollider: {fileID: 6889695116740032855}
   bodyDamageCollider: {fileID: 5240846752451366232}
-  aerialFlurry_01_DamageCollider: {fileID: 0}
-  aerialFlurry_02_DamageCollider: {fileID: 0}
-  aerialFlurry_03_DamageCollider: {fileID: 0}
+  aerialFlurry_DamageCollider: {fileID: 511525945680484025}
   canCombo: 0
   attackInterrupted: 0
   canInterruptAttack: 0
@@ -3404,9 +3478,7 @@ MonoBehaviour:
   katanaAttackModifier: 1
   bodyAttackModifier: 1
   kickAttackModifier: 1
-  aerialFlurry_01_Modifier: 1
-  aerialFlurry_02_Modifier: 1
-  aerialFlurry_03_Modifier: 1
+  aerialFlurry_Modifier: 1
 --- !u!114 &1778686534250682890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3451,8 +3523,8 @@ MonoBehaviour:
   combatStance: {fileID: 11400000, guid: e2610b5f05aa4a749bd4e64a8cd5e22f, type: 2}
   attack: {fileID: 11400000, guid: 93d8d88a71d730e488c10e4cb6fceeb3, type: 2}
   bossID: Boss_003
-  bossIntroMusic: {fileID: 8300000, guid: 3ad8df087fc8b8d4d87460c304619e62, type: 3}
-  bossLoopMusic: {fileID: 8300000, guid: 67033a6ace935ee4e8d913fdf9711235, type: 3}
+  bossIntroMusic: {fileID: 0}
+  bossLoopMusic: {fileID: 8300000, guid: 3c2a9a6b1d51772418a5197571f011b2, type: 3}
   fogWalls: []
   bossFightIsActive:
     UpdateTraits:
@@ -4708,6 +4780,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4782201629794287912}
+  - {fileID: 5022220055222499778}
   m_Father: {fileID: 4237107941987638185}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4473624826856987286
@@ -8574,7 +8647,7 @@ NavMeshAgent:
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 360
-  m_StoppingDistance: 1.85
+  m_StoppingDistance: 0.35
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
@@ -9167,7 +9240,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.00000008661298, y: 0.00000006705521, z: -0.08914387, w: 0.99601877}
   m_LocalPosition: {x: 0.019, y: 0.009, z: -0.039}
-  m_LocalScale: {x: 1, y: 2, z: 1}
+  m_LocalScale: {x: 0.8, y: 2, z: 0.8}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4067055195360602977}

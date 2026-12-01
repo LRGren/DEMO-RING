@@ -17,6 +17,8 @@ public class AICharacterAttackAction : ScriptableObject
     [SerializeField] private AttackType attackType;
     public int attackWeight = 50;
     public float attackRecoveryTime = 1.5f;
+    [Min(0f), Tooltip("Attack turn speed in degrees per second. Zero uses the character default.")]
+    public float attackRotationSpeedOverride;
     public float maximumAttackAngle = 35f;
     public float minimumAttackAngle = -35f;
     public float maximumAttackDistance = 3f;

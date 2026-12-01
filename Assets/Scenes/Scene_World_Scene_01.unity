@@ -41068,7 +41068,7 @@ PrefabInstance:
         type: 3}
       propertyPath: aiCharacterPrefab
       value: 
-      objectReference: {fileID: 6321714105049779554, guid: 667ecf1eab8ec974288f12f668804f11,
+      objectReference: {fileID: 4856146480474595956, guid: 66a6a37749801be4abe842620805c85e,
         type: 3}
     - target: {fileID: 7515229964025963088, guid: 59111e24c971ab84e821b00de23f81f5,
         type: 3}
@@ -48626,7 +48626,7 @@ PrefabInstance:
     - target: {fileID: 7827209784482979216, guid: 06298f66882f5ff499134441f30a145d,
         type: 3}
       propertyPath: bossID
-      value: Boss_002
+      value: Boss_001
       objectReference: {fileID: 0}
     - target: {fileID: 8785938330231604039, guid: 06298f66882f5ff499134441f30a145d,
         type: 3}
@@ -65624,7 +65624,7 @@ PrefabInstance:
     - target: {fileID: 5564331562722237262, guid: 8ffc36b6e163bbc4b9adcfcfd1c52094,
         type: 3}
       propertyPath: bossID
-      value: Boss_002
+      value: Boss_001
       objectReference: {fileID: 0}
     - target: {fileID: 7697029196688679569, guid: 8ffc36b6e163bbc4b9adcfcfd1c52094,
         type: 3}

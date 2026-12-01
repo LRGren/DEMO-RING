@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
@@ -6,20 +5,27 @@ using UnityEngine.AI;
 [CreateAssetMenu(menuName = "A.I/AI States/Boss/Malenia/Malenia Combat Stance State")]
 public class MaleniaCombatStanceState : CombatStanceState
 {
+    [Header("Orbiting")]
     private int orbitDirection = 1;
     private float orbitEndTime = 0f;
     private bool hasStartedOrbit = false;
+    private const float repositionDistance = 1.5f;
+    private bool isRepositioning = false;
+    private Vector3 repositionDestination;
+    private Vector2 repositionInput;
 
-    [Header("Lunge Attack")]
-    private float nextLungeAttackTime = 0f;
-    private float nextEvadeLeftAttackTime = 0f;
-    private float nextEvadeRightAttackTime = 0f;
-    private float nextDashForwardAttackTime = 0f;
-    [SerializeField] private AICharacterAttackAction midLungeAttackAction;
-    [SerializeField] private AICharacterAttackAction sideEvadeLeftAttackAction;
-    [SerializeField] private AICharacterAttackAction sideEvadeRightAttackAction;
-    [SerializeField] private AICharacterAttackAction dashForwardAttackAction;
+    [System.Serializable]
+    private class AttackOption
+    {
+        public AICharacterAttackAction action;
+        public DistanceType[] allowedBands;
+        public float cooldownAfterUse;
+    }
 
+    [Header("Opening Attacks")]
+    [SerializeField] private AttackOption[] openingAttacks;
+
+    private readonly Dictionary<AICharacterAttackAction, float> nextAvailableTime = new();
 
     override public AIState Tick(AICharacterManager aiCharacterManager)
     {
@@ -28,103 +34,299 @@ public class MaleniaCombatStanceState : CombatStanceState
         if (aiCharacterManager.isPerformingAction)
             return this;
 
-        if (malenia.maleniaCombatManager.currentTarget == null)
+        var combat = malenia.maleniaCombatManager;
+        if (combat.currentTarget == null)
+        {
+            StopRepositioning(malenia);
+            hasStartedOrbit = false;
             return SwitchState(aiCharacterManager, aiCharacterManager.idle);
+        }
 
-        if (malenia.maleniaCombatManager.currentDistanceBand == DistanceType.Mid)
+        if (combat.currentDistanceBand == DistanceType.Mid)
         {
             if (!hasStartedOrbit)
             {
+                StopRepositioning(malenia);
                 orbitDirection = Random.Range(0, 2) == 0 ? -1 : 1;
                 orbitEndTime = Time.time + 2f;
                 hasStartedOrbit = true;
             }
 
-            if (Time.time < orbitEndTime || malenia.maleniaCombatManager.actionRecoveryTimer > 0)
+            if (Time.time < orbitEndTime || combat.actionRecoveryTimer > 0)
             {
-                NavMeshPath navMeshPath = new NavMeshPath();
-                aiCharacterManager.navMeshAgent.CalculatePath(malenia.maleniaCombatManager.currentTarget.transform.position, navMeshPath);
-                aiCharacterManager.navMeshAgent.SetPath(navMeshPath);
-
-                // 计算boos朝向目标的方向向量
-                Vector3 direction = malenia.maleniaCombatManager.currentTarget.transform.position - aiCharacterManager.transform.position;
-                direction.y = 0;
-                aiCharacterManager.transform.forward = Vector3.Slerp(aiCharacterManager.transform.forward, direction.normalized,
-                                                    aiCharacterManager.aiCharacterLocomotionManager.agentRotationSpeed * Time.deltaTime);
-
-                malenia.characterAnimatorManager.UpdateAnimatorMovementParameters(orbitDirection, 0, false);
-            }
-            else if (CanPerformAction(malenia, dashForwardAttackAction, ref nextDashForwardAttackTime))
-            {
-                aiCharacterManager.attack.currentAttack = dashForwardAttackAction;
-                return SwitchState(aiCharacterManager, aiCharacterManager.attack);
-            }
-            // 左闪 或者 右闪
-            else if (CanPerformAction(malenia, sideEvadeLeftAttackAction, ref nextEvadeLeftAttackTime) && CanPerformAction(malenia, sideEvadeRightAttackAction, ref nextEvadeRightAttackTime))
-            {
-                if (Random.Range(0, 2) == 0)
-                {
-                    aiCharacterManager.attack.currentAttack = sideEvadeLeftAttackAction;
-                }
-                else
-                {
-                    aiCharacterManager.attack.currentAttack = sideEvadeRightAttackAction;
-                }
-                return SwitchState(aiCharacterManager, aiCharacterManager.attack);
-            }
-            // 中刺
-            else if (CanPerformAction(malenia, midLungeAttackAction, ref nextLungeAttackTime))
-            {
-                aiCharacterManager.attack.currentAttack = midLungeAttackAction;
-                return SwitchState(aiCharacterManager, aiCharacterManager.attack);
-            }
-            else if (Time.time >= orbitEndTime && malenia.maleniaCombatManager.actionRecoveryTimer <= 0)
-            {
-                malenia.characterAnimatorManager.UpdateAnimatorMovementParameters(0, 1, false);
-            }
-            else
-            {
-                malenia.characterAnimatorManager.UpdateAnimatorMovementParameters(orbitDirection, 0, false);
+                OrbitAroundTarget(malenia);
+                return this;
             }
 
+            if (TryChooseOpeningAttack(malenia, out AICharacterAttackAction chosenAttack))
+            {
+                StopRepositioning(malenia);
+                aiCharacterManager.attack.currentAttack = chosenAttack;
+                return SwitchState(aiCharacterManager, aiCharacterManager.attack);
+            }
+
+            OrbitAroundTarget(malenia);
             return this;
         }
 
-        hasStartedOrbit = false;
-
-        if (malenia.maleniaCombatManager.currentDistanceBand == DistanceType.Far)
-            return SwitchState(aiCharacterManager, aiCharacterManager.pursueTarget);
-
-        if (malenia.maleniaCombatManager.currentDistanceBand == DistanceType.Near || malenia.maleniaCombatManager.currentDistanceBand == DistanceType.PointBlank)
+        if (hasStartedOrbit)
         {
-            return base.Tick(aiCharacterManager);
+            StopRepositioning(malenia);
+            hasStartedOrbit = false;
+        }
+
+        if (combat.currentDistanceBand == DistanceType.Far)
+        {
+            StopRepositioning(malenia);
+            return SwitchState(aiCharacterManager, aiCharacterManager.pursueTarget);
+        }
+
+        if (combat.currentDistanceBand == DistanceType.Near || combat.currentDistanceBand == DistanceType.PointBlank)
+        {
+            if (ContinueRepositioning(malenia))
+                return this;
+
+            // 站着时先尝试原地转身。
+            if (combat.enablePivot && !aiCharacterManager.aiCharacterNetworkManager.isMoving.Value)
+            {
+                combat.PivotTowardsTarget(aiCharacterManager);
+
+                // 有角度需要转，而且确实开始播动画了，就等它转完。
+                if (aiCharacterManager.isPerformingAction)
+                    return this;
+            }
+
+            if (TryChooseOpeningAttack(malenia, out AICharacterAttackAction chosenAttack))
+            {
+                aiCharacterManager.attack.currentAttack = chosenAttack;
+                return SwitchState(aiCharacterManager, aiCharacterManager.attack);
+            }
+
+            // 没招可出就后退。
+            if (malenia.maleniaCombatManager.actionRecoveryTimer <= 0 && (TryStepBack(malenia) || TryStepSide(malenia, 1) || TryStepSide(malenia, -1)))
+                return this;
+
+            return this;
         }
 
         return this;
     }
 
-    private bool CanPerformAction(AIMaleniaCharacterManager malenia, AICharacterAttackAction action, ref float nextActionTime)
+    private void OrbitAroundTarget(AIMaleniaCharacterManager malenia)
     {
-        if (Time.time >= nextActionTime)
+        Vector3 toTarget = malenia.maleniaCombatManager.currentTarget.transform.position - malenia.transform.position;
+        toTarget.y = 0f;
+        if (toTarget.sqrMagnitude > 0.0001f)
         {
-            if (malenia.maleniaCombatManager.currentTarget != null)
+            malenia.transform.forward = Vector3.Slerp(
+                malenia.transform.forward,
+                toTarget.normalized,
+                malenia.aiCharacterLocomotionManager.agentRotationSpeed * Time.deltaTime);
+        }
+
+        if (ContinueRepositioning(malenia) || TryStepSide(malenia, orbitDirection))
+            return;
+
+        if (TryStepSide(malenia, -orbitDirection))
+        {
+            orbitDirection = -orbitDirection;
+            return;
+        }
+
+        if (!TryStepBack(malenia))
+            malenia.characterAnimatorManager.UpdateAnimatorMovementParameters(0, 0, false);
+    }
+
+    private bool ContinueRepositioning(AIMaleniaCharacterManager malenia)
+    {
+        if (!isRepositioning)
+            return false;
+
+        var agent = malenia.navMeshAgent;
+        if (agent.isActiveAndEnabled && agent.isOnNavMesh &&
+            Vector3.Distance(malenia.transform.position, repositionDestination) > agent.stoppingDistance &&
+            (agent.pathPending || (agent.hasPath && agent.pathStatus == NavMeshPathStatus.PathComplete)))
+        {
+            malenia.characterAnimatorManager.UpdateAnimatorMovementParameters(repositionInput.x, repositionInput.y, false);
+            return true;
+        }
+
+        StopRepositioning(malenia);
+        return false;
+    }
+
+    private void StopRepositioning(AIMaleniaCharacterManager malenia)
+    {
+        if (!isRepositioning)
+            return;
+
+        isRepositioning = false;
+
+        var agent = malenia.navMeshAgent;
+        if (agent.isActiveAndEnabled && agent.isOnNavMesh)
+            agent.ResetPath();
+
+        malenia.characterAnimatorManager.UpdateAnimatorMovementParameters(0, 0, false);
+    }
+
+    private bool IsInAttackRange(AIMaleniaCharacterManager malenia, AICharacterAttackAction action)
+    {
+        var target = malenia.maleniaCombatManager.currentTarget;
+        if (action == null || target == null)
+            return false;
+
+        Vector3 directionToTarget = target.transform.position - malenia.transform.position;
+        float angle = Vector3.Angle(malenia.transform.forward, directionToTarget);
+        float distance = directionToTarget.magnitude;
+        return angle >= action.minimumAttackAngle && angle <= action.maximumAttackAngle &&
+               distance >= action.minimumAttackDistance && distance <= action.maximumAttackDistance;
+    }
+
+    private bool CanUseAttack(AIMaleniaCharacterManager malenia, AttackOption option)
+    {
+        if (option == null || option.action == null)
+            return false;
+
+        DistanceType band = malenia.maleniaCombatManager.currentDistanceBand;
+        if (option.allowedBands == null || System.Array.IndexOf(option.allowedBands, band) < 0)
+            return false;
+
+        if (nextAvailableTime.TryGetValue(option.action, out float readyAt) &&
+            Time.time < readyAt)
+            return false;
+
+        return IsInAttackRange(malenia, option.action);
+    }
+
+    public bool TryChooseOpeningAttack(AIMaleniaCharacterManager malenia, out AICharacterAttackAction chosenAttack)
+    {
+        chosenAttack = null;
+
+        // 先确认 Boss 当前可以选新招。
+        var combat = malenia.maleniaCombatManager;
+        var target = combat.currentTarget;
+        if (target == null || target.isDead.Value ||
+            malenia.isPerformingAction || combat.actionRecoveryTimer > 0 ||
+            openingAttacks == null)
+        {
+            return false;
+        }
+
+        // 第一轮：只收集合格招式，并计算总权重。
+        List<AttackOption> candidates = new List<AttackOption>();
+        int totalWeight = 0;
+
+        foreach (AttackOption option in openingAttacks)
+        {
+            if (!CanUseAttack(malenia, option))
+                continue;
+
+            int weight = option.action.attackWeight;
+            if (weight <= 0)
+                continue;
+
+            candidates.Add(option);
+            totalWeight += weight;
+        }
+
+        if (totalWeight == 0)
+            return false;
+
+        // 第二轮：抽一个数字，看它落在哪一招的区间里。
+        int roll = Random.Range(0, totalWeight);
+        int cumulativeWeight = 0;
+
+        foreach (AttackOption option in candidates)
+        {
+            cumulativeWeight += option.action.attackWeight;
+
+            if (roll < cumulativeWeight)
             {
-                Vector3 directionToTarget = malenia.maleniaCombatManager.currentTarget.transform.position - malenia.transform.position;
-                float angleToTarget = Vector3.Angle(malenia.transform.forward, directionToTarget);
-
-                if (angleToTarget <= action.maximumAttackAngle && angleToTarget >= action.minimumAttackAngle)
-                {
-                    float distanceToTarget = directionToTarget.magnitude;
-
-                    if (distanceToTarget <= action.maximumAttackDistance && distanceToTarget >= action.minimumAttackDistance)
-                    {
-                        nextActionTime = Time.time + action.attackRecoveryTime;
-                        return true;
-                    }
-                }
+                chosenAttack = option.action;
+                return true;
             }
         }
+
         return false;
+    }
+
+    public void RecordAttackFinished(AICharacterAttackAction action)
+    {
+        if (action == null)
+            return;
+
+        foreach (AttackOption option in openingAttacks)
+        {
+            if (option.action == action)
+            {
+                nextAvailableTime[action] = Time.time + option.cooldownAfterUse;
+                break;
+            }
+        }
+    }
+
+    private bool TryStepBack(AIMaleniaCharacterManager malenia)
+    {
+        var direction = malenia.maleniaCombatManager.currentTarget.transform.position - malenia.transform.position;
+        direction.y = 0;
+        direction = -direction.normalized;
+
+        if (TrySetMovementPath(malenia, malenia.transform.position + direction * repositionDistance, out repositionDestination))
+        {
+            isRepositioning = true;
+            repositionInput = Vector2.down;
+            malenia.characterAnimatorManager.UpdateAnimatorMovementParameters(repositionInput.x, repositionInput.y, false);
+            return true;
+        }
+
+        return false;
+    }
+
+    // 1 = right, -1 = left
+    private bool TryStepSide(AIMaleniaCharacterManager malenia, int side)
+    {
+        var direction = Vector3.Cross(Vector3.up, malenia.maleniaCombatManager.currentTarget.transform.position - malenia.transform.position);
+        direction *= side;
+        direction.y = 0;
+        direction = direction.normalized;
+
+        if (TrySetMovementPath(malenia, malenia.transform.position + direction * repositionDistance, out repositionDestination))
+        {
+            isRepositioning = true;
+            repositionInput = new Vector2(side, 0f);
+            malenia.characterAnimatorManager.UpdateAnimatorMovementParameters(repositionInput.x, repositionInput.y, false);
+            return true;
+        }
+
+        return false;
+    }
+
+    private bool TrySetMovementPath(AIMaleniaCharacterManager malenia, Vector3 desiredPosition, out Vector3 destination)
+    {
+        destination = Vector3.zero;
+        var agent = malenia.navMeshAgent;
+        if (!agent.isActiveAndEnabled || !agent.isOnNavMesh)
+            return false;
+
+        NavMeshPath navMeshPath = new NavMeshPath();
+        if (!NavMesh.SamplePosition(desiredPosition, out NavMeshHit hit, 0.5f, agent.areaMask))
+            return false;
+
+        NavMesh.Raycast(malenia.transform.position, hit.position, out NavMeshHit hitInfo, agent.areaMask);
+        if (hitInfo.hit)
+            return false;
+
+        if (!agent.CalculatePath(hit.position, navMeshPath))
+            return false;
+
+        if (navMeshPath.status != NavMeshPathStatus.PathComplete)
+            return false;
+
+        if (!agent.SetPath(navMeshPath))
+            return false;
+
+        destination = hit.position;
+        return true;
     }
 
 }

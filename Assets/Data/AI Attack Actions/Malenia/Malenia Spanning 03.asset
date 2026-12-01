@@ -17,8 +17,8 @@ MonoBehaviour:
   isParryableAttack: 0
   attackType: 0
   attackWeight: 10
-  attackRecoveryTime: 1.35
-  maximumAttackAngle: 180
-  minimumAttackAngle: -180
-  maximumAttackDistance: 7
+  attackRecoveryTime: 0.4
+  maximumAttackAngle: 110
+  minimumAttackAngle: -110
+  maximumAttackDistance: 3.4
   minimumAttackDistance: 0

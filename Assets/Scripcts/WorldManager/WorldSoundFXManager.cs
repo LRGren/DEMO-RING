@@ -44,15 +44,25 @@ public class WorldSoundFXManager : MonoBehaviour
 
     public void PlayBossTrack(AudioClip bossIntro, AudioClip bossLoop)
     {
-        bossIntroPlayer.volume = .5f;
-        bossIntroPlayer.clip = bossIntro;
-        bossIntroPlayer.loop = false;
-        bossIntroPlayer.Play();
+        if (bossIntro != null)
+        {
+            bossIntroPlayer.volume = .5f;
+            bossIntroPlayer.clip = bossIntro;
+            bossIntroPlayer.loop = false;
+            bossIntroPlayer.Play();
 
-        bossLoopPlayer.volume = .5f;
-        bossLoopPlayer.clip = bossLoop;
-        bossLoopPlayer.loop = true;
-        bossLoopPlayer.PlayDelayed(bossIntroPlayer.clip.length);
+            bossLoopPlayer.volume = .5f;
+            bossLoopPlayer.clip = bossLoop;
+            bossLoopPlayer.loop = true;
+            bossLoopPlayer.PlayDelayed(bossIntroPlayer.clip.length);
+        }
+        else
+        {
+            bossLoopPlayer.volume = .5f;
+            bossLoopPlayer.clip = bossLoop;
+            bossLoopPlayer.loop = true;
+            bossLoopPlayer.Play();
+        }
     }
 
     public void StopBossTrack()

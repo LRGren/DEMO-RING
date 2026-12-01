@@ -22,6 +22,7 @@ public class CharacterLocomotionManager : MonoBehaviour
     public bool isRolling;
     public bool isGrounded = false;
     public bool canRotate = true;
+    public float AttackTurnWindowSpeed { get; private set; }
     public bool canRun = true;
     public bool canMove = true;
     public bool canRoll = true;
@@ -82,12 +83,19 @@ public class CharacterLocomotionManager : MonoBehaviour
 
     public void EnableRotate()
     {
+        EnableRotateWithSpeed(0f);
+    }
+
+    public void EnableRotateWithSpeed(float degreesPerSecond)
+    {
         canRotate = true;
+        AttackTurnWindowSpeed = degreesPerSecond;
     }
 
     public void DisableRotate()
     {
         canRotate = false;
+        AttackTurnWindowSpeed = 0f;
     }
 
 }

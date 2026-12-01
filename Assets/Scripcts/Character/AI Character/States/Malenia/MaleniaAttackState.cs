@@ -17,6 +17,9 @@ public class MaleniaAttackState : AttackState
         if (aiCharacterManager is not AIMaleniaCharacterManager malenia)
             return base.Tick(aiCharacterManager);
 
+        if (malenia.characterNetworkManager.isBeingRiposted.Value)
+            return this;
+
         // 打断逻辑
         var maleniaCombat = malenia.maleniaCombatManager;
         var animator = aiCharacterManager.animator;
@@ -40,8 +43,8 @@ public class MaleniaAttackState : AttackState
         }
 
         // 特殊攻击逻辑
-        bool isEvading = animator.GetCurrentAnimatorStateInfo(layer).IsTag("Evade");
-        if (isEvading)
+        bool isEvading = layer >= 0 && animator.GetCurrentAnimatorStateInfo(layer).IsTag("Evade");
+        if (isEvading && maleniaCombat.currentTarget != null)
         {
             Vector3 direction = maleniaCombat.currentTarget.transform.position - aiCharacterManager.transform.position;
             direction.y = 0;
@@ -77,6 +80,7 @@ public class MaleniaAttackState : AttackState
                 if (Random.Range(0f, 100f) < stepBackAttackChance)
                 {
                     maleniaCombat.CloseInterruptWindow();
+                    RecordAttackFinished(aiCharacterManager);
                     currentAttack = stepBackAttackAction;
                     PerformAttack(aiCharacterManager);
                     return this;
@@ -91,6 +95,7 @@ public class MaleniaAttackState : AttackState
                 combat.viewableAngle <= nextAttack.maximumAttackAngle)
             {
                 maleniaCombat.CloseInterruptWindow();
+                RecordAttackFinished(aiCharacterManager);
                 currentAttack = nextAttack;
                 PerformAttack(aiCharacterManager);
                 return this;
@@ -101,6 +106,13 @@ public class MaleniaAttackState : AttackState
 
     protected override void ResetStateFlags(AICharacterManager aiCharacterManager)
     {
+        if (hasPerformedAttack &&
+            aiCharacterManager.combatStance &&
+            aiCharacterManager.combatStance is MaleniaCombatStanceState stance)
+        {
+            stance.RecordAttackFinished(currentAttack);
+        }
+
         base.ResetStateFlags(aiCharacterManager);
 
         if (aiCharacterManager is AIMaleniaCharacterManager malenia)
@@ -109,6 +121,16 @@ public class MaleniaAttackState : AttackState
             combat.attackInterrupted = false;
             combat.canCombo = false;
             combat.CloseInterruptWindow();
+        }
+    }
+
+    protected virtual void RecordAttackFinished(AICharacterManager aiCharacterManager)
+    {
+        if (hasPerformedAttack &&
+            aiCharacterManager.combatStance &&
+            aiCharacterManager.combatStance is MaleniaCombatStanceState stance)
+        {
+            stance.RecordAttackFinished(currentAttack);
         }
     }
 }

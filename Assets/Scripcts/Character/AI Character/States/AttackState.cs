@@ -26,7 +26,8 @@ public class AttackState : AIState
 
 
         // Rotate towards the target
-        aiCharacterManager.aiCharacterCombatManager.RotateTowardsTargetWhilstAttacking(aiCharacterManager);
+        float rotationSpeedOverride = currentAttack != null ? currentAttack.attackRotationSpeedOverride : 0f;
+        aiCharacterManager.aiCharacterCombatManager.RotateTowardsTargetWhilstAttacking(aiCharacterManager, rotationSpeedOverride);
 
         // 更新Animator中的"Vertical"参数'
         aiCharacterManager.characterAnimatorManager.UpdateAnimatorMovementParameters(0, 0, false);

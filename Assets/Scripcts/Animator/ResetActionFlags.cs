@@ -15,7 +15,7 @@ public class ResetActionFlags : StateMachineBehaviour
 
         character.isPerformingAction = false;
         character.characterAnimatorManager.applyRootMotion = false;
-        character.characterLocomotionManager.canRotate = true;
+        character.characterLocomotionManager.EnableRotate();
         character.characterLocomotionManager.canMove = true;
         character.characterLocomotionManager.canRun = true;
         character.characterLocomotionManager.canRoll = true;
