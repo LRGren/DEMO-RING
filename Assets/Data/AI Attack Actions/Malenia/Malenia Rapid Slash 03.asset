@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Malenia Rapid Slash 03
   m_EditorClassIdentifier: Assembly-CSharp::AICharacterAttackAction
   actionAnimation: Malenia_Rapid_Slash_Fast
-  comboAction: {fileID: 0}
+  comboAction: []
   isParryableAttack: 0
   attackType: 0
   attackWeight: 28

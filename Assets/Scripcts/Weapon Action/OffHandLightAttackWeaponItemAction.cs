@@ -142,7 +142,9 @@ public class OffHandLightAttackWeaponItemAction : WeaponItemAction
                     playerPerformingAction.playerAnimatorManager.PlayerTargetAttackActionAnimation(weaponPerformingAction, AttackType.LightAttack02, dual_light_Attack_02, true);
                 }
                 else if ((weaponPerformingAction.dualWieldGroup == DualWieldGroup.StraightSword ||
-                    weaponPerformingAction.dualWieldGroup == DualWieldGroup.GreatAxe) &&
+                    weaponPerformingAction.dualWieldGroup == DualWieldGroup.GreatAxe ||
+                    weaponPerformingAction.dualWieldGroup == DualWieldGroup.Greatsword ||
+                    weaponPerformingAction.dualWieldGroup == DualWieldGroup.ColossalSword) &&
                     playerPerformingAction.playerCombatManager.lastAttackAnimation == dual_light_Attack_02)
                 {
                     playerPerformingAction.playerAnimatorManager.PlayerTargetAttackActionAnimation(

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Undead Attack 01
   m_EditorClassIdentifier: 
   actionAnimation: Attack_01
-  comboAction: {fileID: 0}
+  comboAction: []
   isParryableAttack: 1
   attackType: 0
   attackWeight: 35

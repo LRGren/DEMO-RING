@@ -153,74 +153,59 @@ public class TakeDamageEffect : InstantCharacterEffect
         if (!character.IsOwner)
             return;
 
+        var animator = character.characterAnimatorManager;
+        bool alwaysPlayPing = character is AIMaleniaCharacterManager;
+        if (alwaysPlayPing)
+            PlayPingDamageAnimation(animator);
+
         if (character.isDead.Value)
             return;
 
         // 喝药时被打，先取消喝药状态
         if (character is PlayerManager playerManager)
-        {
             playerManager.playerCombatManager.CancelUsingItem();
-        }
 
-        //失衡
         if (poiseIsBroken)
         {
             if (!character.characterCombatManager.CanPlayInterruptAnimation())
-            {
                 return;
-            }
 
-            if (angleHitFrom >= -180 && angleHitFrom <= -145 || angleHitFrom >= 145 && angleHitFrom <= 180)
-            {
-                // front
-                damageAnimation = character.characterAnimatorManager.hit_Forward_Medium_01;
-            }
-            else if (angleHitFrom >= -45 && angleHitFrom <= 45)
-            {
-                // back
-                damageAnimation = character.characterAnimatorManager.hit_Back_Medium_01;
-            }
-            else if (angleHitFrom >= -144 && angleHitFrom < -45)
-            {
-                // left
-                damageAnimation = character.characterAnimatorManager.hit_Left_Medium_01;
-            }
-            else if (angleHitFrom > 45 && angleHitFrom <= 144)
-            {
-                // right
-                damageAnimation = character.characterAnimatorManager.hit_Right_Medium_01;
-            }
-
-            var animatorManager = character.characterAnimatorManager;
-            string state = animatorManager.ResolveStaggerAnimation(
-                damageAnimation, weaponClass);
-
-            animatorManager.PlayerTargetActionAnimation(state, true);
+            damageAnimation = ResolveDirectionalDamageAnimation(
+                animator.hit_Forward_Medium_01,
+                animator.hit_Back_Medium_01,
+                animator.hit_Left_Medium_01,
+                animator.hit_Right_Medium_01);
+            string state = animator.ResolveStaggerAnimation(damageAnimation, weaponClass);
+            animator.PlayerTargetActionAnimation(state, true);
             character.characterCombatManager.DestoryAllAttemptedActions();
-            return;
         }
-
-        if (!character.characterAnimatorManager.hasPingHitAnimation)
-            return;
-
-        if (angleHitFrom >= -180 && angleHitFrom <= -145 || angleHitFrom >= 145 && angleHitFrom <= 180)
+        else if (!alwaysPlayPing)
         {
-            damageAnimation = character.characterAnimatorManager.hit_Forward_Ping_01;
+            PlayPingDamageAnimation(animator);
         }
-        else if (angleHitFrom >= -45 && angleHitFrom <= 45)
-        {
-            damageAnimation = character.characterAnimatorManager.hit_Back_Ping_01;
-        }
-        else if (angleHitFrom >= -144 && angleHitFrom < -45)
-        {
-            damageAnimation = character.characterAnimatorManager.hit_Left_Ping_01;
-        }
-        else if (angleHitFrom > 45 && angleHitFrom <= 144)
-        {
-            damageAnimation = character.characterAnimatorManager.hit_Right_Ping_01;
-        }
-
-        character.characterAnimatorManager.PlayerTargetActionAnimation(damageAnimation, false, false, true, true);
     }
 
+    private void PlayPingDamageAnimation(CharacterAnimatorManager animator)
+    {
+        if (!animator.hasPingHitAnimation)
+            return;
+
+        string state = ResolveDirectionalDamageAnimation(
+            animator.hit_Forward_Ping_01,
+            animator.hit_Back_Ping_01,
+            animator.hit_Left_Ping_01,
+            animator.hit_Right_Ping_01);
+        animator.PlayPingHit(state);
+    }
+
+    private string ResolveDirectionalDamageAnimation(string front, string back, string left, string right)
+    {
+        if (angleHitFrom <= -145f || angleHitFrom >= 145f)
+            return front;
+        if (angleHitFrom < -45f)
+            return left;
+        if (angleHitFrom > 45f)
+            return right;
+        return back;
+    }
 }

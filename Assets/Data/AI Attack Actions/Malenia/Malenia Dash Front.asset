@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Malenia Dash Front
   m_EditorClassIdentifier: Assembly-CSharp::AICharacterAttackAction
   actionAnimation: Malenia_Dash_Front_01
-  comboAction: {fileID: 11400000, guid: f1b7fa0ca82e7c54a8bb8ed994fdeedc, type: 2}
+  comboAction:
+  - {fileID: 11400000, guid: f1b7fa0ca82e7c54a8bb8ed994fdeedc, type: 2}
   isParryableAttack: 0
   attackType: 0
-  attackWeight: 48
+  attackWeight: 47
   attackRecoveryTime: 0.32
   maximumAttackAngle: 60
   minimumAttackAngle: -60

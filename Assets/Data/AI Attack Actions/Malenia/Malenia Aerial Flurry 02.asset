@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Malenia Aerial Flurry 02
   m_EditorClassIdentifier: Assembly-CSharp::AICharacterAttackAction
   actionAnimation: Malenia_Aerial_Flurry_02
-  comboAction: {fileID: 0}
+  comboAction: []
   isParryableAttack: 0
   attackType: 0
   attackWeight: 3

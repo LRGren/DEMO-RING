@@ -558,6 +558,13 @@ public class CharacterNetworkManager : NetworkBehaviour
 
     #endregion
 
+    [Rpc(SendTo.NotMe, InvokePermission = RpcInvokePermission.Owner)]
+    public void PlayMaleniaPingHitRpc(string stateName)
+    {
+        if (character.characterAnimatorManager is AIMaleniaCharacterAnimatorManager maleniaAnimator)
+            maleniaAnimator.PlayPingHitLocally(stateName);
+    }
+
     #region Parry
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     public void NotifyTheServerOfCharacterParriedServerRpc(ulong charcterCausingDamageID)
@@ -583,6 +590,7 @@ public class CharacterNetworkManager : NetworkBehaviour
 
         if (characterCausingDamage.IsOwner)
         {
+
             characterCausingDamage.characterAnimatorManager.PlayerTargetActionAnimationInstantly("Parried_01", true);
         }
     }

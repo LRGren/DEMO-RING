@@ -3,10 +3,6 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "A.I/AI States/Boss/Malenia/Malenia Attack State")]
 public class MaleniaAttackState : AttackState
 {
-    [Header("Step Back Attack")]
-    public float stepBackAttackChance = 20f;
-    [SerializeField] private AICharacterAttackAction stepBackAttackAction;
-
     [Header("Evade Attack")]
     [SerializeField] private float maxEvadeDistance;
     [SerializeField] private float evadeOffsetPerFrame;
@@ -44,6 +40,8 @@ public class MaleniaAttackState : AttackState
 
         // 特殊攻击逻辑
         bool isEvading = layer >= 0 && animator.GetCurrentAnimatorStateInfo(layer).IsTag("Evade");
+        if (!isEvading)
+            evadeDistance = 0f;
         if (isEvading && maleniaCombat.currentTarget != null)
         {
             Vector3 direction = maleniaCombat.currentTarget.transform.position - aiCharacterManager.transform.position;
@@ -56,36 +54,16 @@ public class MaleniaAttackState : AttackState
                 evadeDistance += move;
                 malenia.characterController.Move(direction * move);
             }
-            else
-                evadeDistance = 0;
         }
         // 连击
         if (hasPerformedAttack && maleniaCombat.canCombo)
         {
             maleniaCombat.canCombo = false;
 
-            var nextAttack = currentAttack?.comboAction;
+            var nextAttack = currentAttack?.comboAction != null && currentAttack.comboAction.Count > 0 ?
+                currentAttack.comboAction[Random.Range(0, currentAttack.comboAction.Count)] : null;
             var combat = aiCharacterManager.aiCharacterCombatManager;
             var target = combat.currentTarget;
-
-            // 优先判断 特殊后撤COMBO
-            if (animator.GetCurrentAnimatorStateInfo(layer).IsName("Malenia_Erratic_01") &&
-                malenia.maleniaCombatManager.currentDistanceBand < DistanceType.Mid &&
-                stepBackAttackAction != null && target != null && !target.isDead.Value &&
-                combat.distanceFromTarget >= stepBackAttackAction.minimumAttackDistance &&
-                combat.distanceFromTarget <= stepBackAttackAction.maximumAttackDistance &&
-                combat.viewableAngle >= stepBackAttackAction.minimumAttackAngle &&
-                combat.viewableAngle <= stepBackAttackAction.maximumAttackAngle)
-            {
-                if (Random.Range(0f, 100f) < stepBackAttackChance)
-                {
-                    maleniaCombat.CloseInterruptWindow();
-                    RecordAttackFinished(aiCharacterManager);
-                    currentAttack = stepBackAttackAction;
-                    PerformAttack(aiCharacterManager);
-                    return this;
-                }
-            }
 
             // 继续COMBO
             if (nextAttack != null && target != null && !target.isDead.Value &&

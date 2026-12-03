@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Malenia Erratic 02
   m_EditorClassIdentifier: 
   actionAnimation: Malenia_Erratic_02
-  comboAction: {fileID: 0}
+  comboAction: []
   isParryableAttack: 0
   attackType: 0
   attackWeight: 30

@@ -5,6 +5,15 @@ using UnityEngine.AI;
 [CreateAssetMenu(menuName = "A.I/AI States/Boss/Malenia/Malenia Combat Stance State")]
 public class MaleniaCombatStanceState : CombatStanceState
 {
+    [Header("Evade")]
+    private bool wasTargetAttacking;
+    public int EvadeChance = 75;
+    public const int EvadeLeftAttackIndex = 0;
+    public const int EvadeRightAttackIndex = 1;
+    public const int EvadeBackAttackIndex = 2;
+    public const int EvadeBackLongAttackIndex = 3;
+    private float nextEvadeReactionTime = 0f;
+
     [Header("Orbiting")]
     private int orbitDirection = 1;
     private float orbitEndTime = 0f;
@@ -31,15 +40,37 @@ public class MaleniaCombatStanceState : CombatStanceState
     {
         AIMaleniaCharacterManager malenia = aiCharacterManager as AIMaleniaCharacterManager;
 
-        if (aiCharacterManager.isPerformingAction)
-            return this;
-
         var combat = malenia.maleniaCombatManager;
         if (combat.currentTarget == null)
         {
             StopRepositioning(malenia);
             hasStartedOrbit = false;
             return SwitchState(aiCharacterManager, aiCharacterManager.idle);
+        }
+        bool isAttacking = combat.currentTarget.characterNetworkManager.isAttacking.Value;
+        bool justStartedAttack = isAttacking && !wasTargetAttacking;
+        wasTargetAttacking = isAttacking;
+
+        if (aiCharacterManager.isPerformingAction)
+            return this;
+
+        // 玩家朝向boss攻击
+        Vector3 directionToBoss = malenia.transform.position - combat.currentTarget.transform.position;
+        directionToBoss.y = 0f;
+
+        float angle = Vector3.Angle(combat.currentTarget.transform.forward, directionToBoss);
+        bool isThreateningBoss = directionToBoss.sqrMagnitude <= 4.5f * 4.5f && angle <= 65f;
+        if (justStartedAttack && combat.actionRecoveryTimer <= 0 && isThreateningBoss && Time.time >= nextEvadeReactionTime)
+        {
+            int roll = Random.Range(0, 100);
+            var evadeAction = ChooseReactionEvade(malenia);
+            if (roll < EvadeChance && evadeAction != null)
+            {
+                nextEvadeReactionTime = Time.time + 1.5f;
+                StopRepositioning(malenia);
+                aiCharacterManager.attack.currentAttack = evadeAction.action;
+                return SwitchState(aiCharacterManager, aiCharacterManager.attack);
+            }
         }
 
         if (combat.currentDistanceBand == DistanceType.Mid)
@@ -327,6 +358,43 @@ public class MaleniaCombatStanceState : CombatStanceState
 
         destination = hit.position;
         return true;
+    }
+
+    // 读指令闪避
+    private AttackOption ChooseReactionEvade(AIMaleniaCharacterManager malenia)
+    {
+        int[] indices = { EvadeLeftAttackIndex, EvadeRightAttackIndex, EvadeBackAttackIndex, EvadeBackLongAttackIndex };
+        int[] weights = { 33, 33, 24, 10 };
+
+        List<AttackOption> candidates = new List<AttackOption>();
+        List<int> candidateWeights = new List<int>();
+
+        int totalWeight = 0;
+        for (int i = 0; i < indices.Length; i++)
+        {
+            int index = indices[i];
+            if (index < 0 || index >= openingAttacks.Length)
+                continue;
+
+            AttackOption option = openingAttacks[index];
+            if (CanUseAttack(malenia, option))
+            {
+                totalWeight += weights[i];
+                candidates.Add(option);
+                candidateWeights.Add(weights[i]);
+            }
+        }
+
+        int roll = Random.Range(0, totalWeight);
+        int cumulativeWeight = 0;
+        for (int i = 0; i < candidates.Count; i++)
+        {
+            cumulativeWeight += candidateWeights[i];
+            if (roll < cumulativeWeight)
+                return candidates[i];
+        }
+
+        return null;
     }
 
 }

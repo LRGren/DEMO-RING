@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BOSS01 Attack 02 Phase 01
   m_EditorClassIdentifier: 
   actionAnimation: Attack_02
-  comboAction: {fileID: 0}
+  comboAction: []
   isParryableAttack: 1
   attackType: 0
   attackWeight: 30

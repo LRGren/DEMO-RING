@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Malenia Mid Lunge 01
   m_EditorClassIdentifier: Assembly-CSharp::AICharacterAttackAction
   actionAnimation: Malenia_Mid_Lunge_01
-  comboAction: {fileID: 0}
+  comboAction: []
   isParryableAttack: 0
   attackType: 0
-  attackWeight: 78
+  attackWeight: 76
   attackRecoveryTime: 0.65
   maximumAttackAngle: 50
   minimumAttackAngle: -50

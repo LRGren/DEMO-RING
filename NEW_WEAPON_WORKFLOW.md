@@ -45,3 +45,12 @@ Start 和 Land 默认 **1×**。分流依据预计触地时间。普通跳轻优
 - **Play Mode**　试各持法能触发的轻击连段、蓄力释放、跑攻、翻滚攻和后撤攻。检查命中、耐力和收招后恢复移动。跳攻分别试早按、晚按、提前触地及 Start 正在接 Hold 时触地，补测斜坡或台阶、换武器和受击打断。双持分别确认两手都能打中。
 - **联机**　改了 RPC、持法或模型同步时，用主机和客户端核对对方看到的动作和 Override。
 - **交付说明**　列出已接动作、缺片、替代项和改动过的代码与资产，分别说明导入验证、Unity 批处理和 Play Mode 实测的覆盖范围。
+
+## 7. 排查 Override 已切换但仍播放默认动作
+
+这是本项目反复出现的现象。大剑和巨剑的 Override 曾能通过 `GetOverrides` 读出全部替换项，但主工程的 Animator 仍用直剑片段。将现有映射交给 Unity 的 `ApplyOverrides`，保存并重新导入两个控制器后，Animator 才实际播放了这 100 个状态对应的专用片段。Unity 原生保存为表补齐了未覆盖的基础条目，这些条目的替换值为空，继续继承基础动作。
+
+1. 在实际玩家和场景中复现。记录招式、输入、握法、出招时的 `runtimeAnimatorController`、Animator Layer、当前及过渡目标 State。先用该武器有明确覆盖的攻击复现，例如巨剑主手第一下轻击 `Main_Light_Attack_01`。
+2. 在挥击时读该层的 `GetCurrentAnimatorClipInfo` 和 `GetNextAnimatorClipInfo`，记录当时的片段名、权重，以及实际片段的 GUID 和 local file ID。巨剑主手第一下轻击应播 `colossal_sword_main_light_attack_01_gameplay`。
+3. 如果进了别的 State，沿输入和武器 Action 查实际分支及 Layer。如果 State 正确但播的是基础片段，核对该 State 的原始 Motion、Override 使用的原片键，以及换控制器后是否触发了另一次切换。若静态映射正确，优先通过 Unity API 将完整映射应用到原 Override 资产并保存，再重导入后核对实际播放。保留 Unity 原生写入的空覆盖条目。如果片段和权重正确但画面仍像默认动作，检查其他层的权重、Avatar Mask 和同一角色上实际驱动骨骼的 Animator。
+4. 按实际播放结果验收。把 FBX 导入、静态 Override 映射和场景内实测分别记录。已确认运行时控制器切换时，优先追踪 State 和 Clip，装备或存档只在实测发现装备不符时再查。

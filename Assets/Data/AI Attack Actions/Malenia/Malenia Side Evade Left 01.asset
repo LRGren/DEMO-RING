@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Malenia Side Evade Left 01
   m_EditorClassIdentifier: Assembly-CSharp::AICharacterAttackAction
   actionAnimation: Malenia_Evade_Left_01
-  comboAction: {fileID: 11400000, guid: 8ab93948df174d9e93f45f8f4a412b4a, type: 2}
+  comboAction:
+  - {fileID: 11400000, guid: 8ab93948df174d9e93f45f8f4a412b4a, type: 2}
   isParryableAttack: 0
   attackType: 0
-  attackWeight: 55
+  attackWeight: 28
   attackRecoveryTime: 0.28
   maximumAttackAngle: 95
   minimumAttackAngle: -95

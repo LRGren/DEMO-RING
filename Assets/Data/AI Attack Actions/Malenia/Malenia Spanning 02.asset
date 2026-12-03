@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Malenia Spanning 02
   m_EditorClassIdentifier: 
   actionAnimation: Malenia_Spanning_02
-  comboAction: {fileID: 11400000, guid: b5328a5b29137cc40982f0194ec58357, type: 2}
+  comboAction:
+  - {fileID: 11400000, guid: b5328a5b29137cc40982f0194ec58357, type: 2}
   isParryableAttack: 0
   attackType: 0
   attackWeight: 10

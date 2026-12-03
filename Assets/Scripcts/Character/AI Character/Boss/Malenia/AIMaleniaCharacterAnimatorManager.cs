@@ -21,7 +21,8 @@ public class AIMaleniaCharacterAnimatorManager : CharacterAnimatorManager
                 or WeaponClass.Axe => "Medium",
 
             WeaponClass.Hammer
-                or WeaponClass.GreatAxe => "Heavy",
+                or WeaponClass.GreatAxe
+                or WeaponClass.ColossalSword => "Heavy",
 
             _ => "Medium"
         };

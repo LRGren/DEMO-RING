@@ -13,11 +13,16 @@ MonoBehaviour:
   m_Name: Malenia Erratic 01
   m_EditorClassIdentifier: 
   actionAnimation: Malenia_Erratic_01
-  comboAction: {fileID: 11400000, guid: 7040ea1306914f4db7272ba052320a76, type: 2}
-  isParryableAttack: 0
+  comboAction:
+  - {fileID: 11400000, guid: d0a3aa4615f6e0a4a907321df8bd3a5f, type: 2}
+  - {fileID: 11400000, guid: 69881883741656f4ca97561dd1eace66, type: 2}
+  - {fileID: 11400000, guid: a0bed8dd9f129e347a4537355627fd01, type: 2}
+  - {fileID: 11400000, guid: 7040ea1306914f4db7272ba052320a76, type: 2}
+  isParryableAttack: 1
   attackType: 0
   attackWeight: 57
   attackRecoveryTime: 0.2
+  attackRotationSpeedOverride: 0
   maximumAttackAngle: 105
   minimumAttackAngle: -105
   maximumAttackDistance: 5.5

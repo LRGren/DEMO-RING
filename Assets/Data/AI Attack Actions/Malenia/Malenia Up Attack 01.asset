@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Malenia Up Attack 01
   m_EditorClassIdentifier: Assembly-CSharp::AICharacterAttackAction
   actionAnimation: Malenia_Up_Attack_01
-  comboAction: {fileID: 11400000, guid: 6c6caf335b127ba42ac9f9d68daecbf7, type: 2}
+  comboAction:
+  - {fileID: 11400000, guid: 6c6caf335b127ba42ac9f9d68daecbf7, type: 2}
   isParryableAttack: 0
   attackType: 0
-  attackWeight: 33
+  attackWeight: 34
   attackRecoveryTime: 0.48
   attackRotationSpeedOverride: 0
   maximumAttackAngle: 80

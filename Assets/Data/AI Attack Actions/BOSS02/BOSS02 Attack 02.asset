@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BOSS02 Attack 02
   m_EditorClassIdentifier: 
   actionAnimation: Attack_02
-  comboAction: {fileID: 0}
+  comboAction: []
   attackType: 0
   attackWeight: 30
   attackRecoveryTime: 0.95

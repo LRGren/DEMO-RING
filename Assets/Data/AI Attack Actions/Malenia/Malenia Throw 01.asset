@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Malenia Throw 01
   m_EditorClassIdentifier: Assembly-CSharp::AICharacterAttackAction
   actionAnimation: Malenia_Throw_Start
-  comboAction: {fileID: 0}
+  comboAction: []
   isParryableAttack: 0
   attackType: 0
   attackWeight: 3

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Malenia Kick 02
   m_EditorClassIdentifier: Assembly-CSharp::AICharacterAttackAction
   actionAnimation: Malenia_Kick_02
-  comboAction: {fileID: 0}
+  comboAction: []
   isParryableAttack: 0
   attackType: 0
   attackWeight: 40

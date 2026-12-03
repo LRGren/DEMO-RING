@@ -520,8 +520,8 @@ public class PlayerInputManager : MonoBehaviour
         if (locomotion.AttemptToPerformDodge(direction))
             return;
 
-        // 受动作限制时保留这次有方向的翻滚输入。
-        if (direction != Vector3.zero && !locomotion.canRoll &&
+        // 只缓存当前翻滚期间的下一次翻滚输入。
+        if (direction != Vector3.zero && locomotion.CanBufferRoll() &&
             player.playerNetworkManager.currentStamina.Value > 0)
         {
             QueInput(ref que_Dodge_Input);
@@ -908,15 +908,23 @@ public class PlayerInputManager : MonoBehaviour
         if (que_Dodge_Input && que_Input_Timer > 0f)
         {
             var locomotion = player.playerLocomotionManager;
-            Vector3 direction = locomotion.GetRollDirection();
-            if (direction == Vector3.zero)
-                direction = queuedRollDirection;
-
-            if (locomotion.AttemptToPerformDodge(direction))
+            if (player.playerNetworkManager.isAttacking.Value ||
+                (player.isPerformingAction && !locomotion.CanBufferRoll()))
             {
                 que_Dodge_Input = false;
-                que_Input_Is_Active = false;
-                que_Input_Timer = 0f;
+            }
+            else
+            {
+                Vector3 direction = locomotion.GetRollDirection();
+                if (direction == Vector3.zero)
+                    direction = queuedRollDirection;
+
+                if (locomotion.AttemptToPerformDodge(direction))
+                {
+                    que_Dodge_Input = false;
+                    que_Input_Is_Active = false;
+                    que_Input_Timer = 0f;
+                }
             }
         }
 

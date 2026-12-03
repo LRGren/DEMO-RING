@@ -10,14 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a56e0df9add54ca4a8200523268c58e1, type: 3}
-  m_Name: Malenia Erratic 02 Back
+  m_Name: Malenia Erratic 02 Back 01
   m_EditorClassIdentifier: 
-  actionAnimation: Malenia_Erratic_02_Back
-  comboAction: {fileID: 0}
+  actionAnimation: Malenia_Erratic_02_Back_01
+  comboAction: []
   isParryableAttack: 0
   attackType: 0
   attackWeight: 30
   attackRecoveryTime: 0.32
+  attackRotationSpeedOverride: 0
   maximumAttackAngle: 95
   minimumAttackAngle: -95
   maximumAttackDistance: 2.95

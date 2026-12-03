@@ -24,12 +24,12 @@ MonoBehaviour:
   arcane: 7
   startingRightWeapon01: {fileID: 11400000, guid: fd164a1d6f05bda478dd90018ab02d46,
     type: 2}
-  startingRightWeapon02: {fileID: 0}
-  startingRightWeapon03: {fileID: 0}
+  startingRightWeapon02: {fileID: 11400000, guid: ee821f66dfc44a04bdfa32f950a6f7c7, type: 2}
+  startingRightWeapon03: {fileID: 11400000, guid: c55db9d63e25482bb97ed3d2a35b9137, type: 2}
   startingLeftWeapon01: {fileID: 11400000, guid: 0757e051514a3e947bc6110d66cbc731,
     type: 2}
-  startingLeftWeapon02: {fileID: 0}
-  startingLeftWeapon03: {fileID: 0}
+  startingLeftWeapon02: {fileID: 11400000, guid: ee821f66dfc44a04bdfa32f950a6f7c7, type: 2}
+  startingLeftWeapon03: {fileID: 11400000, guid: c55db9d63e25482bb97ed3d2a35b9137, type: 2}
   startingHeadEquipment: {fileID: 11400000, guid: 00e9a9beff7e05a49baf85220cdd4cde,
     type: 2}
   startingBodyEquipment: {fileID: 11400000, guid: 80ebf9e87d58d424a83bca9be888b238,

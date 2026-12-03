@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: Malenia Rapid Slash 02
   m_EditorClassIdentifier: Assembly-CSharp::AICharacterAttackAction
   actionAnimation: Malenia_Rapid_Slash_Slow
-  comboAction: {fileID: 0}
+  comboAction: []
   isParryableAttack: 0
   attackType: 0
   attackWeight: 24
   attackRecoveryTime: 1.05
+  attackRotationSpeedOverride: 0
   maximumAttackAngle: 60
   minimumAttackAngle: -60
   maximumAttackDistance: 6.2

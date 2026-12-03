@@ -60,7 +60,7 @@ ModelImporter:
       curves: []
       events:
       - time: 0
-        functionName: SetKatanaDamage
+        functionName: SetRapidSlashDamage
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0

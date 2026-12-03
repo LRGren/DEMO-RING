@@ -10,7 +10,7 @@ public class AICharacterAttackAction : ScriptableObject
     [SerializeField] private string actionAnimation;
 
     [Header("Combo Attack Action")]
-    public AICharacterAttackAction comboAction;
+    public List<AICharacterAttackAction> comboAction;
     public bool isParryableAttack = false;
 
     [Header("Attack Values")]

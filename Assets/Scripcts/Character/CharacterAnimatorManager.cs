@@ -6,7 +6,7 @@ using Unity.Netcode;
 
 public class CharacterAnimatorManager : MonoBehaviour
 {
-    private CharacterManager character;
+    protected CharacterManager character;
 
     private int horizontal;
     private int vertical;
@@ -14,6 +14,8 @@ public class CharacterAnimatorManager : MonoBehaviour
     [Header("Flags")]
     public bool applyRootMotion = false;
 
+    [Header("Parry Animation")]
+    public string parry_To_Be_Riposted_01 = "Parried_01";
 
     [Header("Damage Animation")]
     //Medium Hit Animations
@@ -162,6 +164,30 @@ public class CharacterAnimatorManager : MonoBehaviour
     string directionalState, int hitWeaponClass)
     {
         return directionalState;
+    }
+
+    public virtual void PlayPingHitLocally(string stateName)
+    {
+        const string layerName = "Ping Damage Override";
+        var animator = character.animator;
+        int layer = animator.GetLayerIndex(layerName);
+        int state = Animator.StringToHash($"{layerName}.{stateName}");
+        if (layer < 0 || !animator.HasState(layer, state))
+            return;
+
+        if (animator.GetCurrentAnimatorStateInfo(layer).fullPathHash == state ||
+            (animator.IsInTransition(layer) && animator.GetNextAnimatorStateInfo(layer).fullPathHash == state))
+        {
+            animator.Play(state, layer, 0f);
+            return;
+        }
+
+        animator.CrossFadeInFixedTime(state, 0.05f, layer, 0f);
+    }
+
+    public virtual void PlayPingHit(string stateName)
+    {
+        PlayPingHitLocally(stateName);
     }
 
 }

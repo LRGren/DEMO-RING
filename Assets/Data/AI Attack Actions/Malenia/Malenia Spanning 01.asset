@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: Malenia Spanning 01
   m_EditorClassIdentifier: 
   actionAnimation: Malenia_Spanning_01
-  comboAction: {fileID: 11400000, guid: ba472675e4984e347b85a4568772f84b, type: 2}
-  isParryableAttack: 0
+  comboAction:
+  - {fileID: 11400000, guid: ba472675e4984e347b85a4568772f84b, type: 2}
+  isParryableAttack: 1
   attackType: 0
   attackWeight: 62
   attackRecoveryTime: 0.2
+  attackRotationSpeedOverride: 0
   maximumAttackAngle: 95
   minimumAttackAngle: -95
   maximumAttackDistance: 3.4

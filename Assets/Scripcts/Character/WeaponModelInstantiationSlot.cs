@@ -36,6 +36,8 @@ public class WeaponModelInstantiationSlot : MonoBehaviour
         switch (weaponClass)
         {
             case WeaponClass.StraightSword:
+            case WeaponClass.Greatsword:
+            case WeaponClass.ColossalSword:
             case WeaponClass.CurvedSword:
             case WeaponClass.Axe:
                 weaponModel.transform.localPosition = new Vector3(0.064f, 0f, -0.06f);

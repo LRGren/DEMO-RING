@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65a83f0d72ad364479e43affd41797d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  meleeWeaponDamageCollider: {fileID: 0}
+  meleeWeaponDamageCollider: {fileID: 833904712389211299}
 --- !u!1 &3756174681482373796
 GameObject:
   m_ObjectHideFlags: 0
@@ -155,6 +155,7 @@ MonoBehaviour:
   poiseDamage: 0
   contactPoint: {x: 0, y: 0, z: 0}
   characterDamaged: []
+  weaponClass: -1
   characterCasuingDamage: {fileID: 0}
   light_Attack_01_Modifier: 0
   light_Attack_02_Modifier: 0
@@ -165,6 +166,8 @@ MonoBehaviour:
   run_Attack_01_Modifier: 0
   roll_Attack_01_Modifier: 0
   backstep_Attack_01_Modifier: 0
+  jump_Light_Attack_01_Modifier: 0
+  jump_Heavy_Attack_01_Modifier: 0
 --- !u!1 &6703533235803094392
 GameObject:
   m_ObjectHideFlags: 0

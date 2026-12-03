@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Malenia Kick 01
   m_EditorClassIdentifier: Assembly-CSharp::AICharacterAttackAction
   actionAnimation: Malenia_Kick_01
-  comboAction: {fileID: 0}
+  comboAction: []
   isParryableAttack: 0
   attackType: 0
-  attackWeight: 49
+  attackWeight: 50
   attackRecoveryTime: 0.18
   maximumAttackAngle: 75
   minimumAttackAngle: -75

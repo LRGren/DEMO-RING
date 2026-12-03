@@ -1,3 +1,4 @@
+using Unity.Netcode;
 using UnityEngine;
 
 public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
@@ -5,6 +6,9 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
     AIMaleniaCharacterManager malenia;
     private CharacterManager targetBeforeCritical;
     private CharacterManager criticalAttacker;
+
+    [Header("Trail")]
+    [SerializeField] private TrailRenderer swordTrail;
 
     [Header("Distance Band")]
     public DistanceType currentDistanceBand = DistanceType.Far;
@@ -17,6 +21,32 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
     [Header("Grab")]
     [SerializeField] private Transform grabCheckTransform;
     [SerializeField] private Transform grabVictimAnchor;
+    [SerializeField] private Vector3 grabHandContactOffset = new Vector3(-0.1454f, 0.1503f, 0.0163f);
+    [SerializeField] private Vector3 grabBladeContactOffset = new Vector3(0f, 0.29f, 0.01f);
+
+    private const string ThrowEndState = "Malenia_Throw_End";
+    private const string ThrownState = "Threw_By_Malenia_01";
+    private const float ThrowEndClipFrames = 173f;
+    private const float HandReleaseFrame = 29f;
+    private const float BladeCatchStartFrame = 62f;
+    private const float BladeCatchFullFrame = 66f;
+    private const float BladeReleaseFrame = 121f;
+
+    private PlayerManager throwVictim;
+    private uint throwSequence;
+    private bool throwDamageApplied;
+    private int throwRequestFrame;
+
+    private PlayerManager grabbedPlayer;
+    private uint localThrowSequence;
+    private bool localThrowDamageApplied;
+    private Transform grabbedNeck;
+    private Transform grabbedChest;
+    private float grabStateDeadline;
+    private bool grabStatesStarted;
+    private Vector3 bladeCatchOffset;
+    private Vector3 contactOffset;
+    private bool catchingOnBlade;
 
     [Header("BOSS03 Damage Colliders")]
     [SerializeField] private BOSS03DamageCollider swordDamageCollider;
@@ -32,6 +62,8 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
     [SerializeField] private int baseDamage = 50;
     [SerializeField] private float basePoiseDamage = 25;
     [SerializeField] private float katanaAttackModifier = 1f;
+    [SerializeField] private float rapidSlashAttackModifier = 0.6f;
+    [SerializeField, Min(0f)] private float throwDamageModifier = 1.6f;
     [SerializeField] private float bodyAttackModifier = 1f;
     [SerializeField] private float kickAttackModifier = 1f;
     [SerializeField] private float aerialFlurry_Modifier = 1f;
@@ -56,20 +88,147 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
 
     public void TryGrabPlayer()
     {
-        if (malenia.isDead.Value || !malenia.IsOwner)
+        if (!malenia.IsServer || !IsLiveTarget(malenia) || throwVictim != null ||
+            grabCheckTransform == null || grabVictimAnchor == null)
             return;
 
-        var colls = Physics.OverlapSphere(grabCheckTransform.position, 1f, WorldUtilityManager.instance.GetCharacterLayers());
-        foreach (var coll in colls)
+        var colliders = Physics.OverlapSphere(grabCheckTransform.position, 1f, WorldUtilityManager.instance.GetCharacterLayers());
+        foreach (var collider in colliders)
         {
-            var target = coll.GetComponentInParent<PlayerManager>();
-            if (target != null && !target.isDead.Value)
-            {
-                Debug.Log($"Grabbed player: {target.name}");
-                malenia.characterAnimatorManager.PlayerTargetActionAnimation("Malenia_Throw_End", true);
-                break;
-            }
+            var player = collider.GetComponentInParent<PlayerManager>();
+            if (!IsLiveTarget(player) || player.playerNetworkManager.isInvulnerable.Value ||
+                player.playerNetworkManager.isBeingRiposted.Value)
+                continue;
+
+            StartGrab(player);
+            break;
         }
+    }
+
+    private void StartGrab(PlayerManager player)
+    {
+        throwVictim = player;
+        throwSequence++;
+        throwDamageApplied = false;
+        throwRequestFrame = Time.frameCount;
+
+        var facing = Vector3.ProjectOnPlane(-malenia.transform.forward, Vector3.up);
+        var rotation = Quaternion.LookRotation(facing, Vector3.up);
+        malenia.characterAnimatorManager.PlayerTargetActionAnimationInstantly(ThrowEndState, true);
+        player.playerNetworkManager.BeginMaleniaThrowRpc(
+            new NetworkObjectReference(malenia.NetworkObject), throwSequence, grabVictimAnchor.position, rotation);
+    }
+
+    public void BeginLocalGrab(PlayerManager player, uint sequence, Vector3 position, Quaternion rotation)
+    {
+        if (!IsLiveTarget(player) || !player.IsOwner || (grabbedPlayer == player && localThrowSequence == sequence))
+            return;
+
+        grabbedPlayer = player;
+        localThrowSequence = sequence;
+        localThrowDamageApplied = false;
+        grabbedNeck = player.animator.isHuman ? player.animator.GetBoneTransform(HumanBodyBones.Neck) : null;
+        grabbedChest = player.animator.isHuman ? player.animator.GetBoneTransform(HumanBodyBones.Chest) : null;
+        grabStateDeadline = Time.unscaledTime + 1f;
+        grabStatesStarted = false;
+        contactOffset = Vector3.zero;
+        catchingOnBlade = false;
+
+        player.transform.SetPositionAndRotation(position, rotation);
+        player.characterAnimatorManager.PlayerTargetActionAnimationInstantly(ThrownState, true);
+    }
+
+    public void ApplyThrowDamage()
+    {
+        if (!malenia.IsServer || !IsLiveTarget(malenia) || !IsLiveTarget(throwVictim) || throwDamageApplied)
+            return;
+
+        throwDamageApplied = true;
+        int damage = Mathf.Max(1, Mathf.RoundToInt(baseDamage * throwDamageModifier));
+        throwVictim.playerNetworkManager.ApplyMaleniaThrowDamageRpc(
+            new NetworkObjectReference(malenia.NetworkObject), throwSequence, damage);
+    }
+
+    public void ApplyLocalThrowDamage(PlayerManager player, uint sequence, int damage)
+    {
+        if (grabbedPlayer != player || localThrowSequence != sequence || localThrowDamageApplied ||
+            !IsLiveTarget(player) || !player.IsOwner)
+            return;
+
+        localThrowDamageApplied = true;
+        var network = player.playerNetworkManager;
+        network.currentHealth.Value = Mathf.Max(0, network.currentHealth.Value - damage);
+        Vector3 hitPoint = grabbedChest != null ? grabbedChest.position : player.transform.position;
+        player.characterEffectsManager.PlayCriticalBloodSplatterVFX(hitPoint);
+        player.characterSoundFXManager.PlayCriticalSrikeSoundFX();
+    }
+
+    private void LateUpdate()
+    {
+        if (throwVictim == null && grabbedPlayer == null)
+            return;
+
+        int bossLayer = malenia.animator.GetLayerIndex("Action Override");
+        var bossState = bossLayer >= 0 ? malenia.animator.GetCurrentAnimatorStateInfo(bossLayer) : default;
+        bool bossPlayingThrow = bossLayer >= 0 && bossState.shortNameHash == Animator.StringToHash(ThrowEndState);
+        float frame = bossState.normalizedTime * ThrowEndClipFrames;
+
+        if (throwVictim != null && (!IsLiveTarget(malenia) || !IsLiveTarget(throwVictim) ||
+            frame >= BladeReleaseFrame && bossPlayingThrow ||
+            !bossPlayingThrow && Time.frameCount > throwRequestFrame + 1))
+            throwVictim = null;
+
+        if (grabbedPlayer == null)
+            return;
+
+        if (!IsLiveTarget(malenia) || !IsLiveTarget(grabbedPlayer) || !grabbedPlayer.IsOwner)
+        {
+            grabbedPlayer = null;
+            return;
+        }
+
+        int playerLayer = grabbedPlayer.animator.GetLayerIndex("Action Override");
+        bool playerPlayingThrow = playerLayer >= 0 &&
+            grabbedPlayer.animator.GetCurrentAnimatorStateInfo(playerLayer).shortNameHash == Animator.StringToHash(ThrownState);
+        if (!bossPlayingThrow || !playerPlayingThrow)
+        {
+            // Boss and victim RPCs are sent on different NetworkObjects.
+            if (grabStatesStarted || Time.unscaledTime > grabStateDeadline)
+                grabbedPlayer = null;
+            return;
+        }
+
+        grabStatesStarted = true;
+        if (frame >= BladeReleaseFrame)
+        {
+            grabbedPlayer = null;
+            return;
+        }
+
+        if (frame < HandReleaseFrame && grabbedNeck != null)
+        {
+            ApplyThrowContact(grabCheckTransform.TransformPoint(grabHandContactOffset), grabbedNeck.position);
+        }
+        else if (frame >= BladeCatchStartFrame && grabbedChest != null && swordDamageCollider != null)
+        {
+            if (!catchingOnBlade)
+            {
+                bladeCatchOffset = contactOffset;
+                catchingOnBlade = true;
+            }
+
+            Vector3 bladePoint = swordDamageCollider.transform.TransformPoint(grabBladeContactOffset);
+            float blend = Mathf.InverseLerp(BladeCatchStartFrame, BladeCatchFullFrame, frame);
+            ApplyThrowContact(bladePoint, grabbedChest.position, Mathf.SmoothStep(0f, 1f, blend));
+        }
+    }
+
+    private void ApplyThrowContact(Vector3 contactPoint, Vector3 victimBonePosition, float weight = 1f)
+    {
+        Vector3 targetOffset = contactOffset + contactPoint - victimBonePosition;
+        Vector3 nextOffset = Vector3.Lerp(bladeCatchOffset, targetOffset, weight);
+        grabbedPlayer.transform.position += nextOffset - contactOffset;
+        contactOffset = nextOffset;
     }
 
     public void RememberCriticalAttacker(CharacterManager attacker)
@@ -181,6 +340,12 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
         swordDamageCollider.poiseDamage = basePoiseDamage * katanaAttackModifier;
     }
 
+    public void SetRapidSlashDamage()
+    {
+        swordDamageCollider.physicalDamage = baseDamage * rapidSlashAttackModifier;
+        swordDamageCollider.poiseDamage = basePoiseDamage * rapidSlashAttackModifier;
+    }
+
     public void SetKick01Damage()
     {
         kick01DamageCollider.physicalDamage = baseDamage * kickAttackModifier;
@@ -209,7 +374,8 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
     {
         if (attackInterrupted)
             return;
-
+        swordTrail.Clear();
+        swordTrail.emitting = true;
         swordDamageCollider.EnableDamageCollider();
     }
 
@@ -233,7 +399,8 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
     {
         if (attackInterrupted)
             return;
-
+        swordTrail.Clear();
+        swordTrail.emitting = true;
         bodyDamageCollider.EnableDamageCollider();
     }
 
@@ -242,6 +409,8 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
         if (attackInterrupted)
             return;
 
+        swordTrail.Clear();
+        swordTrail.emitting = true;
         aerialFlurry_DamageCollider.EnableDamageCollider();
     }
 
@@ -257,6 +426,9 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
             bodyDamageCollider.DisableDamageCollider();
         if (aerialFlurry_DamageCollider)
             aerialFlurry_DamageCollider.DisableDamageCollider();
+
+        swordTrail.Clear();
+        swordTrail.emitting = false;
     }
 
     public override void PivotTowardsTarget(AICharacterManager aiCharacter)

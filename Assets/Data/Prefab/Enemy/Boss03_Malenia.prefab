@@ -517,6 +517,166 @@ CapsuleCollider:
   m_Height: 0.36
   m_Direction: 1
   m_Center: {x: 0, y: 0.102, z: 0}
+--- !u!1 &931309217386346980
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2128141917413117693}
+  - component: {fileID: 713884194483550345}
+  m_Layer: 10
+  m_Name: Sword Trail
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2128141917413117693
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 931309217386346980}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.062, y: 1.259, z: -0.055}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9044732761549621067}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!96 &713884194483550345
+TrailRenderer:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 931309217386346980}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 0
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 94c4b20427243754a8e72b9b54e03c7c, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Time: 0.2
+  m_PreviewTimeScale: 1
+  m_Parameters:
+    serializedVersion: 3
+    widthMultiplier: 0.5
+    widthCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.9021276
+        value: 0.4689923
+        inSlope: -1.5937382
+        outSlope: -1.5937382
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.6347517
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -5.8295155
+        outSlope: -5.8295155
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.15217237
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    colorGradient:
+      serializedVersion: 2
+      key0: {r: 1, g: 0.95686275, b: 0.8627451, a: 1}
+      key1: {r: 1, g: 0.9322916, b: 0.83333325, a: 0.8}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 29491
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 29491
+      atime2: 65535
+      atime3: 65535
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: 0
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 3
+    numCornerVertices: 0
+    numCapVertices: 0
+    alignment: 0
+    textureMode: 0
+    textureScale: {x: 1, y: 1}
+    shadowBias: 0.5
+    generateLightingData: 0
+  m_MinVertexDistance: 0.02
+  m_Autodestruct: 0
+  m_Emitting: 0
+  m_ApplyActiveColorSpace: 1
 --- !u!1 &999545249096982831
 GameObject:
   m_ObjectHideFlags: 0
@@ -1324,7 +1484,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 398166142291385317}
-  - {fileID: 2363002259006286838}
   m_Father: {fileID: 2340376182461893186}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &6032974569196142353
@@ -2795,6 +2954,7 @@ Transform:
   - {fileID: 6063366698895574484}
   - {fileID: 6240010697746502798}
   - {fileID: 8487084589586752770}
+  - {fileID: 2363002259006286838}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &10399693318297095
@@ -2898,7 +3058,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 188803410
+  GlobalObjectIdHash: 1967907009
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -3381,7 +3541,7 @@ MonoBehaviour:
   footstepSFXStone:
   - {fileID: 8300000, guid: 29536eb6a0b57b04596917e9e6193bcb, type: 3}
   pickUpItemSFX: {fileID: 0}
-  stanceBreakSFX: {fileID: 0}
+  stanceBreakSFX: {fileID: 8300000, guid: f484424462fac5e47ac8907ef8facec7, type: 3}
   restoreSiteOfGraceSFX: {fileID: 0}
   flaskDrinkSFX: {fileID: 0}
   audioSource: {fileID: 1233225204940292075}
@@ -3412,11 +3572,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AIMaleniaCharacterAnimatorManager
   applyRootMotion: 0
+  parry_To_Be_Riposted_01: Parried_01
   hit_Forward_Medium_01: Hit_Forward_Medium_01
   hit_Back_Medium_01: Hit_Back_Medium_01
   hit_Left_Medium_01: Hit_Left_Medium_01
   hit_Right_Medium_01: Hit_Right_Medium_01
-  hasPingHitAnimation: 0
+  hasPingHitAnimation: 1
   hit_Forward_Ping_01: Hit_Forward_Ping_01
   hit_Back_Ping_01: Hit_Back_Ping_01
   hit_Left_Ping_01: Hit_Left_Ping_01
@@ -3463,13 +3624,16 @@ MonoBehaviour:
   ignoreStanceBreak: 0
   stanceRegenerationTimer: 15
   defaultTimeUntilStanceRegenerationBegins: 15
+  swordTrail: {fileID: 713884194483550345}
   currentDistanceBand: 3
   range: 0.25
   pointBlankDistance: 1.35
   nearDistance: 2.95
   midDistance: 7.25
   grabCheckTransform: {fileID: 398166142291385317}
-  grabVictimAnchor: {fileID: 0}
+  grabVictimAnchor: {fileID: 2363002259006286838}
+  grabHandContactOffset: {x: -0.1454, y: 0.1503, z: 0.0163}
+  grabBladeContactOffset: {x: 0, y: 0.29, z: 0.01}
   swordDamageCollider: {fileID: 6060877121488676188}
   kick01DamageCollider: {fileID: 7411616565305060831}
   kick02DamageCollider: {fileID: 6889695116740032855}
@@ -3478,12 +3642,14 @@ MonoBehaviour:
   canCombo: 0
   attackInterrupted: 0
   canInterruptAttack: 0
-  baseDamage: 50
-  basePoiseDamage: 25
+  baseDamage: 40
+  basePoiseDamage: 20
   katanaAttackModifier: 1
-  bodyAttackModifier: 1
-  kickAttackModifier: 1
-  aerialFlurry_Modifier: 1
+  rapidSlashAttackModifier: 0.6
+  throwDamageModifier: 1.8
+  bodyAttackModifier: 1.2
+  kickAttackModifier: 0.65
+  aerialFlurry_Modifier: 0.45
 --- !u!114 &1778686534250682890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5679,11 +5845,11 @@ Transform:
   m_GameObject: {fileID: 5379301777297234723}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.021, y: 0.184, z: -0.006}
+  m_LocalPosition: {x: 0.05, y: 0, z: 1.56}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1378104460500477320}
+  m_Father: {fileID: 4237107941987638185}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5388434504283936399
 GameObject:
@@ -9309,7 +9475,8 @@ Transform:
   m_LocalPosition: {x: 0.019, y: 0.009, z: -0.039}
   m_LocalScale: {x: 0.8, y: 2, z: 0.8}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2128141917413117693}
   m_Father: {fileID: 4067055195360602977}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -10.229}
 --- !u!33 &9070517325502387261

@@ -54,6 +54,8 @@ public enum WeaponClass
     CurvedSword,
     Hammer,
     Rapier,
+    Greatsword,
+    ColossalSword,
 }
 
 public enum DualWieldGroup
@@ -65,6 +67,8 @@ public enum DualWieldGroup
     GreatAxe,
     Hammer,
     Rapier,
+    Greatsword,
+    ColossalSword,
 }
 
 public enum SpellClass

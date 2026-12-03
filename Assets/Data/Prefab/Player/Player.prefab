@@ -61827,6 +61827,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   applyRootMotion: 0
+  parry_To_Be_Riposted_01: Parried_01
   hit_Forward_Medium_01: Hit_Forward_Medium_01
   hit_Back_Medium_01: Hit_Back_Medium_01
   hit_Left_Medium_01: Hit_Left_Medium_01

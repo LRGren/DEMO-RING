@@ -285,12 +285,17 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
 
     public bool AttemptToPerformDodge(Vector3 rollDirection)
     {
-        if (player.playerNetworkManager.currentStamina.Value <= 0)
+        if (player.playerNetworkManager.currentStamina.Value <= 0 ||
+            player.playerNetworkManager.isAttacking.Value)
             return false;
+
+        int layer = player.animator.GetLayerIndex("Action Override");
+        bool isTransitioning = layer >= 0 && player.animator.IsInTransition(layer);
+        bool canStartDodge = canRoll && !player.isPerformingAction && !isTransitioning;
 
         if (rollDirection != Vector3.zero)
         {
-            if (!TryGetRollAnimation(out string rollAnimation))
+            if (!TryGetRollAnimation(layer, canStartDodge, isTransitioning, out string rollAnimation))
                 return false;
 
             player.transform.rotation = Quaternion.LookRotation(rollDirection);
@@ -300,7 +305,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         }
         else
         {
-            if (!canRoll)
+            if (!canStartDodge)
                 return false;
 
             // 后跳
@@ -312,23 +317,36 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         return true;
     }
 
-    private bool TryGetRollAnimation(out string rollAnimation)
+    public bool CanBufferRoll()
     {
-        rollAnimation = ForwardRollState;
+        if (!isRolling || player.playerNetworkManager.isAttacking.Value)
+            return false;
 
         int layer = player.animator.GetLayerIndex("Action Override");
         if (layer < 0)
-            return canRoll;
-
-        AnimatorStateInfo state = player.animator.GetCurrentAnimatorStateInfo(layer);
-        if (!state.IsTag("Roll"))
-            return canRoll;
-
-        if (!canRoll && (!isRolling || !player.isPerformingAction ||
-                         player.animator.IsInTransition(layer) || state.normalizedTime < RollChainStart))
             return false;
 
-        // 即使正在从翻滚过渡回 Empty，也从另一状态的起点开始下一滚。
+        AnimatorStateInfo state = player.animator.IsInTransition(layer)
+            ? player.animator.GetNextAnimatorStateInfo(layer)
+            : player.animator.GetCurrentAnimatorStateInfo(layer);
+        return state.IsTag("Roll");
+    }
+
+    private bool TryGetRollAnimation(int layer, bool canStartDodge, bool isTransitioning, out string rollAnimation)
+    {
+        rollAnimation = ForwardRollState;
+
+        if (canStartDodge)
+            return true;
+
+        if (layer < 0 || !isRolling || !player.isPerformingAction || isTransitioning)
+            return false;
+
+        AnimatorStateInfo state = player.animator.GetCurrentAnimatorStateInfo(layer);
+        if (!state.IsTag("Roll") || state.normalizedTime < RollChainStart)
+            return false;
+
+        // 交替使用两个翻滚状态，让下一滚从起点开始。
         if (state.shortNameHash == Animator.StringToHash(ForwardRollState))
             rollAnimation = ChainedRollState;
 

@@ -177,7 +177,8 @@ public class LightAttackWeaponItemAction : WeaponItemAction
     {
         bool isTwoHanding = playerPerformingAction.playerNetworkManager.isTwoHandingWeapon.Value;
         string airborneState = isTwoHanding ? th_jump_Attack_01 : jump_Attack_01;
-        string groundLightAttackState = isTwoHanding ? th_light_Attack_01 : light_Attack_01;
+        bool hasDedicatedGroundAttack = weaponPerformingAction.weaponClass is WeaponClass.Greatsword or WeaponClass.ColossalSword;
+        string groundLightAttackState = hasDedicatedGroundAttack ? null : (isTwoHanding ? th_light_Attack_01 : light_Attack_01);
         playerPerformingAction.playerLocomotionManager.PerformJumpAttack(
             weaponPerformingAction, AttackType.JumpLightAttack01, airborneState, groundLightAttackState);
     }

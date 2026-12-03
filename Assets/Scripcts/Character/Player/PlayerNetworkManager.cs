@@ -133,6 +133,22 @@ public class PlayerNetworkManager : CharacterNetworkManager
         }
     }
 
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server)]
+    public void BeginMaleniaThrowRpc(NetworkObjectReference bossReference, uint sequence, Vector3 position, Quaternion rotation)
+    {
+        if (IsOwner && bossReference.TryGet(out NetworkObject boss, NetworkManager) &&
+            boss.TryGetComponent(out AIMaleniaCharacterCombatManager combat))
+            combat.BeginLocalGrab(player, sequence, position, rotation);
+    }
+
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server)]
+    public void ApplyMaleniaThrowDamageRpc(NetworkObjectReference bossReference, uint sequence, int damage)
+    {
+        if (IsOwner && bossReference.TryGet(out NetworkObject boss, NetworkManager) &&
+            boss.TryGetComponent(out AIMaleniaCharacterCombatManager combat))
+            combat.ApplyLocalThrowDamage(player, sequence, damage);
+    }
+
     // Aiming
     public void OnIsAimingChanged(bool old, bool isAiming)
     {
