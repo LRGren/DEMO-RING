@@ -37,6 +37,7 @@ public class CharacterNetworkManager : NetworkBehaviour
     public NetworkVariable<bool> isSprinting = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<bool> isJumping = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<bool> isChargingAttack = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+    public NetworkVariable<bool> isHoldingAshOfWar = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<bool> isRipostable = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<bool> isBeingRiposted = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
@@ -123,6 +124,11 @@ public class CharacterNetworkManager : NetworkBehaviour
     public void OnIsChargingAttackChanged(bool old, bool newStatus)
     {
         character.animator.SetBool("isChargingAttack", isChargingAttack.Value);
+    }
+
+    public void OnIsHoldingAshOfWarChanged(bool old, bool newStatus)
+    {
+        character.animator.SetBool("isHoldingAshOfWar", isHoldingAshOfWar.Value);
     }
 
     public void OnIsMovingChanged(bool old, bool newStatus)

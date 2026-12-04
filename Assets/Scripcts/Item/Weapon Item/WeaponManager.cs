@@ -43,5 +43,9 @@ public class WeaponManager : MonoBehaviour
         meleeWeaponDamageCollider.jump_Light_Attack_01_Modifier = weaponItem.jump_Light_Attack_01_Modifier;
         meleeWeaponDamageCollider.jump_Heavy_Attack_01_Modifier = weaponItem.jump_Heavy_Attack_01_Modifier;
 
+        meleeWeaponDamageCollider.hunt_giant_01_Modifier = weaponItem.hunt_Giant_01_Modifier;
+
+        meleeWeaponDamageCollider.square_Light_Attack_01_Modifier = weaponItem.square_Light_Attack_01_Modifier;
+        meleeWeaponDamageCollider.square_Heavy_Attack_01_Modifier = weaponItem.square_Heavy_Attack_01_Modifier;
     }
 }

@@ -24,6 +24,9 @@ public class PlayerCombatManager : CharacterCombatManager
     public bool canComboWithOffHandWeapon = false;
     public bool isUsingItem = false;
 
+    [Header("Ash of War Flags")]
+    public bool canPerformSquareOffTypeAshOfWar = false;
+
     protected override void Awake()
     {
         base.Awake();
@@ -201,6 +204,9 @@ public class PlayerCombatManager : CharacterCombatManager
                 break;
             case AttackType.JumpHeavyAttack01:
                 staminaCost *= currentWeaponBedingUsed.jumpHeavyAttackStaminaModifier;
+                break;
+            case AttackType.HuntGiant01:
+                staminaCost *= currentWeaponBedingUsed.huntGiantStaminaModifier;
                 break;
             default:
                 break;
@@ -498,6 +504,37 @@ public class PlayerCombatManager : CharacterCombatManager
         player.playerEquipmentManager.CloseAllWeaponDamageColliders();
     }
 
+    public void AnimationStartEventForAshOfWar()
+    {
+        if (player.playerCombatManager.currentWeaponBedingUsed == null)
+            return;
 
+        if (player.playerCombatManager.currentWeaponBedingUsed.ashOfWar_Action == null)
+            return;
+
+        player.playerCombatManager.currentWeaponBedingUsed.ashOfWar_Action.AnimationStartEvent(player);
+    }
+
+    public void AnimationEndEventForAshOfWar()
+    {
+        if (player.playerCombatManager.currentWeaponBedingUsed == null)
+            return;
+
+        if (player.playerCombatManager.currentWeaponBedingUsed.ashOfWar_Action == null)
+            return;
+
+        player.playerCombatManager.currentWeaponBedingUsed.ashOfWar_Action.AnimationEndEvent(player);
+    }
+
+    public void DeductionForAshOfWar()
+    {
+        if (player.playerCombatManager.currentWeaponBedingUsed == null)
+            return;
+
+        if (player.playerCombatManager.currentWeaponBedingUsed.ashOfWar_Action == null)
+            return;
+
+        player.playerCombatManager.currentWeaponBedingUsed.ashOfWar_Action.Deduction(player);
+    }
 
 }

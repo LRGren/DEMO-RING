@@ -1,11 +1,11 @@
 fileFormatVersion: 2
-guid: 2aa32bb4fb584df4285b31cb8a9d0a6f
+guid: a4324e28ba3e2254cb46c549d30582b7
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
   externalObjects: {}
   materials:
-    materialImportMode: 0
+    materialImportMode: 2
     materialName: 0
     materialSearch: 1
     materialLocation: 1
@@ -18,12 +18,25 @@ ModelImporter:
     removeConstantScaleCurves: 0
     motionNodeName: 
     animationImportErrors: 
-    animationImportWarnings: 
+    animationImportWarnings: "\nClip 'Armature|Square_Off_Walk_R_01' has import animation
+      warnings that might lower retargeting quality:\nNote: Activate translation
+      DOF on avatar to improve retargeting quality.\n\t'Spine_01' has translation
+      animation that will be discarded.\n\t'Spine_01' has scale animation that will
+      be discarded.\n\t'Spine_02' has scale animation that will be discarded.\n\t'Spine_03'
+      has scale animation that will be discarded.\n\t'Neck' has scale animation that
+      will be discarded.\n\t'Head' has scale animation that will be discarded.\n\t'Clavicle_L'
+      has scale animation that will be discarded.\n\t'Shoulder_L' has scale animation
+      that will be discarded.\n\t'Elbow_L' has scale animation that will be discarded.\n\t'Hand_L'
+      has translation animation that will be discarded.\n\t'Hand_L' has scale animation
+      that will be discarded.\n\t'Shoulder_R' has translation animation that will
+      be discarded.\n\t'Shoulder_R' has scale animation that will be discarded.\n\t'Elbow_R'
+      has scale animation that will be discarded.\n\t'Hand_R' has scale animation
+      that will be discarded.\n"
     animationRetargetingWarnings: 
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
     importConstraints: 0
-    animationCompression: 1
+    animationCompression: 3
     animationRotationError: 0.5
     animationPositionError: 0.5
     animationScaleError: 0.5
@@ -32,18 +45,18 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: c0000_a615_040052
-      takeName: c0000_a615_040052
-      internalID: -1176652082155119864
+      name: Armature|Square_Off_Walk_R_01
+      takeName: Armature|Square_Off_Walk_R_01
+      internalID: -8046654073238989964
       firstFrame: 0
-      lastFrame: 40
+      lastFrame: 34
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
       cycleOffset: 0
       loop: 0
       hasAdditiveReferencePose: 0
-      loopTime: 0
+      loopTime: 1
       loopBlend: 0
       loopBlendOrientation: 1
       loopBlendPositionY: 1
@@ -751,7 +764,8 @@ ModelImporter:
     hasTranslationDoF: 0
     hasExtraRoot: 1
     skeletonHasParents: 1
-  lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: 0ad932253e8dc8841948afa5d1a0d051, type: 3}
+  lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: 0ad932253e8dc8841948afa5d1a0d051,
+    type: 3}
   autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 3
   humanoidOversampling: 1

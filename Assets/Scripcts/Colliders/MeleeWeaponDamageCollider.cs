@@ -23,6 +23,11 @@ public class MeleeWeaponDamageCollider : DamageCollider
     public float jump_Light_Attack_01_Modifier;
     public float jump_Heavy_Attack_01_Modifier;
 
+    [Header("Ash Of War")]
+    public float hunt_giant_01_Modifier;
+    public float square_Light_Attack_01_Modifier;
+    public float square_Heavy_Attack_01_Modifier;
+
     protected override void Awake()
     {
         base.Awake();
@@ -157,6 +162,15 @@ public class MeleeWeaponDamageCollider : DamageCollider
                 break;
             case AttackType.JumpHeavyAttack01:
                 ApplyAttackModifier(jump_Heavy_Attack_01_Modifier, damageEffect);
+                break;
+            case AttackType.HuntGiant01:
+                ApplyAttackModifier(hunt_giant_01_Modifier, damageEffect);
+                break;
+            case AttackType.SquareOffLightAttack01:
+                ApplyAttackModifier(square_Light_Attack_01_Modifier, damageEffect);
+                break;
+            case AttackType.SquareOffHeavyAttack01:
+                ApplyAttackModifier(square_Heavy_Attack_01_Modifier, damageEffect);
                 break;
             default:
                 break;

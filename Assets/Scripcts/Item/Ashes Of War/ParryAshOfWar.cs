@@ -13,7 +13,6 @@ public class ParryAshOfWar : AshOfWar
             return;
 
         DeductStamina(playerPerformingAction);
-        DeductFocusPoints(playerPerformingAction);
 
         PerformParryTypeBasedOnWeapon(playerPerformingAction);
 

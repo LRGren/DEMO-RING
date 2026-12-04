@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unarmedWeapon: {fileID: 11400000, guid: 910b8aa8aaee5f6428bfd2b3e45a746f, type: 2}
-  characterDropPickUpItemPrefab: {fileID: 1590415177872986601, guid: eaae3f86bdc5abf4d95b3c9f310c1ac0,
+  characterDropPickUpItemPrefab: {fileID: 9081125947541991849, guid: b434f00d2c78efd45889e7525f67afd0,
     type: 3}
   weapons:
   - {fileID: 11400000, guid: 910b8aa8aaee5f6428bfd2b3e45a746f, type: 2}
@@ -86,6 +86,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6742f1902adf409bb5a3757ae1389f71, type: 2}
   ashesOfWar:
   - {fileID: 11400000, guid: a8febb1882335494a9a95b6a52d154f3, type: 2}
+  - {fileID: 11400000, guid: 21a9315f9b3b98d409cfed8a1c0d32b7, type: 2}
+  - {fileID: 11400000, guid: 964c06ecaa8dd8e4c98aec4bd829405f, type: 2}
   spells:
   - {fileID: 11400000, guid: 63bc88de29f5e0347ac9eba3758c76e6, type: 2}
   - {fileID: 11400000, guid: 26979afd063ecee4fb4309c827b28997, type: 2}
@@ -96,6 +98,7 @@ MonoBehaviour:
   quickSlotItems:
   - {fileID: 11400000, guid: f571f742dac8c2845ae72dec2ddbd06e, type: 2}
   - {fileID: 11400000, guid: 8fc4faae818fe52428576c4e5d338102, type: 2}
+  - {fileID: 11400000, guid: 636b97032cdd28f4b9ad6df80841469f, type: 2}
   weaponKey: 10000
   headKey: 20000
   bodyKey: 30000

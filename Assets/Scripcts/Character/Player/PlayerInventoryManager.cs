@@ -47,7 +47,23 @@ public class PlayerInventoryManager : CharacterInventoryManager
     public Item testItem;
     public bool testItemAdded = false;
 
-    //自己添加的
+    public WeaponItem GetCurrentUsingWeapon()
+    {
+        if (player.playerNetworkManager.isTwoHandingWeapon.Value)
+        {
+            return currentTwoHandedWeapon;
+        }
+        else if (player.playerNetworkManager.isUsingRightHand.Value)
+        {
+            return currentRightHandWeapon;
+        }
+        else if (player.playerNetworkManager.isUsingLeftHand.Value)
+        {
+            return currentLeftHandWeapon;
+        }
+        return null;
+    }
+
     override protected void Awake()
     {
         base.Awake();

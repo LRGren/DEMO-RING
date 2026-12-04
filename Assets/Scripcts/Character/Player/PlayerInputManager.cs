@@ -56,6 +56,7 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] private bool RT_Input = false;
     [SerializeField] private bool hold_RT_Input = false;
     [SerializeField] private bool LT_Input = false;
+    [SerializeField] private bool hold_LT_Input = false;
 
     [Header("D-pad Inputs")]
     [SerializeField] private bool switch_Right_Weapons_Input = false;
@@ -71,7 +72,7 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] private bool que_LB_Input = false;
     [SerializeField] private bool que_RT_Input = false;
     [SerializeField] private bool que_Dodge_Input = false;
-    private Vector3 queuedRollDirection;
+    [SerializeField] private Vector3 queuedRollDirection;
 
     [Header("UI Inputs")]
     [SerializeField] private bool openCharacterMenuInput = false;
@@ -170,7 +171,9 @@ public class PlayerInputManager : MonoBehaviour
             playerControls.PlayerActions.HoldRT.performed += i => hold_RT_Input = true;
             playerControls.PlayerActions.HoldRT.canceled += i => hold_RT_Input = false;
 
-            playerControls.PlayerActions.LT.performed += i => LT_Input = true;
+            playerControls.PlayerActions.LT.started += i => LT_Input = true;
+            playerControls.PlayerActions.HoldLT.performed += i => hold_LT_Input = true;
+            playerControls.PlayerActions.HoldLT.canceled += i => hold_LT_Input = false;
 
             //Lock On
             playerControls.PlayerActions.LockOn.performed += i => lock_On_Input = true;
@@ -252,6 +255,7 @@ public class PlayerInputManager : MonoBehaviour
         HandleHoldLBInput();
         HandleRTInput();
         HandleHoldRTInput();
+        HandleHoldLTInput();
         HandleLTInput();
 
         HandleSwitchRightWeaponsInput();
@@ -584,6 +588,19 @@ public class PlayerInputManager : MonoBehaviour
                 return;
             }
 
+            if (player.playerCombatManager.canPerformSquareOffTypeAshOfWar)
+            {
+                if (player.playerInventoryManager.GetCurrentUsingWeapon().ashOfWar_Action is SquareOffAshOfWar squareOffAshOfWar
+                    && player.playerCombatManager.canPerformSquareOffTypeAshOfWar)
+                {
+                    player.playerCombatManager.currentAttackType = AttackType.SquareOffLightAttack01;
+                    squareOffAshOfWar.PlayAttackAnimationBasedOnAttackType(player);
+                    player.playerCombatManager.canPerformSquareOffTypeAshOfWar = false;
+                    return;
+                }
+            }
+
+
             if (!player.playerNetworkManager.isTwoHandingWeapon.Value)
             {
                 player.playerNetworkManager.SetCharacterActionHand(true);
@@ -667,6 +684,8 @@ public class PlayerInputManager : MonoBehaviour
                 else
                 {
                     player.playerNetworkManager.SetCharacterActionHand(true);
+                    if (!playerControls.PlayerActions.LBShield.IsPressed())
+                        return;
                     player.playerCombatManager.PerformWeaponBasedAction(player.playerInventoryManager.currentRightHandWeapon.oh_LB_Block_Action, player.playerInventoryManager.currentRightHandWeapon);
                 }
             }
@@ -704,6 +723,18 @@ public class PlayerInputManager : MonoBehaviour
                 return;
             }
 
+            if (player.playerCombatManager.canPerformSquareOffTypeAshOfWar)
+            {
+                if (player.playerInventoryManager.GetCurrentUsingWeapon().ashOfWar_Action is SquareOffAshOfWar squareOffAshOfWar
+                    && player.playerCombatManager.canPerformSquareOffTypeAshOfWar)
+                {
+                    player.playerCombatManager.currentAttackType = AttackType.SquareOffHeavyAttack01;
+                    squareOffAshOfWar.PlayAttackAnimationBasedOnAttackType(player);
+                    player.playerCombatManager.canPerformSquareOffTypeAshOfWar = false;
+                    return;
+                }
+            }
+
             if (player.playerNetworkManager.isTwoHandingWeapon.Value)
             {
                 if (player.playerNetworkManager.isTwoHandingRightWeapon.Value)
@@ -735,6 +766,18 @@ public class PlayerInputManager : MonoBehaviour
         network.isChargingAttack.Value = hold_RT_Input
             && player.isPerformingAction
             && usingRTHand
+            && !player.playerCombatManager.isUsingItem;
+    }
+
+    private void HandleHoldLTInput()
+    {
+        var network = player.playerNetworkManager;
+        bool ltUsesLeftHand = network.isTwoHandingWeapon.Value && network.isTwoHandingLeftWeapon.Value;
+        bool usingLTHand = ltUsesLeftHand ? network.isUsingLeftHand.Value : network.isUsingRightHand.Value;
+
+        network.isHoldingAshOfWar.Value = hold_LT_Input
+            && player.isPerformingAction
+            && usingLTHand
             && !player.playerCombatManager.isUsingItem;
     }
 

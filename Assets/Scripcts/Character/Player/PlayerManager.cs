@@ -133,6 +133,7 @@ public class PlayerManager : CharacterManager
 
         //FLAGS
         playerNetworkManager.isChargingAttack.OnValueChanged += playerNetworkManager.OnIsChargingAttackChanged;
+        playerNetworkManager.isHoldingAshOfWar.OnValueChanged += playerNetworkManager.OnIsHoldingAshOfWarChanged;
 
         //Spell
         playerNetworkManager.currentMaxSpellCapacity.OnValueChanged += playerNetworkManager.OnCurrentMaxSpellCapacityChanged;
@@ -248,6 +249,7 @@ public class PlayerManager : CharacterManager
 
         //FLAGS
         playerNetworkManager.isChargingAttack.OnValueChanged -= playerNetworkManager.OnIsChargingAttackChanged;
+        playerNetworkManager.isHoldingAshOfWar.OnValueChanged -= playerNetworkManager.OnIsHoldingAshOfWarChanged;
     }
 
     private void OnClientConnecterCallback(ulong clientId)

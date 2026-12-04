@@ -30,6 +30,7 @@ public class ResetActionFlags : StateMachineBehaviour
             player.playerEquipmentManager.ClosePairedWeaponDamageColliders();
             player.playerEquipmentManager.UnhideWeaponModels();
             player.playerLocomotionManager.canRun = true;
+            player.playerCombatManager.canPerformSquareOffTypeAshOfWar = false;
             if (player.playerCombatManager.isUsingItem)
             {
                 player.playerCombatManager.isUsingItem = false;

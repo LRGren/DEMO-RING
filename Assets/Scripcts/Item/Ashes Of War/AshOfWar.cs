@@ -23,12 +23,26 @@ public class AshOfWar : Item
 
     protected virtual void DeductFocusPoints(PlayerManager playerPerformingAction)
     {
-
+        playerPerformingAction.playerNetworkManager.currentFocusPoints.Value -= focusPointsCost;
     }
 
     protected virtual void DeductStamina(PlayerManager playerPerformingAction)
     {
         playerPerformingAction.playerNetworkManager.currentStamina.Value -= staminaCost;
+    }
+
+    public virtual void AnimationStartEvent(PlayerManager playerPerformingAction)
+    {
+    }
+
+    public virtual void AnimationEndEvent(PlayerManager playerPerformingAction)
+    {
+    }
+
+    public virtual void Deduction(PlayerManager playerPerformingAction)
+    {
+        DeductStamina(playerPerformingAction);
+        DeductFocusPoints(playerPerformingAction);
     }
 
 }

@@ -70,6 +70,11 @@ public class WeaponItem : EquipmentItem
     public float jump_Light_Attack_01_Modifier = 1.2f;
     public float jump_Heavy_Attack_01_Modifier = 1.8f;
 
+    [Header("Ash Of War")]
+    public float hunt_Giant_01_Modifier = 2.2f;
+    public float square_Light_Attack_01_Modifier = 2.0f;
+    public float square_Heavy_Attack_01_Modifier = 2.4f;
+
     //暴击伤害修饰 等等
 
     [Header("Stamina Cost Modifiers")]
@@ -86,6 +91,7 @@ public class WeaponItem : EquipmentItem
     public float backstepAttackStaminaModifier = 1.0f;
     public float jumpLightAttackStaminaModifier = 1.0f;
     public float jumpHeavyAttackStaminaModifier = 1.5f;
+    public float huntGiantStaminaModifier = 1.7f;
 
     //基于物品的动作 （RB,RT,LB,LT）
     [Header("Weapon Actions")]
