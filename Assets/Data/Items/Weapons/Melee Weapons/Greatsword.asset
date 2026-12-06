@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Greatsword
   itemIcon: {fileID: 21300000, guid: c84ccd7416ca37645a193aa8f6157839, type: 3}
-  itemDescription: A broad blade for heavy cuts.
+  itemDescription: 'A large, broad-bladed sword whose weight lends force to committed cuts.'
   itemID: 10014
   itemWeight: 9
   dualWieldGroup: 7
@@ -35,7 +35,9 @@ MonoBehaviour:
   holyDamage: 0
   lightningDamage: 0
   criticalDamage: 100
-  poiseDamage: 34
+  poiseDamage: 5.5
+  chargedHeavyPoiseDamage: 33
+  twoHandedChargedHeavyPoiseDamage: 36.3
   physicalDamageAbsorption: 45
   magicalDamageAbsorption: 30
   fireDamageAbsorption: 30

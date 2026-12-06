@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Berserker Armor
   itemIcon: {fileID: 21300000, guid: e3bce471841927c4b89ea92bf093498a, type: 3}
-  itemDescription: 'Asymmetric armor protects the shoulders while leaving room for heavy swings.'
+  itemDescription: 'Asymmetric battle armor with heavier plating over one shoulder, leaving the other free for broad swings.'
   itemID: 30010
   itemWeight: 5.1
   physicalDamageAbsorption: 6.1

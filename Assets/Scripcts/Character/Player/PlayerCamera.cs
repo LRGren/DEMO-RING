@@ -46,6 +46,9 @@ public class PlayerCamera : MonoBehaviour
     public Transform aimingFollowTransform;
     public Vector3 aimDirection;
 
+    [Header("Cinema")]
+    [SerializeField, Min(0f)] private float thrownCameraExtraDistance = 1.5f;
+
     private void Awake()
     {
         if (instance == null)
@@ -62,6 +65,18 @@ public class PlayerCamera : MonoBehaviour
     {
         DontDestroyOnLoad(gameObject);
         cameraZPosition = cameraObject.transform.localPosition.z;
+    }
+
+    private bool IsPlayerBeingThrown()
+    {
+        Animator animator = player.animator;
+        int layer = animator.GetLayerIndex("Action Override");
+        if (layer < 0)
+            return false;
+
+        return animator.GetCurrentAnimatorStateInfo(layer).IsTag("Thrown")
+            || (animator.IsInTransition(layer)
+                && animator.GetNextAnimatorStateInfo(layer).IsTag("Thrown"));
     }
 
     public void HandleAllCameraActions()
@@ -175,7 +190,9 @@ public class PlayerCamera : MonoBehaviour
 
     private void HandleCollisions()
     {
-        targetCameraZPosition = cameraZPosition;
+        bool beingThrown = IsPlayerBeingThrown();
+
+        targetCameraZPosition = beingThrown ? cameraZPosition - thrownCameraExtraDistance : cameraZPosition;
 
         RaycastHit hit;
         Vector3 direction = cameraObject.transform.position - cameraPivotTransform.position;
@@ -194,7 +211,7 @@ public class PlayerCamera : MonoBehaviour
         }
 
 
-        if (player.playerNetworkManager.isAiming.Value)
+        if (player.playerNetworkManager.isAiming.Value && !beingThrown)
         {
             cameraObjectPosition.z = 0;
             cameraObject.transform.localPosition = cameraObjectPosition;
@@ -340,10 +357,13 @@ public class PlayerCamera : MonoBehaviour
 
     public IEnumerator WaitThenFindNewTarget()
     {
-        while (player.isPerformingAction)
+        while (player != null && player.isPerformingAction && !player.playerNetworkManager.isAiming.Value)
         {
             yield return null;
         }
+
+        if (player == null || player.playerNetworkManager.isAiming.Value)
+            yield break;
 
         ClearLockOnTargets();
         HandleLocatingLockOnTargets();

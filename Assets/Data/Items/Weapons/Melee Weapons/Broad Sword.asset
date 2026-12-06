@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Broadsword
   itemIcon: {fileID: 21300000, guid: e9619a4d3e5a2e547a2be6069487c392, type: 3}
-  itemDescription: A wide-bladed sword that trades reach for forceful slashes.
+  itemDescription: 'A straight sword forged with a wide blade for sweeping cuts. Its broad edge favors slashing at close range.'
   itemID: 10002
   itemWeight: 4
   dualWieldGroup: 1
@@ -35,7 +35,9 @@ MonoBehaviour:
   holyDamage: 0
   lightningDamage: 0
   criticalDamage: 100
-  poiseDamage: 25
+  poiseDamage: 5
+  chargedHeavyPoiseDamage: 30
+  twoHandedChargedHeavyPoiseDamage: 33
   physicalDamageAbsorption: 47
   magicalDamageAbsorption: 31
   fireDamageAbsorption: 31

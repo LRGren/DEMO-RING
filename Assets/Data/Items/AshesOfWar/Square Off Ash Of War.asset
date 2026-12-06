@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Square Off Ash Of War
   m_EditorClassIdentifier: Assembly-CSharp::SquareOffAshOfWar
   itemName: Square Off
-  itemIcon: {fileID: 0}
-  itemDescription: 
+  itemIcon: {fileID: 9050361825393761752, guid: c2213b4927b85f04a99e9cd9625105ad,
+    type: 3}
+  itemDescription: 'Ready the sword for one of two follow-ups. A light attack rises into the foe''s guard. A heavy attack rushes forward into a thrust.'
   itemID: 60002
   usableWeaponClasses: 010000000900000007000000
   focusPointsCost: 0

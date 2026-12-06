@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 662e4f9015ae889479c72caba415fb64, type: 3}
   m_Name: Azure
   m_EditorClassIdentifier: 
-  itemName: Azure
+  itemName: 'Comet Azur'
   itemIcon: {fileID: 21300000, guid: 959173e2567f7aa47ab4a51f87634212, type: 3}
-  itemDescription: 'Channel a sustained beam of magic. Maintaining the beam consumes FP.'
+  itemDescription: 'Channel a torrent of glintstone magic in a straight beam. Maintaining the spell continues to drain FP.'
   itemID: 70003
   spellClass: 0
   fullCastStaminaCostModifier: 1.5

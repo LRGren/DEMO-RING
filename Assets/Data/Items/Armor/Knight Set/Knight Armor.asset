@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Knight Armor
   itemIcon: {fileID: 21300000, guid: 05f71bccf19aae1408372f437c2e3408, type: 3}
-  itemDescription: 'Layered iron plates protect the torso and shoulders at the cost of extra weight.'
+  itemDescription: 'Overlapping iron plates cover the chest and shoulders. The extra weight is borne by a sturdy harness.'
   itemID: 30008
   itemWeight: 10.6
   physicalDamageAbsorption: 12.4

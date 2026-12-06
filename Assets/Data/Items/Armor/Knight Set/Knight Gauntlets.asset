@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Knight Gauntlets
   itemIcon: {fileID: 21300000, guid: 44dcf4ab5fb409448b0e976d19c3fae2, type: 3}
-  itemDescription: 'Jointed iron gauntlets protect the knuckles while keeping the grip flexible.'
+  itemDescription: 'Jointed iron gauntlets that cover the knuckles while allowing the hand to close around a weapon.'
   itemID: 40009
   itemWeight: 3.5
   physicalDamageAbsorption: 3.1

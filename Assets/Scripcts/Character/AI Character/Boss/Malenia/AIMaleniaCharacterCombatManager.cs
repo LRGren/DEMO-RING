@@ -1,7 +1,7 @@
 using Unity.Netcode;
 using UnityEngine;
 
-public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
+public class AIMaleniaCharacterCombatManager : AIBossCharacterCombatManager
 {
     AIMaleniaCharacterManager malenia;
     private CharacterManager targetBeforeCritical;
@@ -24,6 +24,8 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
     [SerializeField] private Vector3 grabHandContactOffset = new Vector3(-0.1454f, 0.1503f, 0.0163f);
     [SerializeField] private Vector3 grabBladeContactOffset = new Vector3(0f, 0.29f, 0.01f);
 
+    private static readonly int ThrowStartStateHash = Animator.StringToHash("Malenia_Throw_Start");
+    private const float GrabWindowEndNormalizedTime = 0.57f;
     private const string ThrowEndState = "Malenia_Throw_End";
     private const string ThrownState = "Threw_By_Malenia_01";
     private const float ThrowEndClipFrames = 173f;
@@ -32,6 +34,7 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
     private const float BladeCatchFullFrame = 66f;
     private const float BladeReleaseFrame = 121f;
 
+    private bool grabWindowOpen;
     private PlayerManager throwVictim;
     private uint throwSequence;
     private bool throwDamageApplied;
@@ -68,6 +71,10 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
     [SerializeField] private float kickAttackModifier = 1f;
     [SerializeField] private float aerialFlurry_Modifier = 1f;
 
+    public bool IsInAttackState => malenia.currentState == malenia.attack;
+
+    protected override bool CanTriggerStanceBreak => !IsInAttackState;
+
     public override bool CanBeBackstabbed => !characterManager.isDead.Value
         && (base.CanBeBackstabbed || characterManager.characterNetworkManager.isRipostable.Value);
 
@@ -92,6 +99,19 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
             grabCheckTransform == null || grabVictimAnchor == null)
             return;
 
+        grabWindowOpen = true;
+    }
+
+    private void CheckGrabWindow(AnimatorStateInfo attackState)
+    {
+        if (!IsLiveTarget(malenia) || malenia.characterNetworkManager.isBeingRiposted.Value ||
+            attackState.shortNameHash != ThrowStartStateHash ||
+            attackState.normalizedTime >= GrabWindowEndNormalizedTime)
+        {
+            grabWindowOpen = false;
+            return;
+        }
+
         var colliders = Physics.OverlapSphere(grabCheckTransform.position, 1f, WorldUtilityManager.instance.GetCharacterLayers());
         foreach (var collider in colliders)
         {
@@ -100,6 +120,7 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
                 player.playerNetworkManager.isBeingRiposted.Value)
                 continue;
 
+            grabWindowOpen = false;
             StartGrab(player);
             break;
         }
@@ -140,7 +161,7 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
 
     public void ApplyThrowDamage()
     {
-        if (!malenia.IsServer || !IsLiveTarget(malenia) || !IsLiveTarget(throwVictim) || throwDamageApplied)
+        if (!malenia.IsServer || !IsLiveTarget(malenia) || !IsLiveTarget(throwVictim) || attackInterrupted || throwDamageApplied)
             return;
 
         throwDamageApplied = true;
@@ -165,11 +186,19 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
 
     private void LateUpdate()
     {
-        if (throwVictim == null && grabbedPlayer == null)
+        if (!grabWindowOpen && throwVictim == null && grabbedPlayer == null)
             return;
 
         int bossLayer = malenia.animator.GetLayerIndex("Action Override");
         var bossState = bossLayer >= 0 ? malenia.animator.GetCurrentAnimatorStateInfo(bossLayer) : default;
+        if (grabWindowOpen)
+        {
+            var attackState = bossLayer >= 0 && malenia.animator.IsInTransition(bossLayer)
+                ? malenia.animator.GetNextAnimatorStateInfo(bossLayer)
+                : bossState;
+            CheckGrabWindow(attackState);
+        }
+
         bool bossPlayingThrow = bossLayer >= 0 && bossState.shortNameHash == Animator.StringToHash(ThrowEndState);
         float frame = bossState.normalizedTime * ThrowEndClipFrames;
 
@@ -194,7 +223,13 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
         {
             // Boss and victim RPCs are sent on different NetworkObjects.
             if (grabStatesStarted || Time.unscaledTime > grabStateDeadline)
+            {
+                if (!bossPlayingThrow && playerPlayingThrow)
+                    grabbedPlayer.characterAnimatorManager.PlayerTargetActionAnimation(
+                        "Empty", false, false, true, true, true, true);
+
                 grabbedPlayer = null;
+            }
             return;
         }
 
@@ -267,6 +302,7 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
 
     public override void DestoryAllAttemptedActions()
     {
+        grabWindowOpen = false;
         base.DestoryAllAttemptedActions();
 
         if (malenia.currentState == malenia.attack)
@@ -372,10 +408,26 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
 
     public void EnableSwordDamageCollider()
     {
+        EnableSwordHit(ImpactType.LongStagger);
+    }
+
+    public void EnableLightSwordDamageCollider()
+    {
+        EnableSwordHit(ImpactType.ShortStagger);
+    }
+
+    public void EnableKnockdownSwordDamageCollider()
+    {
+        EnableSwordHit(ImpactType.Knockdown);
+    }
+
+    private void EnableSwordHit(ImpactType impact)
+    {
         if (attackInterrupted)
             return;
         swordTrail.Clear();
         swordTrail.emitting = true;
+        swordDamageCollider.HitImpact = impact;
         swordDamageCollider.EnableDamageCollider();
     }
 
@@ -406,11 +458,22 @@ public class AIMaleniaCharacterCombatManager : AICharacterCombatManager
 
     public void EnableAerialFlurry_DamageCollider()
     {
+        EnableAerialFlurryHit(ImpactType.LongStagger);
+    }
+
+    public void EnableKnockdownAerialFlurryDamageCollider()
+    {
+        EnableAerialFlurryHit(ImpactType.Knockdown);
+    }
+
+    private void EnableAerialFlurryHit(ImpactType impact)
+    {
         if (attackInterrupted)
             return;
 
         swordTrail.Clear();
         swordTrail.emitting = true;
+        aerialFlurry_DamageCollider.HitImpact = impact;
         aerialFlurry_DamageCollider.EnableDamageCollider();
     }
 

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AIBOSS01CharacterCombatManager : AICharacterCombatManager
+public class AIBOSS01CharacterCombatManager : AIBossCharacterCombatManager
 {
     AIBOSS01CharacterManager aiBOSS01CharacterManager;
 
@@ -38,6 +38,7 @@ public class AIBOSS01CharacterCombatManager : AICharacterCombatManager
         aiBOSS01CharacterManager.aiBOSS01SoundFXManager.PlayAttackGruntSFX();
         swordDamageCollider.physicalDamage = baseDamage * attack01Modifier;
         swordDamageCollider.poiseDamage = basePoiseDamage * attack01Modifier;
+        swordDamageCollider.HitImpact = ImpactType.LongStagger;
     }
 
     public void SetAttack02Damage()
@@ -45,6 +46,7 @@ public class AIBOSS01CharacterCombatManager : AICharacterCombatManager
         aiBOSS01CharacterManager.aiBOSS01SoundFXManager.PlayAttackGruntSFX();
         swordDamageCollider.physicalDamage = baseDamage * attack02Modifier;
         swordDamageCollider.poiseDamage = basePoiseDamage * attack02Modifier;
+        swordDamageCollider.HitImpact = ImpactType.LongStagger;
     }
 
     public void SetAttack03Damage()
@@ -52,6 +54,7 @@ public class AIBOSS01CharacterCombatManager : AICharacterCombatManager
         aiBOSS01CharacterManager.aiBOSS01SoundFXManager.PlayAttackGruntSFX();
         swordDamageCollider.physicalDamage = baseDamage * attack03Modifier;
         swordDamageCollider.poiseDamage = basePoiseDamage * attack03Modifier;
+        swordDamageCollider.HitImpact = ImpactType.Knockdown;
     }
 
     public void EnableSwordDamageCollider()
@@ -91,6 +94,8 @@ public class AIBOSS01CharacterCombatManager : AICharacterCombatManager
                 TakeDamageEffect damageEffect = Instantiate(WorldCharacterEffectsManager.instance.takeDamageEffect);
                 damageEffect.physicalDamage = earthquakeDamage;
                 damageEffect.poiseDamage = earthquakeDamage;
+                damageEffect.impactType = (int)ImpactType.Knockdown;
+                damageEffect.characterCausingDamage = aiBOSS01CharacterManager;
 
                 character.characterEffectsManager.ProcessInstantEffect(damageEffect);
             }

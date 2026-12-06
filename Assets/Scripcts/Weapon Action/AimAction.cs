@@ -18,9 +18,6 @@ public class AimAction : WeaponItemAction
         if (playerPerformingAction.playerLocomotionManager.isRolling)
             return;
 
-        if (playerPerformingAction.playerNetworkManager.isLockOn.Value)
-            return;
-
         if (playerPerformingAction.playerCombatManager.isUsingItem)
             return;
 
@@ -36,6 +33,12 @@ public class AimAction : WeaponItemAction
                 {
                     playerPerformingAction.playerNetworkManager.isTwoHandingLeftWeapon.Value = true;
                 }
+            }
+
+            if (playerPerformingAction.playerNetworkManager.isLockOn.Value)
+            {
+                PlayerCamera.instance.ClearLockOnTargets();
+                playerPerformingAction.playerNetworkManager.isLockOn.Value = false;
             }
 
             playerPerformingAction.playerNetworkManager.isAiming.Value = true;

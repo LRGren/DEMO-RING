@@ -14,8 +14,6 @@ public class AIBossCharacterManager : AICharacterManager
     [SerializeField] private AudioClip bossIntroMusic;
     [SerializeField] private AudioClip bossLoopMusic;
 
-
-
     [SerializeField] private List<FogWallInteractable> fogWalls;
 
     [Space(10)]
@@ -153,21 +151,6 @@ public class AIBossCharacterManager : AICharacterManager
 
             hasBeenAwakened.Value = true;
             hasBeenDefeated.Value = true;
-
-            if (!WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.ContainsKey(bossID))
-            {
-                //如果没有这个ID，就分配一个新的ID
-                WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.Add(bossID, true);
-                WorldSaveGameManager.instance.currentCharacterData.bossesDefeated.Add(bossID, true);
-            }
-            else
-            {
-                WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.Remove(bossID);
-                WorldSaveGameManager.instance.currentCharacterData.bossesDefeated.Remove(bossID);
-
-                WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.Add(bossID, true);
-                WorldSaveGameManager.instance.currentCharacterData.bossesDefeated.Add(bossID, true);
-            }
 
             currentState = bossSleepState;
 

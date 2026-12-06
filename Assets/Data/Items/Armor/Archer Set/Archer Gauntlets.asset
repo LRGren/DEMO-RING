@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Archer Gauntlets
   itemIcon: {fileID: 21300000, guid: 0a30841e3f324e9458a73d87f3fe425d, type: 3}
-  itemDescription: 'Close-fitting gloves and bracers leave the fingers free to nock an arrow.'
+  itemDescription: 'Leather gloves with a bracer over the bow arm. The fingers remain supple enough to nock an arrow by touch.'
   itemID: 40010
   itemWeight: 1.7
   physicalDamageAbsorption: 1.5

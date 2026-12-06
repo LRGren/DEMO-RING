@@ -30,9 +30,13 @@ public class AICharacterCombatManager : CharacterCombatManager
     public float currentStance;
     [SerializeField] float stanceRegenRationPerSecond = 15f;
     [SerializeField] bool ignoreStanceBreak = false;
+    [SerializeField] private bool canBeLaunched = true;
+
+    public bool CanBeLaunched => canBeLaunched;
 
     [Header("Stance Timer")]
     private float stanceTickTimer = 0f;
+    private int launchReactionRequestedFrame = -1;
     [SerializeField] float stanceRegenerationTimer = 15f;
     [SerializeField] float defaultTimeUntilStanceRegenerationBegins = 15f;
 
@@ -51,12 +55,17 @@ public class AICharacterCombatManager : CharacterCombatManager
         HandleStanceBreak();
     }
 
+    protected virtual bool CanTriggerStanceBreak => true;
+
     public void HandleStanceBreak()
     {
         if (!aiCharacterManager.IsOwner)
             return;
 
         if (aiCharacterManager.isDead.Value)
+            return;
+
+        if (currentStance <= 0 && IsLaunchReactionPlaying())
             return;
 
         if (stanceRegenerationTimer > 0)
@@ -82,7 +91,7 @@ public class AICharacterCombatManager : CharacterCombatManager
             }
         }
 
-        if (currentStance <= 0)
+        if (currentStance <= 0 && CanTriggerStanceBreak)
         {
             DamageIntensity damageIntensity = WorldUtilityManager.instance.GetDamageIntensityBasedOnPoiseDamage(previousPoiseDamageTaken);
 
@@ -104,7 +113,32 @@ public class AICharacterCombatManager : CharacterCombatManager
         }
     }
 
-    public void DamageStance(int stanceDamage)
+    public void ResetStanceForLaunchReaction()
+    {
+        currentStance = maxStance;
+        stanceTickTimer = 0f;
+        stanceRegenerationTimer = defaultTimeUntilStanceRegenerationBegins;
+        launchReactionRequestedFrame = Time.frameCount;
+    }
+
+    private bool IsLaunchReactionPlaying()
+    {
+        // Damage can arrive before the Animator evaluates the requested crossfade.
+        if (launchReactionRequestedFrame >= 0 && Time.frameCount - launchReactionRequestedFrame <= 1)
+            return true;
+
+        var animator = aiCharacterManager.animator;
+        int layer = animator.GetLayerIndex("Action Override");
+        if (layer < 0)
+            return false;
+
+        int launchState = Animator.StringToHash(aiCharacterManager.characterAnimatorManager.hit_launch_up_01);
+        return animator.GetCurrentAnimatorStateInfo(layer).shortNameHash == launchState ||
+               (animator.IsInTransition(layer) &&
+                animator.GetNextAnimatorStateInfo(layer).shortNameHash == launchState);
+    }
+
+    public void DamageStance(float stanceDamage)
     {
         stanceRegenerationTimer = defaultTimeUntilStanceRegenerationBegins;
 

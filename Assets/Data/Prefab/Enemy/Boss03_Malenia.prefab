@@ -3058,7 +3058,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 1967907009
+  GlobalObjectIdHash: 188803410
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -3428,6 +3428,11 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
+  isHoldingAshOfWar:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
   isRipostable:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -3554,11 +3559,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 3480635486226872556}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6773fdbe533779e43906528e59f090ab, type: 3}
+  m_Script: {fileID: 11500000, guid: afd4b474106c73c43a9938c9201f4705, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   dropItemChance: 50
   lootItems: []
+  bossDropItem: {fileID: 0}
 --- !u!114 &-1905695557924885609
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3582,6 +3588,17 @@ MonoBehaviour:
   hit_Back_Ping_01: Hit_Back_Ping_01
   hit_Left_Ping_01: Hit_Left_Ping_01
   hit_Right_Ping_01: Hit_Right_Ping_01
+  hit_Forward_Light_01: Hit_Forward_Light_01
+  hit_Back_Light_01: Hit_Back_Light_01
+  hit_Left_Light_01: Hit_Left_Light_01
+  hit_Right_Light_01: Hit_Right_Light_01
+  hit_Forward_Heavy_01: Hit_Forward_Heavy_01
+  hit_Back_Heavy_01: Hit_Back_Heavy_01
+  hit_Left_Heavy_01: Hit_Left_Heavy_01
+  hit_Right_Heavy_01: Hit_Right_Heavy_01
+  hit_Knockdown_01: Knocked_Down_01
+  hit_Forward_Stagger_01: Hit_Forward_Stagger_01
+  hit_launch_up_01: Launched_01
 --- !u!114 &9200491161975789362
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3618,12 +3635,14 @@ MonoBehaviour:
   minimumFOV: -35
   maximumFOV: 35
   attackRotationSpeed: 180
-  maxStance: 90
-  currentStance: 90
+  maxStance: 80
+  currentStance: 80
   stanceRegenRationPerSecond: 15
   ignoreStanceBreak: 0
+  canBeLaunched: 1
   stanceRegenerationTimer: 15
   defaultTimeUntilStanceRegenerationBegins: 15
+  isPerformingAttackAction: 0
   swordTrail: {fileID: 713884194483550345}
   currentDistanceBand: 3
   range: 0.25

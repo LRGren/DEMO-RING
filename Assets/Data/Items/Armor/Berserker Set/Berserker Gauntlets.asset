@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Berserker Gauntlets
   itemIcon: {fileID: 21300000, guid: 0dff43dfc2fb27d44ab2a13a0e27d954, type: 3}
-  itemDescription: 'Reinforced bracers pad the forearms where a heavy weapon can strike them.'
+  itemDescription: 'Leather wraps and rigid forearm plates made for wielders of heavy weapons.'
   itemID: 40011
   itemWeight: 2.1
   physicalDamageAbsorption: 1.6

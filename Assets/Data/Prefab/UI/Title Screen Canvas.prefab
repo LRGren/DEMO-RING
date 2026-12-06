@@ -3763,6 +3763,7 @@ GameObject:
   - component: {fileID: 530315815984193721}
   - component: {fileID: 7287379011114237747}
   - component: {fileID: 5969980436062635225}
+  - component: {fileID: 5449878007202935032}
   m_Layer: 5
   m_Name: Press Start Btn
   m_TagString: Untagged
@@ -3884,6 +3885,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &5449878007202935032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3191074243926097998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b7e99092a684dd419296598f49465a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerUISelectedOnEnable
 --- !u!1 &3232033227753175463
 GameObject:
   m_ObjectHideFlags: 0

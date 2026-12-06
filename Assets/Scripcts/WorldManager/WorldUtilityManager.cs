@@ -181,5 +181,54 @@ public class WorldUtilityManager : MonoBehaviour
         return position;
     }
 
+    // Player Used to determine the impact type based on the weapon class used in the attack
+    public ImpactType CalculateImpactTypeBasedOnWeaponClass(WeaponClass weaponClass)
+    {
+        switch (weaponClass)
+        {
+            case WeaponClass.Fist:
+            case WeaponClass.Rapier:
+            case WeaponClass.CurvedSword:
+            case WeaponClass.StraightSword:
+            case WeaponClass.Axe:
+            case WeaponClass.LightShield:
+            case WeaponClass.Bow:
+                return ImpactType.ShortStagger;
+
+            case WeaponClass.MediumShield:
+            case WeaponClass.Hammer:
+            case WeaponClass.Greatsword:
+                return ImpactType.ModerateStagger;
+
+            case WeaponClass.GreatAxe:
+            case WeaponClass.ColossalSword:
+                return ImpactType.LongStagger;
+
+            default:
+                return ImpactType.None;
+        }
+    }
+
+    // Default impact for enemy hits, based on poise damage from a single hit.
+    public ImpactType CalculateImpactTypeBasedOnPoiseDamage(int poiseDamage)
+    {
+        if (poiseDamage <= 0)
+            return ImpactType.None;
+
+        if (poiseDamage < 20)
+            return ImpactType.ShortStagger;
+
+        if (poiseDamage < 50)
+            return ImpactType.ModerateStagger;
+
+        if (poiseDamage < 80)
+            return ImpactType.LongStagger;
+
+        if (poiseDamage < 120)
+            return ImpactType.Knockdown;
+
+        return ImpactType.LaunchUp;
+    }
+
 }
 

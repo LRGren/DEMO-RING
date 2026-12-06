@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73ca27b6157a4f4a81a71c9a439ee3af, type: 3}
   m_Name: ColossalSword
   m_EditorClassIdentifier: 
-  itemName: ColossalSword
+  itemName: 'Colossal Sword'
   itemIcon: {fileID: 21300000, guid: 9025d73472856cf498782de0557378b8, type: 3}
-  itemDescription: A colossal blade for deliberate, weighty swings.
+  itemDescription: 'A blade of immense weight, built to carry its momentum through slow, sweeping blows.'
   itemID: 10015
   itemWeight: 13
   dualWieldGroup: 8
@@ -35,7 +35,9 @@ MonoBehaviour:
   holyDamage: 0
   lightningDamage: 0
   criticalDamage: 100
-  poiseDamage: 40
+  poiseDamage: 6
+  chargedHeavyPoiseDamage: 36
+  twoHandedChargedHeavyPoiseDamage: 39.6
   physicalDamageAbsorption: 45
   magicalDamageAbsorption: 30
   fireDamageAbsorption: 30
@@ -53,6 +55,9 @@ MonoBehaviour:
   backstep_Attack_01_Modifier: 1
   jump_Light_Attack_01_Modifier: 1.2
   jump_Heavy_Attack_01_Modifier: 1.8
+  hunt_Giant_01_Modifier: 2.2
+  square_Light_Attack_01_Modifier: 2
+  square_Heavy_Attack_01_Modifier: 2.4
   basicStaminaCost: 30
   lightAttackStaminaModifier: 0.9
   heavyAttackStaminaModifier: 0.9
@@ -62,12 +67,13 @@ MonoBehaviour:
   backstepAttackStaminaModifier: 1
   jumpLightAttackStaminaModifier: 1
   jumpHeavyAttackStaminaModifier: 1.5
+  huntGiantStaminaModifier: 1.7
   oh_RB_Action: {fileID: 11400000, guid: 18802e8d12332d04096e8492274a531b, type: 2}
   oh_RT_Action: {fileID: 11400000, guid: 1df7a69a19c7dbc418ec1104055cfdb8, type: 2}
   oh_LB_Attack_Action: {fileID: 11400000, guid: 302e5e9a98cf91648900a52e926fb893,
     type: 2}
   oh_LB_Block_Action: {fileID: 11400000, guid: 4609420e1337d1c4d8e66d9d718e80eb, type: 2}
-  ashOfWar_Action: {fileID: 0}
+  ashOfWar_Action: {fileID: 11400000, guid: 21a9315f9b3b98d409cfed8a1c0d32b7, type: 2}
   wooshes:
   - {fileID: 8300000, guid: 482611fe6bc559142a00be6e726b4862, type: 3}
   - {fileID: 8300000, guid: 4d4ef7516a431934681038a3dc391e55, type: 3}

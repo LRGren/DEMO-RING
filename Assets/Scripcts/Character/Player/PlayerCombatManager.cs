@@ -285,6 +285,8 @@ public class PlayerCombatManager : CharacterCombatManager
 
         // (TODO:) 伤害计算，距离衰减
         liveProjectileDamageCollider.physicalDamage = projectileToFire.physicalDamage;
+        if (player.playerInventoryManager.GetCurrentUsingWeapon() is RangedWeaponItem bow)
+            liveProjectileDamageCollider.poiseDamage = bow.poiseDamage;
         liveProjectileDamageCollider.characterShootingProjectile = player;
 
         // 三种发射方式

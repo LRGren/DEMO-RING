@@ -16,15 +16,19 @@ public class WorldGameSessionManager : MonoBehaviour
     [Header("Active Players In Session")]
     public List<PlayerManager> players = new List<PlayerManager>();
 
+    [Header("Respawn Settings")]
+    public bool isRespawning = false;
+
     [Header("Network Session")]
     private const int roomDiscoveryPort = 7778;
     private UdpClient roomDiscoverySocket;
 
-    [Header("Debug Options")]
-    [SerializeField] private bool joinRoom;
-    [SerializeField] private bool createRoom;
-    [SerializeField] private bool closeRoom;
-    [SerializeField] private bool leaveRoom;
+    [Header("Network")]
+    public bool isChangingSession { get; private set; }
+    public bool joinRoom;
+    public bool createRoom;
+    public bool closeRoom;
+    public bool leaveRoom;
 
     private void Awake()
     {
@@ -66,6 +70,81 @@ public class WorldGameSessionManager : MonoBehaviour
         }
 
         CheckRoomDiscovery();
+    }
+
+    public bool CheckAllPlayerIsDead()
+    {
+        if (players.Count == 0)
+            return false;
+
+        foreach (var player in players)
+        {
+            if (player != null && !player.isDead.Value)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public IEnumerator ShowRespawnLoadingScreenAfterDelay()
+    {
+        yield return new WaitForSeconds(6f);
+
+        int graceId = PlayerUIManager.instance
+            .playerUISiteOfGraceManager.currentSiteOfGraceID;
+
+        var graces = WorldObjectManager.instance.siteOfGraces;
+        var grace = graces.Find(g => g != null && g.siteOfGraceID == graceId);
+        if (grace == null || grace.teleportPosition == null)
+            grace = graces.Find(g => g != null && g.siteOfGraceID == 0);
+
+        if (grace == null || grace.teleportPosition == null)
+        {
+            Debug.LogError("找不到有效的复活赐福点");
+            isRespawning = false;
+            yield break;
+        }
+
+        Transform point = grace.teleportPosition;
+
+        var respawningPlayers = players.FindAll(p => p != null && p.IsSpawned && p.isDead.Value);
+        foreach (var player in respawningPlayers)
+        {
+            player.playerNetworkManager.ShowRespawnLoadingScreenRpc();
+        }
+
+        yield return null;
+
+        int index = 0;
+        foreach (var player in respawningPlayers)
+        {
+            if (player == null || !player.IsSpawned)
+                continue;
+
+            Vector3 position = point.position + point.right * (index * 0.8f);
+            player.playerNetworkManager.RespawnAtRpc(position, point.rotation);
+            index++;
+        }
+
+        // 等房主收到各玩家已经复活的状态。
+        while (respawningPlayers.Exists(p => p != null && p.IsSpawned && p.isDead.Value))
+            yield return null;
+
+        // 只在房主的协程里重置一次敌人。
+        var worldAI = WorldAIManager.instance;
+        worldAI.ResetAllCharacters();
+
+        while (worldAI.isPerformingLoadingScreenSpawn)
+            yield return null;
+
+        foreach (var player in respawningPlayers)
+        {
+            if (player != null && player.IsSpawned)
+                player.playerNetworkManager.FinishRespawnRpc();
+        }
+
+        isRespawning = false;
     }
 
     private void ApproveConnection(NetworkManager.ConnectionApprovalRequest request, NetworkManager.ConnectionApprovalResponse response)
@@ -124,66 +203,103 @@ public class WorldGameSessionManager : MonoBehaviour
         return network.StartHost();
     }
 
+    internal static void ShowSessionMessage(string message)
+    {
+        var ui = PlayerUIManager.instance;
+        if (ui != null && ui.playerUIPopUpManager != null)
+            ui.playerUIPopUpManager.SendMessagePopUp(message);
+    }
+
     private IEnumerator JoinRoom()
     {
-        var network = NetworkManager.Singleton;
-        if (!network || network.IsClient && !network.IsHost)
+        if (isChangingSession)
             yield break;
+
+        var network = NetworkManager.Singleton;
+        if (!network || network.ShutdownInProgress)
+        {
+            Debug.LogWarning("Network Manager is unavailable.");
+            ShowSessionMessage("The network session is unavailable.");
+            yield break;
+        }
+
+        if (network.IsClient && !network.IsHost)
+        {
+            ShowSessionMessage("You are already in a room.");
+            yield break;
+        }
+
+        if (network.IsHost && network.NetworkConfig.NetworkTransport is UnityTransport)
+        {
+            Debug.LogWarning("You are already hosting a room. Close it before joining another.");
+            ShowSessionMessage("Close your room before joining another.");
+            yield break;
+        }
 
         if (!network.TryGetComponent<UnityTransport>(out var transport))
         {
             Debug.LogError("Unity Transport is missing.");
+            ShowSessionMessage("The network transport is unavailable.");
             yield break;
         }
 
-        IPEndPoint room = null;
-        yield return FindRoom(result => room = result);
-
-        if (room == null)
+        isChangingSession = true;
+        bool waitingForConnectCallback = false;
+        try
         {
-            Debug.Log("No available room found to join.");
-            yield break;
-        }
+            ShowSessionMessage("Searching for a room...");
+            IPEndPoint room = null;
+            yield return FindRoom(result => room = result);
 
-        if (network.IsHost && network.IsListening)
-        {
-            if (network.NetworkConfig.NetworkTransport is SinglePlayerTransport)
+            if (room == null)
             {
-                WorldSaveGameManager.instance.SaveGame();
-                network.Shutdown();
-            }
-            else
-            {
-                Debug.LogWarning("You are already hosting a room. You cannot join another room while hosting. If you want to join a room, please stop hosting first.");
+                Debug.Log("No available room found to join.");
+                ShowSessionMessage("No available room found.");
                 yield break;
             }
-        }
 
-        while (network.ShutdownInProgress)
-            yield return null;
+            if (network.IsHost && network.IsListening)
+            {
+                if (network.NetworkConfig.NetworkTransport is SinglePlayerTransport)
+                {
+                    WorldSaveGameManager.instance.SaveGame();
+                    network.Shutdown();
+                }
+                else
+                {
+                    Debug.LogWarning("You are already hosting a room. You cannot join another room while hosting. If you want to join a room, please stop hosting first.");
+                    ShowSessionMessage("Close your room before joining another.");
+                    yield break;
+                }
+            }
 
-        network.NetworkConfig.NetworkTransport = transport;
-        transport.SetConnectionData(room.Address.ToString(), (ushort)room.Port);
+            while (network.ShutdownInProgress)
+                yield return null;
 
-        network.OnClientConnectedCallback += OnJoinRoomConnected;
-        network.OnClientDisconnectCallback += OnJoinRoomDisconnected;
-        if (!network.StartClient())
-        {
-            network.OnClientConnectedCallback -= OnJoinRoomConnected;
-            network.OnClientDisconnectCallback -= OnJoinRoomDisconnected;
-            StartCoroutine(ReturnToSinglePlayer());
-            Debug.LogError("Failed to start client. IsListening is " + network.IsListening + ". Current transport is " + network.NetworkConfig.NetworkTransport.GetType().Name + ".");
-            yield break;
-        }
-        else
-        {
+            network.NetworkConfig.NetworkTransport = transport;
+            transport.SetConnectionData(room.Address.ToString(), (ushort)room.Port);
+
+            ShowSessionMessage("Room found. Connecting...");
+            network.OnClientConnectedCallback += OnJoinRoomConnected;
+            network.OnClientDisconnectCallback += OnJoinRoomDisconnected;
+            if (!network.StartClient())
+            {
+                network.OnClientConnectedCallback -= OnJoinRoomConnected;
+                network.OnClientDisconnectCallback -= OnJoinRoomDisconnected;
+                Debug.LogError("Failed to start client. IsListening is " + network.IsListening + ". Current transport is " + network.NetworkConfig.NetworkTransport.GetType().Name + ".");
+                ShowSessionMessage("Could not join the room.");
+                yield return ReturnToSinglePlayer();
+                yield break;
+            }
+
+            waitingForConnectCallback = true;
             Debug.Log("Joining room... Current transport is " + network.NetworkConfig.NetworkTransport.GetType().Name + ". IsListening is " + network.IsListening + ".");
         }
-    }
-
-    private bool TryFindRoom()
-    {
-        return false;
+        finally
+        {
+            if (!waitingForConnectCallback)
+                isChangingSession = false;
+        }
     }
 
     private IEnumerator FindRoom(System.Action<IPEndPoint> onFinished)
@@ -246,6 +362,7 @@ public class WorldGameSessionManager : MonoBehaviour
         catch (Exception ex)
         {
             Debug.LogError($"Failed to start room discovery: {ex.Message}.");
+            ShowSessionMessage("Room created, but discovery could not start.");
         }
     }
 
@@ -283,9 +400,11 @@ public class WorldGameSessionManager : MonoBehaviour
         if (network && network.LocalClientId == clientId)
         {
             Debug.Log("Joined room successfully.");
+            ShowSessionMessage("Joined the room.");
             network.OnClientConnectedCallback -= OnJoinRoomConnected;
             network.OnClientDisconnectCallback -= OnJoinRoomDisconnected;
             network.OnClientStopped += OnClientDisconnected;
+            isChangingSession = false;
         }
     }
 
@@ -294,10 +413,17 @@ public class WorldGameSessionManager : MonoBehaviour
         var network = NetworkManager.Singleton;
         if (network && network.LocalClientId == clientId)
         {
-            if (network.DisconnectReason == "")
+            string reason = network.DisconnectReason;
+            if (string.IsNullOrWhiteSpace(reason))
+            {
                 Debug.LogWarning("Disconnected from room. No reason provided.");
+                ShowSessionMessage("Could not join the room.");
+            }
             else
-                Debug.LogWarning(network.DisconnectReason);
+            {
+                Debug.LogWarning(reason);
+                ShowSessionMessage(reason.Replace("<", "\uFF1C"));
+            }
             network.OnClientConnectedCallback -= OnJoinRoomConnected;
             network.OnClientDisconnectCallback -= OnJoinRoomDisconnected;
             StartCoroutine(ReturnToSinglePlayer());
@@ -306,10 +432,14 @@ public class WorldGameSessionManager : MonoBehaviour
 
     private void RequestCreateRoom()
     {
+        if (isChangingSession)
+            return;
+
         var network = NetworkManager.Singleton;
         if (!network || network.ShutdownInProgress)
         {
             Debug.LogWarning("Network Manager is missing.");
+            ShowSessionMessage("The network session is unavailable.");
             return;
         }
 
@@ -317,9 +447,11 @@ public class WorldGameSessionManager : MonoBehaviour
         if (!network.IsHost || !(network.NetworkConfig.NetworkTransport is SinglePlayerTransport))
         {
             Debug.LogWarning("You must open a single player session to create a room.");
+            ShowSessionMessage("Start a single-player session before creating a room.");
             return;
         }
 
+        isChangingSession = true;
         // Create the room
         Debug.Log("Creating room...");
         StartCoroutine(StopSinglePlayerForRoom(network));
@@ -327,10 +459,13 @@ public class WorldGameSessionManager : MonoBehaviour
 
     private void RequestCloseRoom()
     {
+        if (isChangingSession)
+            return;
         var network = NetworkManager.Singleton;
         if (!network || network.ShutdownInProgress)
         {
             Debug.LogWarning("Network Manager is missing.");
+            ShowSessionMessage("The network session is unavailable.");
             return;
         }
 
@@ -338,19 +473,24 @@ public class WorldGameSessionManager : MonoBehaviour
         if (!network.IsHost || !(network.NetworkConfig.NetworkTransport is UnityTransport))
         {
             Debug.LogWarning("You must be the host of a room to close it.");
+            ShowSessionMessage("Only the host can close the room.");
             return;
         }
 
+        isChangingSession = true;
         Debug.Log("Closing room...");
         StartCoroutine(StopHostForRoom(network));
     }
 
     private void RequestLeaveRoom()
     {
+        if (isChangingSession)
+            return;
         var network = NetworkManager.Singleton;
         if (!network || network.ShutdownInProgress)
         {
             Debug.LogWarning("Network Manager is missing.");
+            ShowSessionMessage("The network session is unavailable.");
             return;
         }
 
@@ -358,8 +498,12 @@ public class WorldGameSessionManager : MonoBehaviour
         if (!(network.IsConnectedClient && !network.IsHost) || !(network.NetworkConfig.NetworkTransport is UnityTransport))
         {
             Debug.LogWarning("You must be a client in a room to leave it.");
+            ShowSessionMessage("Only a guest can use Leave. The host closes the room.");
             return;
         }
+
+        isChangingSession = true;
+        WorldSaveGameManager.instance.SaveClientInventory();
 
         Debug.Log("Leaving room...");
         network.Shutdown();
@@ -375,84 +519,114 @@ public class WorldGameSessionManager : MonoBehaviour
 
         if (!wasHost)
         {
+            isChangingSession = true;
             Debug.LogWarning("Disconnected from room. You have left the room.");
+            ShowSessionMessage("Disconnected from the room. Returning to single player.");
             StartCoroutine(ReturnToSinglePlayer());
         }
     }
 
     private IEnumerator ReturnToSinglePlayer()
     {
-        var network = NetworkManager.Singleton;
-        if (!network)
-            yield break;
-
-        yield return null;
-        while (network.ShutdownInProgress || network.IsListening)
-            yield return null;
-
-        if (!TryStartSinglePlayer())
+        try
         {
-            Debug.LogError("Failed to restore single player session after join failure.");
-            yield break;
+            var network = NetworkManager.Singleton;
+            if (!network)
+                yield break;
+
+            yield return null;
+            while (network.ShutdownInProgress || network.IsListening)
+                yield return null;
+
+            if (!TryStartSinglePlayer())
+            {
+                Debug.LogError("Failed to restore single player session after join failure.");
+                ShowSessionMessage("Could not return to single player.");
+                yield break;
+            }
+
+            network.LocalClient?.PlayerObject?.GetComponent<PlayerManager>()?.LoadGameFromCurrentCharacterData(ref WorldSaveGameManager.instance.currentCharacterData);
+
+            WorldAIManager.instance.SpawnAllCharacters();
         }
-
-        network.LocalClient?.PlayerObject?.GetComponent<PlayerManager>()?.LoadGameFromCurrentCharacterData(ref WorldSaveGameManager.instance.currentCharacterData);
-
-        WorldAIManager.instance.SpawnAllCharacters();
+        finally
+        {
+            isChangingSession = false;
+        }
     }
 
     private IEnumerator StopSinglePlayerForRoom(NetworkManager network)
     {
-        // 检查是否支持Unity Transport
-        if (!network.TryGetComponent<UnityTransport>(out var transport))
+        try
         {
-            Debug.LogError("Unity Transport is missing.");
-            yield break;
+            // 检查是否支持Unity Transport
+            if (!network.TryGetComponent<UnityTransport>(out var transport))
+            {
+                Debug.LogError("Unity Transport is missing.");
+                ShowSessionMessage("The network transport is unavailable.");
+                yield break;
+            }
+
+            WorldSaveGameManager.instance.SaveGame();
+            network.Shutdown();
+
+            while (network.ShutdownInProgress || network.IsListening)
+                yield return null;
+
+            network.NetworkConfig.NetworkTransport = transport;
+            Debug.Log("IsListening is " + network.IsListening + ". Single player session stopped. You can now create a room.");
+            if (network.StartHost())
+            {
+                WorldAIManager.instance.SpawnAllCharacters();
+                Debug.Log("Room created. Current transport is " + network.NetworkConfig.NetworkTransport.GetType().Name + ". You are now the host. IsHost is " + network.IsHost + ".");
+            }
+            else
+            {
+                Debug.LogError("Failed to start host. IsListening is " + network.IsListening + ". Current transport is " + network.NetworkConfig.NetworkTransport.GetType().Name + ".");
+                ShowSessionMessage("Could not create the room. Returning to single player.");
+                yield return ReturnToSinglePlayer();
+                yield break;
+            }
+
+            NetworkObject networkPlayer = network.LocalClient?.PlayerObject;
+            networkPlayer?.GetComponent<PlayerManager>()?.LoadGameFromCurrentCharacterData(ref WorldSaveGameManager.instance.currentCharacterData);
+
+            ShowSessionMessage("Room created.");
+            StartRoomDiscovery();
         }
-
-        WorldSaveGameManager.instance.SaveGame();
-        network.Shutdown();
-
-        while (network.ShutdownInProgress || network.IsListening)
-            yield return null;
-
-        network.NetworkConfig.NetworkTransport = transport;
-        Debug.Log("IsListening is " + network.IsListening + ". Single player session stopped. You can now create a room.");
-        if (network.StartHost())
+        finally
         {
-            WorldAIManager.instance.SpawnAllCharacters();
-            Debug.Log("Room created. Current transport is " + network.NetworkConfig.NetworkTransport.GetType().Name + ". You are now the host. IsHost is " + network.IsHost + ".");
+            isChangingSession = false;
         }
-        else
-        {
-            Debug.LogError("Failed to start host. IsListening is " + network.IsListening + ". Current transport is " + network.NetworkConfig.NetworkTransport.GetType().Name + ".");
-            yield break;
-        }
-
-        NetworkObject networkPlayer = network.LocalClient?.PlayerObject;
-        networkPlayer?.GetComponent<PlayerManager>()?.LoadGameFromCurrentCharacterData(ref WorldSaveGameManager.instance.currentCharacterData);
-
-        StartRoomDiscovery();
     }
 
     private IEnumerator StopHostForRoom(NetworkManager network)
     {
-        WorldSaveGameManager.instance.SaveGame();
-        StopRoomDiscovery();
-        network.Shutdown();
-
-        while (network.ShutdownInProgress || network.IsListening)
-            yield return null;
-
-        if (!TryStartSinglePlayer())
+        try
         {
-            Debug.LogError("Failed to restore single player session after closing room.");
-            yield break;
+            WorldSaveGameManager.instance.SaveGame();
+            StopRoomDiscovery();
+            network.Shutdown();
+
+            while (network.ShutdownInProgress || network.IsListening)
+                yield return null;
+
+            if (!TryStartSinglePlayer())
+            {
+                Debug.LogError("Failed to restore single player session after closing room.");
+                ShowSessionMessage("Could not return to single player.");
+                yield break;
+            }
+
+            network.LocalClient?.PlayerObject?.GetComponent<PlayerManager>()?.LoadGameFromCurrentCharacterData(ref WorldSaveGameManager.instance.currentCharacterData);
+
+            WorldAIManager.instance.SpawnAllCharacters();
+            ShowSessionMessage("Room closed. Returned to single player.");
         }
-
-        network.LocalClient?.PlayerObject?.GetComponent<PlayerManager>()?.LoadGameFromCurrentCharacterData(ref WorldSaveGameManager.instance.currentCharacterData);
-
-        WorldAIManager.instance.SpawnAllCharacters();
+        finally
+        {
+            isChangingSession = false;
+        }
     }
 
     #endregion

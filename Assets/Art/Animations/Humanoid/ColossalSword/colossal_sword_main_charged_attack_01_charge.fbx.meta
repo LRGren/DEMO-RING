@@ -65,7 +65,7 @@ ModelImporter:
       takeName: colossal_sword_main_charged_attack_01_charge
       internalID: -1144062093318922808
       firstFrame: 0
-      lastFrame: 10
+      lastFrame: 14
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -93,8 +93,8 @@ ModelImporter:
       name: colossal_sword_main_charged_attack_01_charge_hold_gameplay
       takeName: colossal_sword_main_charged_attack_01_charge
       internalID: 512200817745099863
-      firstFrame: 9
-      lastFrame: 10
+      firstFrame: 13
+      lastFrame: 23
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

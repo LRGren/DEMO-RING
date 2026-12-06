@@ -3,7 +3,7 @@ using UnityEngine;
 public class AIMaleniaCharacterAnimatorManager : CharacterAnimatorManager
 {
     public override string ResolveStaggerAnimation(
-        string directionalState, int hitWeaponClass)
+        string directionalState, int hitWeaponClass, int impactType)
     {
         if (string.IsNullOrEmpty(directionalState))
             return directionalState;

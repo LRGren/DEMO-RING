@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Mace
   itemIcon: {fileID: 21300000, guid: a39c4c7600e33304eaa0958aad69c5d0, type: 3}
-  itemDescription: A compact iron mace that delivers heavy blows at close range.
+  itemDescription: 'A short iron mace that deals strike damage. Its weighted head concentrates the force of each swing.'
   itemID: 10009
   itemWeight: 4.5
   dualWieldGroup: 5
@@ -24,7 +24,7 @@ MonoBehaviour:
   weaponModel: {fileID: 7341409941833069142, guid: dad6ffe563f3b83439f5c511d8fc0a36,
     type: 3}
   useAsymmetricLeftHandSlot: 0
-  isPairedWeapon: 1
+  isPairedWeapon: 0
   strengthREQ: 12
   dexterityREQ: 7
   intelligenceREQ: 0
@@ -35,7 +35,9 @@ MonoBehaviour:
   holyDamage: 0
   lightningDamage: 0
   criticalDamage: 100
-  poiseDamage: 25
+  poiseDamage: 6.5
+  chargedHeavyPoiseDamage: 36.4
+  twoHandedChargedHeavyPoiseDamage: 39.6
   physicalDamageAbsorption: 47
   magicalDamageAbsorption: 31
   fireDamageAbsorption: 31

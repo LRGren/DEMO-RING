@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Lightning Spear
   itemIcon: {fileID: 21300000, guid: 8584d07c3e7026d479a5b4ad3b3bb4dd, type: 3}
-  itemDescription: 'Gather lightning into a spear and throw it at a target. Hold the cast to increase its power.'
+  itemDescription: 'Shape lightning into a spear and send it flying toward a foe. Charge the cast to strengthen the strike.'
   itemID: 70002
   spellClass: 0
   fullCastStaminaCostModifier: 1.32

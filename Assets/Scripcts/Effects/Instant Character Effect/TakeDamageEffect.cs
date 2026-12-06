@@ -8,8 +8,8 @@ public class TakeDamageEffect : InstantCharacterEffect
     [Header("Character Causing Damage")]
     public CharacterManager characterCausingDamage;
 
-    [Header("Damage Weapon Class")]
-    public int weaponClass = -1;
+    [Header("Damage Impact Type")]
+    public int impactType = -1;
 
     [Header("Damage")]
     public float physicalDamage = 0;
@@ -56,16 +56,17 @@ public class TakeDamageEffect : InstantCharacterEffect
 
         //计算伤害
         CalculteDamage(character);
+        CalculateStanceDamage(character);
 
         //确认受击方向
         PlayDirectionalBasedDamageAnimation(character);
+
         //确认累计效果 如 毒
         //SOUND FX
         PlayDamageSFX(character);
+
         //VFX 溅血效果
         PlayDamageVFX(character);
-
-        CalculateStanceDamage(character);
 
         //如果是 AI 将敌人设置为发动攻击的人
         if (character is AICharacterManager aiCharacter)
@@ -122,7 +123,7 @@ public class TakeDamageEffect : InstantCharacterEffect
         AICharacterManager aiCharacter = character as AICharacterManager;
 
         //自定义削韧值
-        int stanceDamage = Mathf.RoundToInt(poiseDamage);
+        float stanceDamage = poiseDamage;
 
         if (aiCharacter != null)
         {
@@ -165,24 +166,110 @@ public class TakeDamageEffect : InstantCharacterEffect
         if (character is PlayerManager playerManager)
             playerManager.playerCombatManager.CancelUsingItem();
 
-        if (poiseIsBroken)
+        bool maleniaIsAttacking = character.characterCombatManager is AIMaleniaCharacterCombatManager malenia &&
+            malenia.IsInAttackState;
+        if (maleniaIsAttacking && (impactType <= (int)ImpactType.LongStagger ||
+            character.characterNetworkManager.isBeingRiposted.Value))
+            return;
+
+        bool playerHitByBossWithFixedImpact = character is PlayerManager &&
+            characterCausingDamage is AIMaleniaCharacterManager or AIBOSS01CharacterManager;
+        if (poiseIsBroken || maleniaIsAttacking || playerHitByBossWithFixedImpact)
         {
-            if (!character.characterCombatManager.CanPlayInterruptAnimation())
+            if (!maleniaIsAttacking &&
+                (!character.characterCombatManager.CanPlayInterruptAnimation() ||
+                 character.characterCombatManager is AIBossCharacterCombatManager { isPerformingAttackAction: true }))
                 return;
 
-            damageAnimation = ResolveDirectionalDamageAnimation(
-                animator.hit_Forward_Medium_01,
-                animator.hit_Back_Medium_01,
-                animator.hit_Left_Medium_01,
-                animator.hit_Right_Medium_01);
-            string state = animator.ResolveStaggerAnimation(damageAnimation, weaponClass);
-            animator.PlayerTargetActionAnimation(state, true);
+            switch (impactType)
+            {
+                case (int)ImpactType.None:
+                    if (!alwaysPlayPing)
+                        PlayPingDamageAnimation(animator);
+                    return;
+
+                case (int)ImpactType.ShortStagger:
+                    damageAnimation = ResolveDirectionalDamageAnimation(
+                            animator.hit_Forward_Light_01,
+                            animator.hit_Back_Light_01,
+                            animator.hit_Left_Light_01,
+                            animator.hit_Right_Light_01);
+                    break;
+                case (int)ImpactType.ModerateStagger:
+                    damageAnimation = ResolveDirectionalDamageAnimation(
+                            animator.hit_Forward_Medium_01,
+                            animator.hit_Back_Medium_01,
+                            animator.hit_Left_Medium_01,
+                            animator.hit_Right_Medium_01);
+                    break;
+                case (int)ImpactType.LongStagger:
+                    damageAnimation = ResolveDirectionalDamageAnimation(
+                            animator.hit_Forward_Heavy_01,
+                            animator.hit_Back_Heavy_01,
+                            animator.hit_Left_Heavy_01,
+                            animator.hit_Right_Heavy_01);
+                    break;
+                case (int)ImpactType.Knockdown:
+                    damageAnimation = animator.hit_Knockdown_01;
+                    break;
+                case (int)ImpactType.LaunchUp:
+                    if (character is AICharacterManager aiCharacter &&
+                        !aiCharacter.aiCharacterCombatManager.CanBeLaunched)
+                        goto case (int)ImpactType.LongStagger;
+
+                    damageAnimation = animator.hit_launch_up_01;
+                    break;
+                default:
+                    damageAnimation = ResolveDirectionalDamageAnimation(
+                        animator.hit_Forward_Medium_01,
+                        animator.hit_Back_Medium_01,
+                        animator.hit_Left_Medium_01,
+                        animator.hit_Right_Medium_01);
+                    break;
+            }
+            if (!HasHitReactionState(character.animator, damageAnimation))
+            {
+                damageAnimation = ResolveDirectionalDamageAnimation(
+                    animator.hit_Forward_Medium_01,
+                    animator.hit_Back_Medium_01,
+                    animator.hit_Left_Medium_01,
+                    animator.hit_Right_Medium_01);
+
+                if (!HasHitReactionState(character.animator, damageAnimation))
+                {
+                    if (!alwaysPlayPing)
+                        PlayPingDamageAnimation(animator);
+                    return;
+                }
+            }
+
+            if (impactType == (int)ImpactType.LaunchUp && damageAnimation == animator.hit_launch_up_01 &&
+                character is AICharacterManager launchedCharacter)
+            {
+                launchedCharacter.aiCharacterCombatManager.ResetStanceForLaunchReaction();
+            }
+
+            animator.PlayerTargetActionAnimation(damageAnimation, true);
             character.characterCombatManager.DestoryAllAttemptedActions();
         }
         else if (!alwaysPlayPing)
         {
             PlayPingDamageAnimation(animator);
         }
+    }
+
+    private static bool HasHitReactionState(Animator animator, string stateName)
+    {
+        if (string.IsNullOrEmpty(stateName))
+            return false;
+
+        const string layerName = "Action Override";
+        int layer = animator.GetLayerIndex(layerName);
+        if (layer < 0)
+            return false;
+
+        return animator.HasState(layer, Animator.StringToHash($"{layerName}.{stateName}")) ||
+               animator.HasState(layer, Animator.StringToHash($"{layerName}.Guard and Hit Reactions.{stateName}"));
     }
 
     private void PlayPingDamageAnimation(CharacterAnimatorManager animator)

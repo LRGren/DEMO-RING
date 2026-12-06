@@ -287,7 +287,11 @@ public class PlayerInputManager : MonoBehaviour
                 return;
             }
 
-            player.playerInventoryManager.currentQuickSlotItem.AttemptToUseItem(player);
+            var item = player.playerInventoryManager.currentQuickSlotItem;
+            item.AttemptToUseItem(player);
+
+            if (item is NetworkQuickSlotItem)
+                return;
 
             player.playerNetworkManager.NotifyTheServerOfQuickSlotItemActionServerRpc(NetworkManager.Singleton.LocalClientId, player.playerInventoryManager.currentQuickSlotItem.itemID);
         }
@@ -351,6 +355,12 @@ public class PlayerInputManager : MonoBehaviour
 
     private void HandleLockOnInput()
     {
+        if (player.playerNetworkManager.isAiming.Value)
+        {
+            lock_On_Input = false;
+            return;
+        }
+
         //时刻检测锁定状态，如果有目标死亡，取消锁定
         if (player.playerNetworkManager.isLockOn.Value)
         {
@@ -387,8 +397,6 @@ public class PlayerInputManager : MonoBehaviour
             }
             else
             {
-                //如果使用远程武器，不需要锁定
-
                 //如果没有目标，尝试锁定
                 PlayerCamera.instance.HandleLocatingLockOnTargets();
 

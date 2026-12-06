@@ -28,6 +28,19 @@ public class MeleeWeaponDamageCollider : DamageCollider
     public float square_Light_Attack_01_Modifier;
     public float square_Heavy_Attack_01_Modifier;
 
+    private float? chargedPoiseDamagePerHit;
+
+    public override void EnableDamageCollider()
+    {
+        EnableDamageCollider(null);
+    }
+
+    public void EnableDamageCollider(float? chargedPoiseDamagePerHit)
+    {
+        this.chargedPoiseDamagePerHit = chargedPoiseDamagePerHit;
+        base.EnableDamageCollider();
+    }
+
     protected override void Awake()
     {
         base.Awake();
@@ -128,6 +141,7 @@ public class MeleeWeaponDamageCollider : DamageCollider
         damageEffect.contactPoint = contactPoint;
         damageEffect.angleHitFrom = Vector3.SignedAngle(characterCasuingDamage.transform.forward, damageTarget.transform.forward, Vector3.up);
 
+        int impactOverride = -1;
         switch (characterCasuingDamage.characterCombatManager.currentAttackType)
         {
             case AttackType.LightAttack01:
@@ -165,16 +179,25 @@ public class MeleeWeaponDamageCollider : DamageCollider
                 break;
             case AttackType.HuntGiant01:
                 ApplyAttackModifier(hunt_giant_01_Modifier, damageEffect);
+                damageEffect.poiseDamage = poiseDamage * 6f;
+                impactOverride = (int)ImpactType.LaunchUp;
                 break;
             case AttackType.SquareOffLightAttack01:
                 ApplyAttackModifier(square_Light_Attack_01_Modifier, damageEffect);
+                damageEffect.poiseDamage = 30f;
+                impactOverride = (int)ImpactType.ModerateStagger;
                 break;
             case AttackType.SquareOffHeavyAttack01:
                 ApplyAttackModifier(square_Heavy_Attack_01_Modifier, damageEffect);
+                damageEffect.poiseDamage = 40f;
+                impactOverride = (int)ImpactType.LongStagger;
                 break;
             default:
                 break;
         }
+
+        if (chargedPoiseDamagePerHit.HasValue)
+            damageEffect.poiseDamage = chargedPoiseDamagePerHit.Value;
 
         if (characterCasuingDamage.IsOwner)
         {
@@ -183,7 +206,8 @@ public class MeleeWeaponDamageCollider : DamageCollider
             damageTarget.characterNetworkManager.NotifyTheServerOfCharacterDamageServerRpc(
                 damageTarget.NetworkObjectId, characterCasuingDamage.NetworkObjectId,
                 damageEffect.physicalDamage, damageEffect.magicalDamage, damageEffect.fireDamage, damageEffect.holyDamage, damageEffect.lightningDamage,
-                damageEffect.angleHitFrom, damageEffect.poiseDamage, damageEffect.contactPoint.x, damageEffect.contactPoint.y, damageEffect.contactPoint.z);
+                damageEffect.angleHitFrom, damageEffect.poiseDamage, damageEffect.contactPoint.x, damageEffect.contactPoint.y, damageEffect.contactPoint.z,
+                weaponClass, impactOverride);
         }
 
         //damageTarget.characterEffectsManager.ProcessInstantEffect(damageEffect);

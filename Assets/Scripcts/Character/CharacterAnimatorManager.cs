@@ -17,19 +17,40 @@ public class CharacterAnimatorManager : MonoBehaviour
     [Header("Parry Animation")]
     public string parry_To_Be_Riposted_01 = "Parried_01";
 
-    [Header("Damage Animation")]
+    [Header("Medium Animation")]
     //Medium Hit Animations
     public string hit_Forward_Medium_01 = "Hit_Forward_Medium_01";
     public string hit_Back_Medium_01 = "Hit_Back_Medium_01";
     public string hit_Left_Medium_01 = "Hit_Left_Medium_01";
     public string hit_Right_Medium_01 = "Hit_Right_Medium_01";
 
+    [Header("Ping Animation")]
     public bool hasPingHitAnimation = true;
     //Ping Hit Animations
     public string hit_Forward_Ping_01 = "Hit_Forward_Ping_01";
     public string hit_Back_Ping_01 = "Hit_Back_Ping_01";
     public string hit_Left_Ping_01 = "Hit_Left_Ping_01";
     public string hit_Right_Ping_01 = "Hit_Right_Ping_01";
+
+    [Header("Light Animation")]
+    //Light Hit Animations
+    public string hit_Forward_Light_01 = "Hit_Forward_Light_01";
+    public string hit_Back_Light_01 = "Hit_Back_Light_01";
+    public string hit_Left_Light_01 = "Hit_Left_Light_01";
+    public string hit_Right_Light_01 = "Hit_Right_Light_01";
+
+    [Header("Heavy Animation")]
+    //Heavy Hit Animations
+    public string hit_Forward_Heavy_01 = "Hit_Forward_Heavy_01";
+    public string hit_Back_Heavy_01 = "Hit_Back_Heavy_01";
+    public string hit_Left_Heavy_01 = "Hit_Left_Heavy_01";
+    public string hit_Right_Heavy_01 = "Hit_Right_Heavy_01";
+
+    [Header("Other Animation")]
+    //Knockdown Hit Animations
+    public string hit_Knockdown_01 = "Knocked_Down_01";
+    public string hit_Forward_Stagger_01 = "Hit_Forward_Stagger_01";
+    public string hit_launch_up_01 = "Launched_01";
 
     protected virtual void Awake()
     {
@@ -161,7 +182,7 @@ public class CharacterAnimatorManager : MonoBehaviour
 
     //Animation Event Calls
     public virtual string ResolveStaggerAnimation(
-    string directionalState, int hitWeaponClass)
+    string directionalState, int hitWeaponClass, int impactType)
     {
         return directionalState;
     }

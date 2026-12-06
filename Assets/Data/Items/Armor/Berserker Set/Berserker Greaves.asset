@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Berserker Greaves
   itemIcon: {fileID: 21300000, guid: 6a286b923cc3ce1478631de216953556, type: 3}
-  itemDescription: 'Layered leather and a reinforced knee keep the legs mobile in a brawl.'
+  itemDescription: 'Layered leather leggings with reinforced knees, built for fighters who close the distance on foot.'
   itemID: 50012
   itemWeight: 3.9
   physicalDamageAbsorption: 3.8

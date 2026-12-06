@@ -65,7 +65,7 @@ ModelImporter:
       takeName: colossal_sword_main_charged_attack_02_charge
       internalID: -1736205031924293700
       firstFrame: 0
-      lastFrame: 13
+      lastFrame: 12
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -94,7 +94,7 @@ ModelImporter:
       takeName: colossal_sword_main_charged_attack_02_charge
       internalID: -9125538202030666938
       firstFrame: 12
-      lastFrame: 13
+      lastFrame: 24
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

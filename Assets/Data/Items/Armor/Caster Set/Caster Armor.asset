@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Caster Armor
   itemIcon: {fileID: 21300000, guid: c2e63b7192476434d822bddee7694e83, type: 3}
-  itemDescription: A layered casting coat whose lining offers good protection against
-    magic.
+  itemDescription: 'A long coat with a layered lining, worn by traveling casters who favor light protection.'
   itemID: 30011
   itemWeight: 6.3
   physicalDamageAbsorption: 6.7

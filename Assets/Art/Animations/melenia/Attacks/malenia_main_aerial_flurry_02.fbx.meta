@@ -207,7 +207,7 @@ ModelImporter:
         intParameter: 0
         messageOptions: 0
       - time: 0.6936397
-        functionName: EnableAerialFlurry_DamageCollider
+        functionName: EnableKnockdownAerialFlurryDamageCollider
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0

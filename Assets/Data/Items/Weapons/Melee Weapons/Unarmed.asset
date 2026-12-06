@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73ca27b6157a4f4a81a71c9a439ee3af, type: 3}
   m_Name: Unarmed
   m_EditorClassIdentifier: 
-  itemName: Unarmed Weapon
+  itemName: 'Unarmed'
   itemIcon: {fileID: 0}
-  itemDescription: Bare fists used when no weapon is equipped.
+  itemDescription: 'Fight with bare hands when no weapon is equipped.'
   itemID: 10000
   itemWeight: 0
   weaponAnimator: {fileID: 22100000, guid: 1d7562ca4b85e944fbd0a6327324d2b8, type: 2}
@@ -34,7 +34,9 @@ MonoBehaviour:
   holyDamage: 0
   lightningDamage: 0
   criticalDamage: 100
-  poiseDamage: 5
+  poiseDamage: 1
+  chargedHeavyPoiseDamage: 6
+  twoHandedChargedHeavyPoiseDamage: 6.6
   physicalDamageAbsorption: 100
   magicalDamageAbsorption: 0
   fireDamageAbsorption: 0

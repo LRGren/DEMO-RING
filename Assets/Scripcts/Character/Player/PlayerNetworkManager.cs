@@ -67,6 +67,14 @@ public class PlayerNetworkManager : CharacterNetworkManager
         player = GetComponent<PlayerManager>();
     }
 
+    // Network Item Animation Event
+    public void NetworkItemAnimationEvent()
+    {
+        if (player.playerInventoryManager.currentQuickSlotItem is NetworkQuickSlotItem networkQuickSlotItem)
+        {
+            networkQuickSlotItem.PerformNetWorkBehavior(player);
+        }
+    }
 
     public void SetCharacterActionHand(bool rightHandedAction)
     {
@@ -147,6 +155,37 @@ public class PlayerNetworkManager : CharacterNetworkManager
         if (IsOwner && bossReference.TryGet(out NetworkObject boss, NetworkManager) &&
             boss.TryGetComponent(out AIMaleniaCharacterCombatManager combat))
             combat.ApplyLocalThrowDamage(player, sequence, damage);
+    }
+
+    // deadline
+    public void ServerCheckForRespawn(bool old, bool isDead)
+    {
+        if (!isDead)
+            return;
+
+        if (!player.IsServer)
+            return;
+
+        var session = WorldGameSessionManager.instance;
+        if (session == null)
+            return;
+
+        if (session.isRespawning)
+            return;
+
+        if (session.CheckAllPlayerIsDead())
+        {
+            session.isRespawning = true;
+
+            // 所有玩家死亡，先播放死亡PopUp
+            foreach (var player in session.players)
+            {
+                if (player != null && player.IsSpawned)
+                    player.playerNetworkManager.ShowPartyWipePopupRpc();
+            }
+
+            session.StartCoroutine(session.ShowRespawnLoadingScreenAfterDelay());
+        }
     }
 
     // Aiming
@@ -791,6 +830,8 @@ public class PlayerNetworkManager : CharacterNetworkManager
             RpcTarget.Single(OwnerClientId, RpcTargetUse.Temp));
     }
 
+
+    // 个人掉落
     [Rpc(SendTo.SpecifiedInParams, InvokePermission = RpcInvokePermission.Server)]
     private void NotifyPersonalDropRpc(int itemId, Vector3 spawnPosition, RpcParams rpcParams = default)
     {
@@ -818,5 +859,64 @@ public class PlayerNetworkManager : CharacterNetworkManager
         }
 
         droppedItem.transform.position = spawnPosition;
+    }
+
+
+    // 复活
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server)]
+    public void ShowPartyWipePopupRpc()
+    {
+        PlayerUIManager.instance.playerUIPopUpManager.SendYouDiedPopUp();
+    }
+
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server)]
+    public void ShowRespawnLoadingScreenRpc()
+    {
+        PlayerUIManager.instance.playerUILoadingScreenManager.ActivateLoadingScreen();
+    }
+
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server)]
+    public void RespawnAtRpc(Vector3 position, Quaternion rotation)
+    {
+        player.characterController.enabled = false;
+        player.transform.SetPositionAndRotation(position, rotation);
+        player.characterController.enabled = true;
+
+        player.ReviveCharacter();
+    }
+
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server)]
+    public void FinishRespawnRpc()
+    {
+        PlayerUIManager.instance.playerUILoadingScreenManager.DeactivateLoadingScreen(0f);
+    }
+
+    // Drop Item
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server)]
+    public void NotifyBossDefeatedRpc(string bossID, int itemID)
+    {
+        var save = WorldSaveGameManager.instance;
+        bool alreadyDefeated = save.currentCharacterData.bossesDefeated.TryGetValue(bossID, out bool defeated) && defeated;
+
+        if (!alreadyDefeated)
+        {
+            save.currentCharacterData.bossesDefeated[bossID] = true;
+
+            var item = WorldItemDatabase.instance.GetItemByID(itemID);
+
+            if (item != null)
+            {
+                player.playerInventoryManager.AddItemToInventory(item, 1);
+                PlayerUIManager.instance.playerUIPopUpManager.SendItemPopUp(item, 1);
+            }
+
+            save.currentCharacterData.bossesAwakened[bossID] = true;
+            save.currentCharacterData.bossesDefeated[bossID] = true;
+
+            if (IsServer)
+                save.SaveGame();
+            else
+                save.SaveClientInventory();
+        }
     }
 }

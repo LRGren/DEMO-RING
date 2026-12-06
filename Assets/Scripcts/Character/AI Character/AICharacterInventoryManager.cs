@@ -5,7 +5,7 @@ using Unity.Netcode;
 
 public class AICharacterInventoryManager : CharacterInventoryManager
 {
-    AICharacterManager aiCharacterManager;
+    protected AICharacterManager aiCharacterManager;
 
     [Header("Loot Chance")]
     public int dropItemChance = 50;
@@ -20,7 +20,7 @@ public class AICharacterInventoryManager : CharacterInventoryManager
         aiCharacterManager = GetComponent<AICharacterManager>();
     }
 
-    public void DropItem()
+    public virtual void DropItem()
     {
         if (!aiCharacterManager.IsServer)
             return;

@@ -16,6 +16,7 @@ public class PlayerUIManager : MonoBehaviour
     [HideInInspector] public PlayerUISiteOfGraceManager playerUISiteOfGraceManager;
     [HideInInspector] public PlayerUILoadingScreenManager playerUILoadingScreenManager;
     [HideInInspector] public PlayerUISpellManager playerUISpellManager;
+    [HideInInspector] public PlayerUIInventoryMenuManager playerUIInventoryMenuManager;
 
     [Header("UI Flags")]
     public bool menuWindowIsOpen = false;
@@ -39,6 +40,7 @@ public class PlayerUIManager : MonoBehaviour
         playerUISiteOfGraceManager = GetComponentInChildren<PlayerUISiteOfGraceManager>();
         playerUILoadingScreenManager = GetComponentInChildren<PlayerUILoadingScreenManager>();
         playerUISpellManager = GetComponentInChildren<PlayerUISpellManager>();
+        playerUIInventoryMenuManager = GetComponentInChildren<PlayerUIInventoryMenuManager>();
     }
 
     private void Start()

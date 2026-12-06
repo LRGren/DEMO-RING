@@ -61837,6 +61837,17 @@ MonoBehaviour:
   hit_Back_Ping_01: Hit_Back_Ping_01
   hit_Left_Ping_01: Hit_Left_Ping_01
   hit_Right_Ping_01: Hit_Right_Ping_01
+  hit_Forward_Light_01: Hit_Forward_Light_01
+  hit_Back_Light_01: Hit_Back_Light_01
+  hit_Left_Light_01: Hit_Left_Light_01
+  hit_Right_Light_01: Hit_Right_Light_01
+  hit_Forward_Heavy_01: Hit_Forward_Heavy_01
+  hit_Back_Heavy_01: Hit_Back_Heavy_01
+  hit_Left_Heavy_01: Hit_Left_Heavy_01
+  hit_Right_Heavy_01: Hit_Right_Heavy_01
+  hit_Knockdown_01: Knocked_Down_01
+  hit_Forward_Stagger_01: Hit_Forward_Stagger_01
+  hit_launch_up_01: Launched_01
 --- !u!114 &8101319152498209926
 MonoBehaviour:
   m_ObjectHideFlags: 0

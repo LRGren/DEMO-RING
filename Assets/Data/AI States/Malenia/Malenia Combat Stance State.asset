@@ -60,5 +60,5 @@ MonoBehaviour:
     allowedBands: 0000000001000000
     cooldownAfterUse: 3.3
   - action: {fileID: 11400000, guid: f9f525ed4630e7f44a7db1d2790b0497, type: 2}
-    allowedBands: 02000000
-    cooldownAfterUse: 18
+    allowedBands: 010000000200000003000000
+    cooldownAfterUse: 10

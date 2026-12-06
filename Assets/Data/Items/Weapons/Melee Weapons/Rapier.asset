@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Rapier
   itemIcon: {fileID: 21300000, guid: 0b5931ae918b74140b46e7ec02c89106, type: 3}
-  itemDescription: A slender thrusting sword made for quick attacks through narrow
-    openings.
+  itemDescription: 'A slender thrusting sword with a narrow point, made to exploit brief openings at close range.'
   itemID: 10011
   itemWeight: 2.5
   dualWieldGroup: 6
@@ -36,7 +35,9 @@ MonoBehaviour:
   holyDamage: 0
   lightningDamage: 0
   criticalDamage: 100
-  poiseDamage: 25
+  poiseDamage: 4
+  chargedHeavyPoiseDamage: 24
+  twoHandedChargedHeavyPoiseDamage: 26.4
   physicalDamageAbsorption: 45
   magicalDamageAbsorption: 30
   fireDamageAbsorption: 30

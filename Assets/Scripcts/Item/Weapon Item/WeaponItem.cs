@@ -42,6 +42,8 @@ public class WeaponItem : EquipmentItem
 
     [Header("Weapon Poise")]
     public float poiseDamage = 10;
+    [Min(0f)] public float chargedHeavyPoiseDamage;
+    [Min(0f)] public float twoHandedChargedHeavyPoiseDamage;
 
     [Header("Weapon Blocking Absorption")]
     public float physicalDamageAbsorption = 100;

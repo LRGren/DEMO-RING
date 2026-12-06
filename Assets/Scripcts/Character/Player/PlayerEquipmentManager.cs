@@ -1168,7 +1168,7 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
     #endregion
 
     // Called by the weapon animation events.
-    public void OpenDamageCollider()
+    public void OpenDamageCollider(AnimationEvent animationEvent)
     {
         var network = player.playerNetworkManager;
         var inventory = player.playerInventoryManager;
@@ -1183,9 +1183,31 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
         if (manager == null || !manager.gameObject.activeInHierarchy || manager.meleeWeaponDamageCollider == null)
             return;
 
-        manager.meleeWeaponDamageCollider.EnableDamageCollider();
+        MeleeWeaponDamageCollider pairedCollider = null;
         if (twoHanding && pairedWeaponManager != null && pairedWeaponManager.gameObject.activeInHierarchy)
-            pairedWeaponManager.meleeWeaponDamageCollider.EnableDamageCollider();
+            pairedCollider = pairedWeaponManager.meleeWeaponDamageCollider;
+
+        float? chargedPoisePerHit = null;
+        if (animationEvent.isFiredByAnimator && animationEvent.animatorStateInfo.IsTag("Full"))
+        {
+            float chargedPoise = twoHanding ? weapon.twoHandedChargedHeavyPoiseDamage : weapon.chargedHeavyPoiseDamage;
+            if (chargedPoise > 0f)
+            {
+                int hitWindows = 0;
+                foreach (AnimationEvent clipEvent in animationEvent.animatorClipInfo.clip.events)
+                {
+                    if (clipEvent.functionName == nameof(OpenDamageCollider))
+                        hitWindows++;
+                }
+
+                int attackingColliders = pairedCollider != null ? 2 : 1;
+                chargedPoisePerHit = chargedPoise / (Mathf.Max(1, hitWindows) * attackingColliders);
+            }
+        }
+
+        manager.meleeWeaponDamageCollider.EnableDamageCollider(chargedPoisePerHit);
+        if (pairedCollider != null)
+            pairedCollider.EnableDamageCollider(chargedPoisePerHit);
 
         player.characterSoundFXManager.PlaySoundFX(WorldSoundFXManager.instance.ChooseRandomSFXFromArray(weapon.wooshes));
     }

@@ -65,7 +65,7 @@ ModelImporter:
       takeName: greatsword_main_charged_attack_01_charge
       internalID: -8791683584565051321
       firstFrame: 0
-      lastFrame: 28
+      lastFrame: 21
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -93,8 +93,8 @@ ModelImporter:
       name: greatsword_main_charged_attack_01_charge_hold_gameplay
       takeName: greatsword_main_charged_attack_01_charge
       internalID: -3772906083425681095
-      firstFrame: 27
-      lastFrame: 28
+      firstFrame: 21
+      lastFrame: 27
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

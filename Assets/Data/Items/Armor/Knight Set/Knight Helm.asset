@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Knight Helm
   itemIcon: {fileID: 21300000, guid: e93431434d9475748b4cb71c2c51e965, type: 3}
-  itemDescription: 'A closed iron helm that shields the face and neck during close combat.'
+  itemDescription: 'A closed iron helm that covers the face and neck, leaving a narrow slit through which to watch an opponent.'
   itemID: 20007
   itemWeight: 4.6
   physicalDamageAbsorption: 4.4

@@ -38,10 +38,14 @@ MonoBehaviour:
     type: 2}
   startingQuickSlotItem02: {fileID: 11400000, guid: 8fc4faae818fe52428576c4e5d338102,
     type: 2}
-  startingQuickSlotItem03: {fileID: 0}
-  startingQuickSlotItem04: {fileID: 0}
-  startingQuickSlotItem05: {fileID: 0}
-  startingQuickSlotItem06: {fileID: 0}
+  startingQuickSlotItem03: {fileID: 11400000, guid: dfcf3523872cf4c41ba9f94d3019dc08,
+    type: 2}
+  startingQuickSlotItem04: {fileID: 11400000, guid: b4d9928658fedb146a5e5f9248bc8549,
+    type: 2}
+  startingQuickSlotItem05: {fileID: 11400000, guid: 97f1a48435a47c8498a4c56e65ac7952,
+    type: 2}
+  startingQuickSlotItem06: {fileID: 11400000, guid: 530c2995708ff9446845bc6ced8c76b9,
+    type: 2}
   startingQuickSlotItem07: {fileID: 0}
   startingQuickSlotItem08: {fileID: 0}
   startingQuickSlotItem09: {fileID: 0}

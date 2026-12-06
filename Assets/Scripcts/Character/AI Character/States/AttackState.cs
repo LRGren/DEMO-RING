@@ -16,59 +16,80 @@ public class AttackState : AIState
     [Header("Pivot After Attack")]
     [SerializeField] protected bool pivotAfterAttack = false;
 
-    public override AIState Tick(AICharacterManager aiCharacterManager)
+    public override AIState Tick(AICharacterManager aiCharacter)
     {
-        if (aiCharacterManager.aiCharacterCombatManager.currentTarget == null)
-            return SwitchState(aiCharacterManager, aiCharacterManager.idle);
+        if (aiCharacter.aiCharacterCombatManager.currentTarget == null)
+            return SwitchState(aiCharacter, aiCharacter.idle);
 
-        if (aiCharacterManager.isDead.Value)
-            return SwitchState(aiCharacterManager, aiCharacterManager.idle);
+        if (aiCharacter.isDead.Value)
+            return SwitchState(aiCharacter, aiCharacter.idle);
 
 
         // Rotate towards the target
         float rotationSpeedOverride = currentAttack != null ? currentAttack.attackRotationSpeedOverride : 0f;
-        aiCharacterManager.aiCharacterCombatManager.RotateTowardsTargetWhilstAttacking(aiCharacterManager, rotationSpeedOverride);
+        aiCharacter.aiCharacterCombatManager.RotateTowardsTargetWhilstAttacking(aiCharacter, rotationSpeedOverride);
 
         // 更新Animator中的"Vertical"参数'
-        aiCharacterManager.characterAnimatorManager.UpdateAnimatorMovementParameters(0, 0, false);
+        aiCharacter.characterAnimatorManager.UpdateAnimatorMovementParameters(0, 0, false);
 
-        if (willPerformCombo && !hasPerformedCombo)
+        if (willPerformCombo && !hasPerformedCombo && hasPerformedAttack)
         {
             if (currentAttack.comboAction != null)
             {
+                if (aiCharacter.aiCharacterCombatManager.actionRecoveryTimer > 0)
+                    return this;
 
+                currentAttack = currentAttack.comboAction[Random.Range(0, currentAttack.comboAction.Count)];
+                hasPerformedCombo = true;
+                hasPerformedAttack = false;
+                willPerformCombo = false;
+                PerformAttack(aiCharacter);
+
+                return this;
             }
         }
 
-        if (aiCharacterManager.isPerformingAction)
+        if (aiCharacter.isPerformingAction)
             return this;
 
         if (!hasPerformedAttack)
         {
-            if (aiCharacterManager.aiCharacterCombatManager.actionRecoveryTimer > 0)
+            if (aiCharacter.aiCharacterCombatManager.actionRecoveryTimer > 0)
                 return this;
 
-            PerformAttack(aiCharacterManager);
+            PerformAttack(aiCharacter);
 
             return this;
         }
 
         if (pivotAfterAttack)
-            aiCharacterManager.aiCharacterCombatManager.PivotTowardsTarget(aiCharacterManager);
+            aiCharacter.aiCharacterCombatManager.PivotTowardsTarget(aiCharacter);
 
-        return SwitchState(aiCharacterManager, aiCharacterManager.combatStance);
+        return SwitchState(aiCharacter, aiCharacter.combatStance);
     }
 
     protected void PerformAttack(AICharacterManager aiCharacter)
     {
+        if (aiCharacter.aiCharacterCombatManager is AIBossCharacterCombatManager bossCombat)
+        {
+            bossCombat.isPerformingAttackAction = true;
+        }
+
         hasPerformedAttack = true;
         currentAttack.AttemptToPerformAction(aiCharacter);
         aiCharacter.aiCharacterCombatManager.actionRecoveryTimer = currentAttack.attackRecoveryTime;
     }
 
-    protected override void ResetStateFlags(AICharacterManager aiCharacterManager)
+    protected override void ResetStateFlags(AICharacterManager aiCharacter)
     {
-        base.ResetStateFlags(aiCharacterManager);
+        if (aiCharacter.aiCharacterCombatManager is AIBossCharacterCombatManager bossCombat)
+        {
+            bossCombat.isPerformingAttackAction = false;
+            aiCharacter.characterStatsManager.poiseResetTimer = 0;
+            aiCharacter.characterStatsManager.totalPoiseDamage = 0;
+        }
+
+        base.ResetStateFlags(aiCharacter);
 
         hasPerformedAttack = false;
         hasPerformedCombo = false;

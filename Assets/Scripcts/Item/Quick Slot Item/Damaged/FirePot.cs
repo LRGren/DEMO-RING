@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "New Fire Pot", menuName = "Quick Slot Item/Fire Pot")]
+[CreateAssetMenu(fileName = "New Fire Pot", menuName = "Items/Quick Slot Item/Fire Pot")]
 public class FirePot : QuickSlotItem
 {
     [Header("Fire Pot Settings")]
@@ -8,6 +8,9 @@ public class FirePot : QuickSlotItem
     [SerializeField, Min(1f)] private float freeAimRange = 12f;
     [SerializeField, Min(0.1f)] private float preferredHorizontalSpeed = 12f;
     [SerializeField] private LayerMask aimMask = Physics.DefaultRaycastLayers;
+
+    [Header("Animation Settings")]
+    [SerializeField] private string noAmmoAnimation = "Out_Of_Ammo_01";
 
     private const float MinimumFlightTime = 0.35f;
     private const float MaximumFlightTime = 1f;
@@ -18,7 +21,11 @@ public class FirePot : QuickSlotItem
             return;
 
         if (GetAmountOfItem(player) <= 0)
+        {
+            if (player.IsOwner)
+                player.playerAnimatorManager.PlayerTargetActionAnimation(noAmmoAnimation, true);
             return;
+        }
 
         player.playerCombatManager.isUsingItem = true;
 

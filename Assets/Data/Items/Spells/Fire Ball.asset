@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f72641919229f6488dbf033f0ebf81a, type: 3}
   m_Name: Fire Ball
   m_EditorClassIdentifier: 
-  itemName: Fire Ball
+  itemName: 'Flame Sling'
   itemIcon: {fileID: 21300000, guid: 99536261b188bf24b97ce607d012851e, type: 3}
-  itemDescription: 'Hurl a ball of flame. Hold the cast to throw a more powerful fireball.'
+  itemDescription: 'Conjure a ball of flame and hurl it at a foe. Charging the cast strengthens the fireball.'
   itemID: 70001
   spellClass: 0
   fullCastStaminaCostModifier: 1.32

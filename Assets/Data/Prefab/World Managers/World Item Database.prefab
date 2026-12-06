@@ -99,6 +99,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f571f742dac8c2845ae72dec2ddbd06e, type: 2}
   - {fileID: 11400000, guid: 8fc4faae818fe52428576c4e5d338102, type: 2}
   - {fileID: 11400000, guid: 636b97032cdd28f4b9ad6df80841469f, type: 2}
+  - {fileID: 11400000, guid: dfcf3523872cf4c41ba9f94d3019dc08, type: 2}
+  - {fileID: 11400000, guid: b4d9928658fedb146a5e5f9248bc8549, type: 2}
+  - {fileID: 11400000, guid: 97f1a48435a47c8498a4c56e65ac7952, type: 2}
+  - {fileID: 11400000, guid: 530c2995708ff9446845bc6ced8c76b9, type: 2}
   weaponKey: 10000
   headKey: 20000
   bodyKey: 30000

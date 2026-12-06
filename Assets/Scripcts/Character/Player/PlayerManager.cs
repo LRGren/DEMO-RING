@@ -96,6 +96,11 @@ public class PlayerManager : CharacterManager
             playerNetworkManager.currentHealth.OnValueChanged += characterUIManager.OnHPChanged;
         }
 
+        if (IsServer)
+        {
+            isDead.OnValueChanged += playerNetworkManager.ServerCheckForRespawn;
+        }
+
         playerNetworkManager.isMale.OnValueChanged += playerNetworkManager.OnIsMaleChanged;
 
         //状态
@@ -205,6 +210,11 @@ public class PlayerManager : CharacterManager
             playerNetworkManager.currentHealth.OnValueChanged -= characterUIManager.OnHPChanged;
         }
 
+        if (IsServer)
+        {
+            isDead.OnValueChanged -= playerNetworkManager.ServerCheckForRespawn;
+        }
+
         playerNetworkManager.isMale.OnValueChanged -= playerNetworkManager.OnIsMaleChanged;
 
         //状态
@@ -277,13 +287,9 @@ public class PlayerManager : CharacterManager
         {
             if (playerCombatManager.isChannelingSpell)
                 playerCombatManager.StopChannelingSpell(false);
-
-            PlayerUIManager.instance.playerUIPopUpManager.SendYouDiedPopUp();
         }
 
         return base.ProcessDeathEvent(manuallySelectedDeathAnimation);
-
-        //查看所有玩家是否都已死亡 复活所有玩家
     }
 
     public override void ReviveCharacter()
@@ -293,14 +299,17 @@ public class PlayerManager : CharacterManager
         if (IsOwner)
         {
             //记得将死亡状态改为false 否则角色会一直处于死亡状态 无法进行其他操作
-            isDead.Value = false;
 
             playerNetworkManager.currentHealth.Value = playerNetworkManager.maxHealth.Value;
             playerNetworkManager.currentStamina.Value = playerNetworkManager.maxStamina.Value;
 
+            // 回到房主赐福点
+
             //重生效果 如 减少血上限
 
             playerAnimatorManager.PlayerTargetActionAnimation("Empty", false);
+
+            isDead.Value = false;
         }
     }
 

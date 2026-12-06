@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AIBOSS02CharacterCombatManager : AICharacterCombatManager
+public class AIBOSS02CharacterCombatManager : AIBossCharacterCombatManager
 {
     AIBOSS02CharacterManager aiBOSS02CharacterManager;
 

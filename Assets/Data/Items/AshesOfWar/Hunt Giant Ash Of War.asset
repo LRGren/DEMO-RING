@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 157932f1940fbc043a1d00df679efd91, type: 3}
   m_Name: Hunt Giant Ash Of War
   m_EditorClassIdentifier: Assembly-CSharp::HuntGiantAshOfWar
-  itemName: Hunt Giant
-  itemIcon: {fileID: 0}
-  itemDescription: 
-  itemID: 0
+  itemName: 'Giant Hunt'
+  itemIcon: {fileID: 5550316945699175107, guid: f1bfab626f261514298699ddfd2e9b19,
+    type: 3}
+  itemDescription: 'Drop low, step forward and drive the weapon upward in one thrust. The blow can lift susceptible foes off their feet.'
+  itemID: 60001
   usableWeaponClasses: 0b000000
   focusPointsCost: 16
   staminaCost: 40

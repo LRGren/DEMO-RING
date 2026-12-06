@@ -4,6 +4,8 @@ public class BOSS03DamageCollider : DamageCollider
 {
     [SerializeField] private AIBossCharacterManager bossCharacter;
 
+    public ImpactType HitImpact { get; set; } = ImpactType.LongStagger;
+
     protected override void Awake()
     {
         base.Awake();
@@ -41,7 +43,8 @@ public class BOSS03DamageCollider : DamageCollider
             damageTarget.characterNetworkManager.NotifyTheServerOfCharacterDamageServerRpc(
                 damageTarget.NetworkObjectId, bossCharacter.NetworkObjectId,
                 damageEffect.physicalDamage, damageEffect.magicalDamage, damageEffect.fireDamage, damageEffect.holyDamage, damageEffect.lightningDamage,
-                damageEffect.angleHitFrom, damageEffect.poiseDamage, damageEffect.contactPoint.x, damageEffect.contactPoint.y, damageEffect.contactPoint.z);
+                damageEffect.angleHitFrom, damageEffect.poiseDamage, damageEffect.contactPoint.x, damageEffect.contactPoint.y, damageEffect.contactPoint.z,
+                impactOverride: (int)HitImpact);
         }
 
         //damageTarget.characterEffectsManager.ProcessInstantEffect(damageEffect);

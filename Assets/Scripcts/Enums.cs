@@ -226,12 +226,14 @@ public enum ImpactType : byte
     ShortStagger = 1,       // 1级：短硬直 (Short Stagger)
     ModerateStagger = 2,    // 2级：中硬直 (Moderate Stagger)
     LongStagger = 3,        // 3级：长硬直 (Long Stagger)
-    KnockdownBlowback = 4,  // 4级：击倒并震飞
-    Push = 5,               // 5级：推开
-    Slam = 6,               // 6级：砸趴
-    KnockdownBlowback7 = 7, // 7级：击倒并震飞 (效果与4级类似，但触发阈值不同)
-    VeryShortStagger = 8,   // 8级：微硬直 (Very Short Stagger)
-    LaunchUp = 9,           // 9级：向上击飞
-    KnockdownBlowback10 = 10, // 10级：击倒并震飞
-    Knockdown = 11          // 11级：原地击倒
+    Knockdown = 4,
+    LaunchUp = 5,
+}
+
+public enum NetWorkItemType
+{
+    CreateRoom,
+    JoinRoom,
+    LeaveRoom,
+    CloseRoom,
 }

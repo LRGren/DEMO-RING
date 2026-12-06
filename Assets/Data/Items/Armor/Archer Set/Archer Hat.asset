@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Archer Hat
   itemIcon: {fileID: 21300000, guid: cb9f888be930cc5489c6bdaba00afbe3, type: 3}
-  itemDescription: 'A brimmed hat that shades the eyes when taking aim in open country.'
+  itemDescription: 'A low-brimmed hat that shades an archer''s eyes on open ground.'
   itemID: 20008
   itemWeight: 3
   physicalDamageAbsorption: 2.8

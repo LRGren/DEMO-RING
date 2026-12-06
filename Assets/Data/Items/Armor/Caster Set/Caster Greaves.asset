@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Caster Greaves
   itemIcon: {fileID: 21300000, guid: c7f49c9ae6bcc64489b2382970aabd0a, type: 3}
-  itemDescription: Light leggings and boots made for long journeys between places
-    of study.
+  itemDescription: 'Light leggings and boots made for long journeys between places of study.'
   itemID: 50013
   itemWeight: 3.9
   physicalDamageAbsorption: 3.8

@@ -51,7 +51,14 @@ public class ResetActionFlags : StateMachineBehaviour
         {
             character.characterNetworkManager.isInvulnerable.Value = false;
             character.characterNetworkManager.isJumping.Value = false;
-            character.characterNetworkManager.isAttacking.Value = false;
+
+            if (character.characterNetworkManager.isAttacking.Value)
+            {
+                character.characterNetworkManager.isAttacking.Value = false;
+                character.characterStatsManager.poiseResetTimer = 0;
+                character.characterStatsManager.totalPoiseDamage = 0;
+            }
+
             character.characterNetworkManager.isRipostable.Value = false;
             character.characterNetworkManager.isBeingRiposted.Value = false;
 

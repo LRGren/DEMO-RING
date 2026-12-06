@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Greataxe
   itemIcon: {fileID: 21300000, guid: 8b94c200afa55e744b71d91fdffb7788, type: 3}
-  itemDescription: A heavy axe built for deliberate swings. Its weight demands considerable
-    strength.
+  itemDescription: 'A heavy axe with a broad head. With room to swing, it can deliver a powerful chopping blow.'
   itemID: 10008
   itemWeight: 13
   dualWieldGroup: 4
@@ -36,7 +35,9 @@ MonoBehaviour:
   holyDamage: 0
   lightningDamage: 0
   criticalDamage: 100
-  poiseDamage: 40
+  poiseDamage: 5.5
+  chargedHeavyPoiseDamage: 33
+  twoHandedChargedHeavyPoiseDamage: 36.3
   physicalDamageAbsorption: 69
   magicalDamageAbsorption: 37
   fireDamageAbsorption: 37

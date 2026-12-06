@@ -9624,7 +9624,7 @@ MonoBehaviour:
   aiCharacterCombatManager: {fileID: 0}
   aiCharacterNetworkManager: {fileID: 0}
   aiCharacterLocomotionManager: {fileID: 0}
-  aiCharacterInventoryManager: {fileID: 0}
+  aiCharacterInventoryManager: {fileID: -5123517232385142081}
   goldDropAmount: 500
   goldDropRandomRange: 100
   currentState: {fileID: 0}
@@ -9714,11 +9714,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 6321714105049779554}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6773fdbe533779e43906528e59f090ab, type: 3}
+  m_Script: {fileID: 11500000, guid: afd4b474106c73c43a9938c9201f4705, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   dropItemChance: 50
   lootItems: []
+  bossDropItem: {fileID: 0}
 --- !u!1 &6324523406999743835
 GameObject:
   m_ObjectHideFlags: 0

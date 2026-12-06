@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Fist
   itemIcon: {fileID: 21300000, guid: db323f926a0d45942881b4420edbf7a8, type: 3}
-  itemDescription: Light paired gauntlets for close-range strikes.
+  itemDescription: 'A pair of gauntlets made for close-quarters fighting. Wield them together to strike with either hand.'
   itemID: 10012
   itemWeight: 1.5
   weaponAnimator: {fileID: 22100000, guid: 1d7562ca4b85e944fbd0a6327324d2b8, type: 2}
@@ -34,7 +34,9 @@ MonoBehaviour:
   holyDamage: 0
   lightningDamage: 0
   criticalDamage: 100
-  poiseDamage: 10
+  poiseDamage: 5
+  chargedHeavyPoiseDamage: 30
+  twoHandedChargedHeavyPoiseDamage: 33
   physicalDamageAbsorption: 35
   magicalDamageAbsorption: 20
   fireDamageAbsorption: 20

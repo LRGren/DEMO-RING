@@ -1989,6 +1989,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   applyRootMotion: 0
+  parry_To_Be_Riposted_01: Parried_01
   hit_Forward_Medium_01: Hit_Forward_Medium_01
   hit_Back_Medium_01: Hit_Back_Medium_01
   hit_Left_Medium_01: Hit_Left_Medium_01
@@ -1998,6 +1999,17 @@ MonoBehaviour:
   hit_Back_Ping_01: Hit_Back_Ping_01
   hit_Left_Ping_01: Hit_Left_Ping_01
   hit_Right_Ping_01: Hit_Right_Ping_01
+  hit_Forward_Light_01: Hit_Forward_Light_01
+  hit_Back_Light_01: Hit_Back_Light_01
+  hit_Left_Light_01: Hit_Left_Light_01
+  hit_Right_Light_01: Hit_Right_Light_01
+  hit_Forward_Heavy_01: Hit_Forward_Heavy_01
+  hit_Back_Heavy_01: Hit_Back_Heavy_01
+  hit_Left_Heavy_01: Hit_Left_Heavy_01
+  hit_Right_Heavy_01: Hit_Right_Heavy_01
+  hit_Knockdown_01: Knocked_Down_01
+  hit_Forward_Stagger_01: Hit_Forward_Stagger_01
+  hit_launch_up_01: Launched_01
 --- !u!114 &718603414368383225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2353,6 +2365,11 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
+  isHoldingAshOfWar:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
   isRipostable:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -2483,8 +2500,10 @@ MonoBehaviour:
   currentStance: 85
   stanceRegenRationPerSecond: 15
   ignoreStanceBreak: 0
+  canBeLaunched: 0
   stanceRegenerationTimer: 15
   defaultTimeUntilStanceRegenerationBegins: 15
+  isPerformingAttackAction: 0
   swordDamageCollider: {fileID: 3934997354114401698}
   earthquakeAttackPoint: {fileID: 7767080666174361069}
   earthquakeAttackRadius: 3
@@ -2533,7 +2552,7 @@ MonoBehaviour:
   aiCharacterCombatManager: {fileID: 0}
   aiCharacterNetworkManager: {fileID: 0}
   aiCharacterLocomotionManager: {fileID: 0}
-  aiCharacterInventoryManager: {fileID: 0}
+  aiCharacterInventoryManager: {fileID: 1574255112394492957}
   goldDropAmount: 500
   goldDropRandomRange: 100
   currentState: {fileID: 0}
@@ -2624,11 +2643,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 4856146480474595956}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6773fdbe533779e43906528e59f090ab, type: 3}
+  m_Script: {fileID: 11500000, guid: afd4b474106c73c43a9938c9201f4705, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   dropItemChance: 50
   lootItems: []
+  bossDropItem: {fileID: 11400000, guid: c55db9d63e25482bb97ed3d2a35b9137, type: 2}
 --- !u!1 &5040361550466562381
 GameObject:
   m_ObjectHideFlags: 0
