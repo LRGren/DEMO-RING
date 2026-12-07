@@ -24,7 +24,7 @@ MonoBehaviour:
   weaponModel: {fileID: 2187159235766523947, guid: 5817df01bf36b1c4f8f6f176fad56081,
     type: 3}
   useAsymmetricLeftHandSlot: 0
-  isPairedWeapon: 1
+  isPairedWeapon: 0
   strengthREQ: 7
   dexterityREQ: 12
   intelligenceREQ: 0

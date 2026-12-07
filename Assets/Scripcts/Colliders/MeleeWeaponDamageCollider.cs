@@ -182,6 +182,11 @@ public class MeleeWeaponDamageCollider : DamageCollider
                 damageEffect.poiseDamage = poiseDamage * 6f;
                 impactOverride = (int)ImpactType.LaunchUp;
                 break;
+            case AttackType.LionsClaw01:
+                ApplyAttackModifier(2.4f, damageEffect);
+                damageEffect.poiseDamage = poiseDamage * 6f;
+                impactOverride = (int)ImpactType.Knockdown;
+                break;
             case AttackType.SquareOffLightAttack01:
                 ApplyAttackModifier(square_Light_Attack_01_Modifier, damageEffect);
                 damageEffect.poiseDamage = 30f;

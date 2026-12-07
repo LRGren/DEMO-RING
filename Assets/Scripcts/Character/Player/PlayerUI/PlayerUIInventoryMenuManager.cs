@@ -112,10 +112,10 @@ public class PlayerUIInventoryMenuManager : MonoBehaviour
                     }
                 }
                 break;
-            case 3:             // PROJECTILES And QUICKSLOTITEM
+            case 3:             // Others
                 foreach (var item in allItems)
                 {
-                    if (item is RangedProjectileItem || item is QuickSlotItem)
+                    if (item is not EquipmentItem && item is not SpellItem && item is not AshOfWar)
                     {
                         GameObject slot = Instantiate(slotPrefab, allInventory.transform);
                         slot.GetComponent<UI_InventoryMenuSlot>().SetItem(item);

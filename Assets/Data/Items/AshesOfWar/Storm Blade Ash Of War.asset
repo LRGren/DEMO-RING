@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67fb201b9cc0a7c40a4884ec58193856, type: 3}
+  m_Name: Storm Blade Ash Of War
+  m_EditorClassIdentifier: Assembly-CSharp::StormBladeAshOfWar
+  itemName: Storm Blade
+  itemIcon: {fileID: -5963524256524217808, guid: 7a675a281b1c2754d8a88e919eaf0b9c,
+    type: 3}
+  itemDescription: 
+  itemID: 0
+  usableWeaponClasses: 
+  focusPointsCost: 20
+  staminaCost: 20
+  stormBladeBulletPrefab: {fileID: 8487402871801164198, guid: b4675a9792ac5fd45ae8dbbad95b469c,
+    type: 3}
+  stormBladeBulletSpeed: 10
+  storm_Blade_Attack_01: Storm_Blade_01
+  storm_Blade_Attack_02: Storm_Blade_02
+  storm_Blade_Attack_03: Storm_Blade_03

@@ -40,9 +40,6 @@ public class ProjectileSpellManager : SpellManager
 
     protected virtual void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.layer == 6)
-            return;
-
         if (!hasCollided)
         {
             hasCollided = true;

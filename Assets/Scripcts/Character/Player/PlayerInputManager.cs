@@ -71,6 +71,7 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] private bool que_RB_Input = false;
     [SerializeField] private bool que_LB_Input = false;
     [SerializeField] private bool que_RT_Input = false;
+    [SerializeField] private bool que_LT_Input = false;
     [SerializeField] private bool que_Dodge_Input = false;
     [SerializeField] private Vector3 queuedRollDirection;
 
@@ -791,29 +792,31 @@ public class PlayerInputManager : MonoBehaviour
 
     private void HandleLTInput()
     {
-        if (LT_Input)
-        {
-            LT_Input = false;
-            //如果有UI，不反应
+        if (!LT_Input)
+            return;
 
-            if (player.playerCombatManager.isUsingItem)
-                return;
+        LT_Input = false;
+        que_LT_Input = false;
+        if (player.isDead.Value || player.playerCombatManager.isUsingItem ||
+            PlayerUIManager.instance.menuWindowIsOpen || two_Hand_Input)
+            return;
 
-            if (PlayerUIManager.instance.menuWindowIsOpen)
-            {
-                return;
-            }
-
-            WeaponItem selectedWeapon = player.playerCombatManager.SelectWeaponToPerformAshOfWar();
-            if (selectedWeapon == null)
-                return;
-
-            if (selectedWeapon.ashOfWar_Action == null)
-                return;
-            selectedWeapon.ashOfWar_Action.AttemptToPerformAction(player);
-        }
+        if (!TryPerformAshOfWar() && player.isPerformingAction)
+            QueInput(ref que_LT_Input);
     }
 
+    private bool TryPerformAshOfWar()
+    {
+        var combat = player.playerCombatManager;
+        var weapon = combat.ReadOnly_SelectWeaponToPerformAshOfWar();
+        var ashOfWar = weapon != null ? weapon.ashOfWar_Action : null;
+        if (ashOfWar == null || !ashOfWar.CanIUseThisAbility(player))
+            return false;
+
+        combat.SelectWeaponToPerformAshOfWar();
+        ashOfWar.AttemptToPerformAction(player);
+        return true;
+    }
 
     private void HandleSwitchRightWeaponsInput()
     {
@@ -916,28 +919,14 @@ public class PlayerInputManager : MonoBehaviour
 
     private void QueInput(ref bool quedInput)
     {
-        if (two_Hand_Input)
-        {
-            que_RB_Input = false;
-            que_LB_Input = false;
-            que_RT_Input = false;
-            que_Dodge_Input = false;
-            return;
-        }
-
-        if (PlayerUIManager.instance.menuWindowIsOpen)
-        {
-            que_RB_Input = false;
-            que_LB_Input = false;
-            que_RT_Input = false;
-            que_Dodge_Input = false;
-            return;
-        }
-
         que_RB_Input = false;
         que_LB_Input = false;
         que_RT_Input = false;
+        que_LT_Input = false;
         que_Dodge_Input = false;
+
+        if (two_Hand_Input || PlayerUIManager.instance.menuWindowIsOpen)
+            return;
 
         if (player.isPerformingAction || !player.playerNetworkManager.isJumping.Value)
         {
@@ -953,8 +942,15 @@ public class PlayerInputManager : MonoBehaviour
         if (player.isDead.Value || PlayerUIManager.instance.menuWindowIsOpen)
         {
             que_Dodge_Input = false;
+            que_LT_Input = false;
             return;
         }
+
+        if (que_LT_Input && (two_Hand_Input || player.playerCombatManager.isUsingItem))
+            que_LT_Input = false;
+
+        if (que_LT_Input && que_Input_Timer > 0f && TryPerformAshOfWar())
+            que_LT_Input = false;
 
         if (que_Dodge_Input && que_Input_Timer > 0f)
         {
@@ -1007,6 +1003,7 @@ public class PlayerInputManager : MonoBehaviour
                 que_RB_Input = false;
                 que_LB_Input = false;
                 que_RT_Input = false;
+                que_LT_Input = false;
                 que_Dodge_Input = false;
             }
         }

@@ -173,6 +173,12 @@ public enum AttackType
 
     SquareOffLightAttack01,
     SquareOffHeavyAttack01,
+
+    LionsClaw01,
+
+    StormBlade01,
+    StormBlade02,
+    StormBlade03,
 }
 
 public enum DamageIntensity

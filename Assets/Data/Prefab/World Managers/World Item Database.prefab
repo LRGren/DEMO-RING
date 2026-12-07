@@ -90,6 +90,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a8febb1882335494a9a95b6a52d154f3, type: 2}
   - {fileID: 11400000, guid: 21a9315f9b3b98d409cfed8a1c0d32b7, type: 2}
   - {fileID: 11400000, guid: 964c06ecaa8dd8e4c98aec4bd829405f, type: 2}
+  - {fileID: 11400000, guid: 60e3a0f4cffb86840baaadc127cbaf25, type: 2}
+  - {fileID: 11400000, guid: 5a86d08f2428d1041a3cb7647c2fb2e3, type: 2}
   spells:
   - {fileID: 11400000, guid: 63bc88de29f5e0347ac9eba3758c76e6, type: 2}
   - {fileID: 11400000, guid: 26979afd063ecee4fb4309c827b28997, type: 2}

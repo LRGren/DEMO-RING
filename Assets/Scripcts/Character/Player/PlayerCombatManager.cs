@@ -20,6 +20,7 @@ public class PlayerCombatManager : CharacterCombatManager
     public ChannelingSpellManager currentChannelingSpellManager;
 
     [Header("Flags")]
+    public bool canComboInPerformingAshOfWar = false;
     public bool canComboWithMainHandWeapon = false;
     public bool canComboWithOffHandWeapon = false;
     public bool isUsingItem = false;
@@ -235,12 +236,15 @@ public class PlayerCombatManager : CharacterCombatManager
 
         canComboWithOffHandWeapon = player.playerNetworkManager.isUsingLeftHand.Value
             && !player.playerNetworkManager.isTwoHandingWeapon.Value;
+
+        canComboInPerformingAshOfWar = true;
     }
 
     public override void DisableDoCombo()
     {
         canComboWithMainHandWeapon = false;
         canComboWithOffHandWeapon = false;
+        canComboInPerformingAshOfWar = false;
     }
 
     // Projectile

@@ -163,9 +163,9 @@ CapsuleCollider:
   m_Enabled: 0
   serializedVersion: 2
   m_Radius: 1
-  m_Height: 12
+  m_Height: 13.960795
   m_Direction: 1
-  m_Center: {x: 0, y: 5, z: 0}
+  m_Center: {x: -0.000005418748, y: 4.0195527, z: -0.0000018843471}
 --- !u!114 &7867598870129691541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187,6 +187,7 @@ MonoBehaviour:
   poiseDamage: 0
   contactPoint: {x: 0, y: 0, z: 0}
   characterDamaged: []
+  weaponClass: -1
   characterCasuingDamage: {fileID: 0}
   light_Attack_01_Modifier: 0
   light_Attack_02_Modifier: 0
@@ -199,6 +200,9 @@ MonoBehaviour:
   backstep_Attack_01_Modifier: 0
   jump_Light_Attack_01_Modifier: 0
   jump_Heavy_Attack_01_Modifier: 0
+  hunt_giant_01_Modifier: 0
+  square_Light_Attack_01_Modifier: 0
+  square_Heavy_Attack_01_Modifier: 0
 --- !u!1 &6961654785147228263
 GameObject:
   m_ObjectHideFlags: 0
@@ -258,6 +262,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -279,7 +288,9 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}

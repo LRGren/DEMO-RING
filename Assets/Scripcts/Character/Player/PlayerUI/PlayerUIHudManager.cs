@@ -188,7 +188,10 @@ public class PlayerUIHudManager : MonoBehaviour
             return;
         }
         rightWeaponAshOfWarQuickSlotUI.enabled = true;
-        rightWeaponAshOfWarQuickSlotUI.sprite = weaponItem?.ashOfWar_Action.itemIcon ?? WorldItemDatabase.instance.noneAshOfWarSprite;
+        var ashOfWar = weaponItem.ashOfWar_Action;
+        rightWeaponAshOfWarQuickSlotUI.sprite = ashOfWar != null && ashOfWar.itemIcon != null
+            ? ashOfWar.itemIcon
+            : WorldItemDatabase.instance.noneAshOfWarSprite;
     }
 
     public void SetLeftWeapon(WeaponItem weaponItem)
@@ -201,7 +204,10 @@ public class PlayerUIHudManager : MonoBehaviour
             return;
         }
         leftWeaponAshOfWarQuickSlotUI.enabled = true;
-        leftWeaponAshOfWarQuickSlotUI.sprite = weaponItem?.ashOfWar_Action.itemIcon ?? WorldItemDatabase.instance.noneAshOfWarSprite;
+        var ashOfWar = weaponItem.ashOfWar_Action;
+        leftWeaponAshOfWarQuickSlotUI.sprite = ashOfWar != null && ashOfWar.itemIcon != null
+            ? ashOfWar.itemIcon
+            : WorldItemDatabase.instance.noneAshOfWarSprite;
     }
 
     public void SetAshOfWarText()

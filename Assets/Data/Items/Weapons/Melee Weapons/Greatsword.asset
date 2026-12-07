@@ -69,7 +69,7 @@ MonoBehaviour:
   oh_LB_Attack_Action: {fileID: 11400000, guid: 302e5e9a98cf91648900a52e926fb893,
     type: 2}
   oh_LB_Block_Action: {fileID: 11400000, guid: 4609420e1337d1c4d8e66d9d718e80eb, type: 2}
-  ashOfWar_Action: {fileID: 0}
+  ashOfWar_Action: {fileID: 11400000, guid: 60e3a0f4cffb86840baaadc127cbaf25, type: 2}
   wooshes:
   - {fileID: 8300000, guid: 482611fe6bc559142a00be6e726b4862, type: 3}
   - {fileID: 8300000, guid: 4d4ef7516a431934681038a3dc391e55, type: 3}

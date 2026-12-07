@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb44427a7353a0f459bce09fc8a3d661, type: 3}
+  m_Name: Lions Claw Ash Of War
+  m_EditorClassIdentifier: Assembly-CSharp::LionsClawAshOfWar
+  itemName: Lion's Claw
+  itemIcon: {fileID: 1106829447761026054, guid: a27d2e73af6bedc4792f20ce433a064c,
+    type: 3}
+  itemDescription: 
+  itemID: 0
+  usableWeaponClasses: 
+  focusPointsCost: 20
+  staminaCost: 20
