@@ -84,6 +84,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b8e65da6ee48466a9d9b07480ea5fdb2, type: 2}
   - {fileID: 11400000, guid: ae6a8ca7b63e48ad8b6296721f473758, type: 2}
   - {fileID: 11400000, guid: 6742f1902adf409bb5a3757ae1389f71, type: 2}
+  noneAshOfWarSprite: {fileID: -9179034882358146967, guid: 1271362e758f1f24a8bc9fe784cf61d8,
+    type: 3}
   ashesOfWar:
   - {fileID: 11400000, guid: a8febb1882335494a9a95b6a52d154f3, type: 2}
   - {fileID: 11400000, guid: 21a9315f9b3b98d409cfed8a1c0d32b7, type: 2}

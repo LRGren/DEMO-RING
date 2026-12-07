@@ -428,6 +428,7 @@ public class PlayerNetworkManager : CharacterNetworkManager
             }
 
             player.playerEquipmentManager.UnTwoHandWeapon();
+            PlayerUIManager.instance.playerUIHudManager.SetAshOfWarText();
             player.playerEffectsManager.RemoveStaticEffect(WorldCharacterEffectsManager.instance.twoHandingEffect.staticEffectID);
         }
         else if (player.playerInventoryManager.currentTwoHandedWeapon?.isPairedWeapon != true)
@@ -450,6 +451,7 @@ public class PlayerNetworkManager : CharacterNetworkManager
         }
 
         player.playerEquipmentManager.TwoHandRightWeapon();
+        PlayerUIManager.instance.playerUIHudManager.SetAshOfWarText();
     }
     public void OnIsTwoHandingLeftWeaponChanged(bool old, bool isTwoHanding)
     {
@@ -464,6 +466,7 @@ public class PlayerNetworkManager : CharacterNetworkManager
         }
 
         player.playerEquipmentManager.TwoHandLeftWeapon();
+        PlayerUIManager.instance.playerUIHudManager.SetAshOfWarText();
     }
 
     // Armor

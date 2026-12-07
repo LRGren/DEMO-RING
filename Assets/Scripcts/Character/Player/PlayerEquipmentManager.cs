@@ -802,11 +802,11 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
         LoadRightWeapon();
 
         var hud = PlayerUIManager.instance.playerUIHudManager;
-        hud.SetRightWeaponQuickSlotIcon(weapon.itemID);
+        hud.SetRightWeapon(weapon);
         RefreshProjectileSlotsVisibility();
 
-        player.playerNetworkManager.currentRightHandWeaponID.Value =
-            weapon.itemID;
+        player.playerNetworkManager.currentRightHandWeaponID.Value = weapon.itemID;
+        hud.SetAshOfWarText();
     }
 
     private WeaponModelInstantiationSlot GetLeftHandSlot(WeaponItem weapon)
@@ -939,11 +939,11 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
         LoadLeftWeapon();
 
         var hud = PlayerUIManager.instance.playerUIHudManager;
-        hud.SetLeftWeaponQuickSlotIcon(weapon.itemID);
+        hud.SetLeftWeapon(weapon);
         RefreshProjectileSlotsVisibility();
 
-        player.playerNetworkManager.currentLeftHandWeaponID.Value =
-            weapon.itemID;
+        player.playerNetworkManager.currentLeftHandWeaponID.Value = weapon.itemID;
+        hud.SetAshOfWarText();
     }
 
     private void RefreshProjectileSlotsVisibility()

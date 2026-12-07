@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Unity.Netcode;
 using TMPro;
+using System;
 
 public class PlayerUIHudManager : MonoBehaviour
 {
@@ -16,8 +17,11 @@ public class PlayerUIHudManager : MonoBehaviour
     [SerializeField] private UI_StatBar focusBar;
 
     [Header("Quick Slots")]
+    [SerializeField] private TextMeshProUGUI currentAshOfWarText;
     [SerializeField] private Image rightWeaponQuickSlotUI;
+    [SerializeField] private Image rightWeaponAshOfWarQuickSlotUI;
     [SerializeField] private Image leftWeaponQuickSlotUI;
+    [SerializeField] private Image leftWeaponAshOfWarQuickSlotUI;
     [SerializeField] private Image spellQuickSlotUI;
     [SerializeField] private Image quickSlotItemUI;
     [SerializeField] private TextMeshProUGUI quickSlotItemCount;
@@ -82,8 +86,9 @@ public class PlayerUIHudManager : MonoBehaviour
         staminaBar.SetStat(Mathf.RoundToInt(network.currentStamina.Value));
         focusBar.SetStat(network.currentFocusPoints.Value);
 
-        SetRightWeaponQuickSlotIcon(network.currentRightHandWeaponID.Value);
-        SetLeftWeaponQuickSlotIcon(network.currentLeftHandWeaponID.Value);
+        SetAshOfWarText();
+        SetRightWeapon(inventory.currentRightHandWeapon);
+        SetLeftWeapon(inventory.currentLeftHandWeapon);
         SetSpellItemQuickSlotIcon(network.currentSpellID.Value);
         SetQuickSlotItemQuickSlotIcon(network.currentQuickSlotItemID.Value, player);
 
@@ -170,6 +175,50 @@ public class PlayerUIHudManager : MonoBehaviour
 
         leftWeaponQuickSlotUI.sprite = weapon.itemIcon;
         leftWeaponQuickSlotUI.enabled = true;
+    }
+
+    public void SetRightWeapon(WeaponItem weaponItem)
+    {
+        SetRightWeaponQuickSlotIcon(weaponItem != null ? weaponItem.itemID : -1);
+
+        if (weaponItem == null || weaponItem.itemID == WorldItemDatabase.instance.unarmedWeapon.itemID)
+        {
+            rightWeaponAshOfWarQuickSlotUI.sprite = WorldItemDatabase.instance.noneAshOfWarSprite;
+            rightWeaponAshOfWarQuickSlotUI.enabled = false;
+            return;
+        }
+        rightWeaponAshOfWarQuickSlotUI.enabled = true;
+        rightWeaponAshOfWarQuickSlotUI.sprite = weaponItem?.ashOfWar_Action.itemIcon ?? WorldItemDatabase.instance.noneAshOfWarSprite;
+    }
+
+    public void SetLeftWeapon(WeaponItem weaponItem)
+    {
+        SetLeftWeaponQuickSlotIcon(weaponItem != null ? weaponItem.itemID : -1);
+        if (weaponItem == null || weaponItem.itemID == WorldItemDatabase.instance.unarmedWeapon.itemID)
+        {
+            leftWeaponAshOfWarQuickSlotUI.sprite = WorldItemDatabase.instance.noneAshOfWarSprite;
+            leftWeaponAshOfWarQuickSlotUI.enabled = false;
+            return;
+        }
+        leftWeaponAshOfWarQuickSlotUI.enabled = true;
+        leftWeaponAshOfWarQuickSlotUI.sprite = weaponItem?.ashOfWar_Action.itemIcon ?? WorldItemDatabase.instance.noneAshOfWarSprite;
+    }
+
+    public void SetAshOfWarText()
+    {
+        var player = NetworkManager.Singleton?.LocalClient?.PlayerObject?.GetComponent<PlayerManager>();
+        if (player == null)
+        {
+            currentAshOfWarText.text = "———————————————\nNone Ash Of War\n———————————————";
+            return;
+        }
+        var currentWeaponToPerformAshOfWar = player.playerCombatManager.ReadOnly_SelectWeaponToPerformAshOfWar();
+        if (currentWeaponToPerformAshOfWar == null || currentWeaponToPerformAshOfWar.itemID == WorldItemDatabase.instance.unarmedWeapon.itemID || currentWeaponToPerformAshOfWar.ashOfWar_Action == null)
+        {
+            currentAshOfWarText.text = "———————————————\nNone Ash Of War\n———————————————";
+            return;
+        }
+        currentAshOfWarText.text = "———————————————\n" + currentWeaponToPerformAshOfWar.ashOfWar_Action.itemName + "\n———————————————";
     }
 
     public void SetSpellItemQuickSlotIcon(int spellID)

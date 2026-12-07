@@ -498,6 +498,27 @@ public class PlayerCombatManager : CharacterCombatManager
 
         return selectedWeapon;
     }
+    public WeaponItem ReadOnly_SelectWeaponToPerformAshOfWar()
+    {
+        WeaponItem selectedWeapon;
+        if (player.playerNetworkManager.isTwoHandingWeapon.Value)
+        {
+            selectedWeapon = player.playerInventoryManager.currentTwoHandedWeapon;
+        }
+        else
+        {
+            if (player.playerInventoryManager.currentLeftHandWeapon && (player.playerInventoryManager.currentLeftHandWeapon.weaponClass == WeaponClass.LightShield || player.playerInventoryManager.currentLeftHandWeapon.weaponClass == WeaponClass.MediumShield) && player.playerInventoryManager.currentLeftHandWeapon.ashOfWar_Action != null)
+            {
+                selectedWeapon = player.playerInventoryManager.currentLeftHandWeapon;
+            }
+            else
+            {
+                selectedWeapon = player.playerInventoryManager.currentRightHandWeapon;
+            }
+        }
+
+        return selectedWeapon;
+    }
 
     public override void CloseAllDamageColliders()
     {

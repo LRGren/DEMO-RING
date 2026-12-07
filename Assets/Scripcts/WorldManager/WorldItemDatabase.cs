@@ -26,6 +26,7 @@ public class WorldItemDatabase : MonoBehaviour
     [SerializeField] List<LegEquipmentItem> legEquipment = new List<LegEquipmentItem>();
 
     [Header("Ashes Of War")]
+    public Sprite noneAshOfWarSprite;
     [SerializeField] List<AshOfWar> ashesOfWar = new List<AshOfWar>();
 
     [Header("Spells")]
