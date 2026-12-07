@@ -176,7 +176,7 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.60869565
+      - time: 0.5434782587
         functionName: EnableDoCombo
         data:
         objectReferenceParameter: {instanceID: 0}

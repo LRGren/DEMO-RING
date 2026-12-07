@@ -80,6 +80,13 @@ public class AttackState : AIState
         aiCharacter.aiCharacterCombatManager.actionRecoveryTimer = currentAttack.attackRecoveryTime;
     }
 
+    public void ResetAttackForRespawn(AICharacterManager aiCharacter)
+    {
+        ResetStateFlags(aiCharacter);
+        currentAttack = null;
+        willPerformCombo = false;
+    }
+
     protected override void ResetStateFlags(AICharacterManager aiCharacter)
     {
         if (aiCharacter.aiCharacterCombatManager is AIBossCharacterCombatManager bossCombat)

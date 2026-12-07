@@ -50,6 +50,9 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
     [Header("Spell Menu")]
     public PlayerUISpellManager playerUISpellManager;
 
+    [Header("Weapon Menu")]
+    public PlayerUIWeaponMenuManager playerUIWeaponMenuManager;
+
     void Awake()
     {
         if (teleportButtons.Count > 0)
@@ -390,5 +393,18 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
     public void CancelLevelUp()
     {
         InitializeCurrentPlayerAtrributeDraft();
+    }
+
+    // Weapon
+    public void OpenWeaponMenu()
+    {
+        mainMenu.SetActive(false);
+        playerUIWeaponMenuManager.OpenMenu();
+    }
+
+    public void CloseWeaponMenu()
+    {
+        mainMenu.SetActive(true);
+        playerUIWeaponMenuManager.CloseMenu();
     }
 }

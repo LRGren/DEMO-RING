@@ -27,6 +27,9 @@ public class ResetActionFlags : StateMachineBehaviour
 
         if (character is PlayerManager player)
         {
+            if (layerIndex == animator.GetLayerIndex("Action Override"))
+                player.playerNetworkManager.ClearAshOfWarWeaponHide();
+
             player.playerEquipmentManager.ClosePairedWeaponDamageColliders();
             player.playerEquipmentManager.UnhideWeaponModels();
             player.playerLocomotionManager.canRun = true;
@@ -40,6 +43,9 @@ public class ResetActionFlags : StateMachineBehaviour
                 }
             }
         }
+
+        if (character is AICharacterManager)
+            character.characterCombatManager.CloseAllDamageColliders();
 
         if (character.characterEffectsManager.activeSpellWarmUpFX != null)
             Destroy(character.characterEffectsManager.activeSpellWarmUpFX.gameObject);

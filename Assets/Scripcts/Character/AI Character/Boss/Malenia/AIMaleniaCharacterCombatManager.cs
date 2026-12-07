@@ -7,6 +7,9 @@ public class AIMaleniaCharacterCombatManager : AIBossCharacterCombatManager
     private CharacterManager targetBeforeCritical;
     private CharacterManager criticalAttacker;
 
+    [Header("Attack Sounds")]
+    [SerializeField] private AudioClip[] attackWhooshes;
+
     [Header("Trail")]
     [SerializeField] private TrailRenderer swordTrail;
 
@@ -300,6 +303,42 @@ public class AIMaleniaCharacterCombatManager : AIBossCharacterCombatManager
         return target != null && target.IsSpawned && !target.isDead.Value;
     }
 
+    public override void ResetCombatForRespawn()
+    {
+        targetBeforeCritical = null;
+        criticalAttacker = null;
+        grabWindowOpen = false;
+        throwVictim = null;
+        grabbedPlayer = null;
+        currentDistanceBand = DistanceType.Far;
+        lastDistance = Mathf.Infinity;
+        base.ResetCombatForRespawn();
+    }
+
+    public override void CloseAllDamageColliders()
+    {
+        base.CloseAllDamageColliders();
+        DisableDamageCollider();
+    }
+
+    public void PlayMaleniaStanceBreakSound(AnimationEvent animationEvent)
+    {
+        if (animationEvent.isFiredByAnimator &&
+            animationEvent.animatorStateInfo.shortNameHash == Animator.StringToHash("Stance_Break_01"))
+        {
+            malenia.characterSoundFXManager.PlayStanceBreakSFX();
+        }
+    }
+
+    public void PlayAttackWhoosh()
+    {
+        if (attackWhooshes == null || attackWhooshes.Length == 0)
+            return;
+
+        var clip = WorldSoundFXManager.instance.ChooseRandomSFXFromArray(attackWhooshes);
+        malenia.characterSoundFXManager.PlaySoundFX(clip, 0.4f);
+    }
+
     public override void DestoryAllAttemptedActions()
     {
         grabWindowOpen = false;
@@ -429,6 +468,7 @@ public class AIMaleniaCharacterCombatManager : AIBossCharacterCombatManager
         swordTrail.emitting = true;
         swordDamageCollider.HitImpact = impact;
         swordDamageCollider.EnableDamageCollider();
+        PlayAttackWhoosh();
     }
 
     public void EnableKick01DamageCollider()
@@ -437,6 +477,7 @@ public class AIMaleniaCharacterCombatManager : AIBossCharacterCombatManager
             return;
 
         kick01DamageCollider.EnableDamageCollider();
+        PlayAttackWhoosh();
     }
 
     public void EnableKick02DamageCollider()
@@ -445,6 +486,7 @@ public class AIMaleniaCharacterCombatManager : AIBossCharacterCombatManager
             return;
 
         kick02DamageCollider.EnableDamageCollider();
+        PlayAttackWhoosh();
     }
 
     public void EnableBodyDamageCollider()
@@ -454,6 +496,7 @@ public class AIMaleniaCharacterCombatManager : AIBossCharacterCombatManager
         swordTrail.Clear();
         swordTrail.emitting = true;
         bodyDamageCollider.EnableDamageCollider();
+        PlayAttackWhoosh();
     }
 
     public void EnableAerialFlurry_DamageCollider()
@@ -475,6 +518,7 @@ public class AIMaleniaCharacterCombatManager : AIBossCharacterCombatManager
         swordTrail.emitting = true;
         aerialFlurry_DamageCollider.HitImpact = impact;
         aerialFlurry_DamageCollider.EnableDamageCollider();
+        PlayAttackWhoosh();
     }
 
     public void DisableDamageCollider()

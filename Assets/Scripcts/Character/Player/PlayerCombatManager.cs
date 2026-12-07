@@ -420,6 +420,8 @@ public class PlayerCombatManager : CharacterCombatManager
 
         if (player.IsOwner)
         {
+            player.playerNetworkManager.ClearAshOfWarWeaponHide();
+
             if (isChannelingSpell)
             {
                 StopChannelingSpell(false);

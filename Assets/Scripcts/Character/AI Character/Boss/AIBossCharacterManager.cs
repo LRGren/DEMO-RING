@@ -13,6 +13,7 @@ public class AIBossCharacterManager : AICharacterManager
     [Header("Boss Music")]
     [SerializeField] private AudioClip bossIntroMusic;
     [SerializeField] private AudioClip bossLoopMusic;
+    private GameObject bossHPBar;
 
     [SerializeField] private List<FogWallInteractable> fogWalls;
 
@@ -30,6 +31,8 @@ public class AIBossCharacterManager : AICharacterManager
     [SerializeField] private string phaseChangeAnimation = "PhaseChange_01";
     [SerializeField] private CombatStanceState phaseTwoCombatStance;
     private bool hasPhaseChanged = false;
+    private CombatStanceState phaseOneCombatStance;
+    private CombatStanceState phaseTwoRuntimeStance;
 
     [Header("State")]
     [SerializeField] private BossSleepState bossSleepState;
@@ -71,6 +74,7 @@ public class AIBossCharacterManager : AICharacterManager
         if (IsOwner)
         {
             bossSleepState = Instantiate(bossSleepState);
+            phaseOneCombatStance = combatStance;
 
             currentState = bossSleepState;
         }
@@ -86,23 +90,43 @@ public class AIBossCharacterManager : AICharacterManager
         base.OnNetworkDespawn();
 
         bossFightIsActive.OnValueChanged -= OnBossFightIsActiveChanged;
+        if (WorldSoundFXManager.instance != null)
+            WorldSoundFXManager.instance.StopBossTrack(this);
+        Destroy(bossHPBar);
+    }
+
+    public void ResetEncounter()
+    {
+        currentState = bossSleepState;
+        hasPhaseChanged = false;
+        combatStance = phaseOneCombatStance;
+
+        if (phaseTwoRuntimeStance != null)
+        {
+            Destroy(phaseTwoRuntimeStance);
+            phaseTwoRuntimeStance = null;
+        }
+
+        bossFightIsActive.Value = false;
     }
 
     public void OnBossFightIsActiveChanged(bool oldValue, bool newValue)
     {
-        if (bossFightIsActive.Value && !hasBeenDefeated.Value)
+        if (newValue && !hasBeenDefeated.Value)
         {
-            WorldSoundFXManager.instance.PlayBossTrack(bossIntroMusic, bossLoopMusic);
+            WorldSoundFXManager.instance.PlayBossTrack(this, bossIntroMusic, bossLoopMusic);
 
-            GameObject bossHPBar =
-            Instantiate(PlayerUIManager.instance.playerUIHudManager.bossHPBarObject,
-            PlayerUIManager.instance.playerUIHudManager.bossHPBarParent);
-
+            Destroy(bossHPBar);
+            var hud = PlayerUIManager.instance.playerUIHudManager;
+            bossHPBar = Instantiate(hud.bossHPBarObject, hud.bossHPBarParent);
             bossHPBar.GetComponentInChildren<UI_Boss_HP_Bar>().EnableBossHPBar(this);
         }
-        else
+        else if (oldValue)
         {
-            WorldSoundFXManager.instance.StopBossTrack();
+            WorldSoundFXManager.instance.StopBossTrack(this);
+
+            if (characterNetworkManager.currentHealth.Value > 0)
+                Destroy(bossHPBar);
         }
     }
 
@@ -166,7 +190,7 @@ public class AIBossCharacterManager : AICharacterManager
 
     public void AwakenBoss()
     {
-        if (IsOwner)
+        if (IsOwner && !bossFightIsActive.Value && !hasBeenDefeated.Value && !isDead.Value)
         {
             if (!hasBeenAwakened.Value)
             {
@@ -213,7 +237,8 @@ public class AIBossCharacterManager : AICharacterManager
 
         characterAnimatorManager.PlayerTargetActionAnimation(phaseChangeAnimation, true);
 
-        combatStance = Instantiate(phaseTwoCombatStance);
+        phaseTwoRuntimeStance = Instantiate(phaseTwoCombatStance);
+        combatStance = phaseTwoRuntimeStance;
         currentState = combatStance;
     }
 

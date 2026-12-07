@@ -267,6 +267,7 @@ public class WorldSaveGameManager : MonoBehaviour
 
         //传输需要保存的数据
         player.SaveInventoryToCurrentCharacterData(ref currentCharacterData);
+        player.SaveEquippedWeaponsToCurrentCharacterData(ref currentCharacterData);
         player.SaveQuickSlotItemsToCurrentCharacterData(ref currentCharacterData);
         player.SaveRangedProjectilesToCurrentCharacterData(ref currentCharacterData);
 
@@ -393,9 +394,9 @@ public class WorldSaveGameManager : MonoBehaviour
     public SerializableWeapon GetSerializableWeaponFromWeaponItem(WeaponItem weapon)
     {
         SerializableWeapon serializableWeapon = new SerializableWeapon();
-        serializableWeapon.itemID = weapon.itemID;
+        serializableWeapon.itemID = weapon != null ? weapon.itemID : -1;
 
-        if (weapon.ashOfWar_Action)
+        if (weapon != null && weapon.ashOfWar_Action != null)
         {
             serializableWeapon.ashOfWarID = weapon.ashOfWar_Action.itemID;
         }

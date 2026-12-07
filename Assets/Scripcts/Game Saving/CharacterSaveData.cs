@@ -59,6 +59,7 @@ public class CharacterSaveData
     public List<SerializableRangedProjectile> rangedProjectileInInventory;
     public List<int> equipmentInInventory;
     public List<int> spellInInventory;
+    public List<int> ashesOfWarInInventory = new List<int>();
 
     [Header("Equipment")]
     public int currentHeadEquipment;

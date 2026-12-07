@@ -15,9 +15,9 @@ MonoBehaviour:
   itemName: Storm Blade
   itemIcon: {fileID: -5963524256524217808, guid: 7a675a281b1c2754d8a88e919eaf0b9c,
     type: 3}
-  itemDescription: 
+  itemDescription: 'Cut the air to send a blade of wind toward distant foes. Use the skill again in quick succession to release another gust.'
   itemID: 0
-  usableWeaponClasses: 
+  usableWeaponClasses: 0100000007000000090000000a000000
   focusPointsCost: 20
   staminaCost: 20
   stormBladeBulletPrefab: {fileID: 8487402871801164198, guid: b4675a9792ac5fd45ae8dbbad95b469c,

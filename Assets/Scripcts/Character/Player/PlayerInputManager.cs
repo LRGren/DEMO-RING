@@ -815,6 +815,13 @@ public class PlayerInputManager : MonoBehaviour
 
         combat.SelectWeaponToPerformAshOfWar();
         ashOfWar.AttemptToPerformAction(player);
+
+        var network = player.playerNetworkManager;
+        if (ashOfWar is ParryAshOfWar)
+            network.ClearAshOfWarWeaponHide();
+        else
+            network.HideOtherWeaponForAshOfWar(network.isUsingRightHand.Value);
+
         return true;
     }
 

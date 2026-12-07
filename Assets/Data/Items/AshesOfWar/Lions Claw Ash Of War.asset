@@ -15,8 +15,8 @@ MonoBehaviour:
   itemName: Lion's Claw
   itemIcon: {fileID: 1106829447761026054, guid: a27d2e73af6bedc4792f20ce433a064c,
     type: 3}
-  itemDescription: 
+  itemDescription: 'Vault forward and bring the weapon down in a crushing slam. The blow can knock susceptible foes to the ground.'
   itemID: 0
-  usableWeaponClasses: 
+  usableWeaponClasses: 01000000050000000600000007000000080000000a0000000b000000
   focusPointsCost: 20
   staminaCost: 20

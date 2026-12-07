@@ -18,6 +18,8 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
     public WeaponManager rightHandWeaponManager;
     public WeaponManager leftHandWeaponManager;
     private WeaponManager pairedWeaponManager;
+    private Renderer[] pairedWeaponRenderers;
+    private bool pairedWeaponIsInLeftHand;
     private GameObject stowedWeaponModel;
     private bool weaponModelsVisible = true;
 
@@ -694,6 +696,7 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
 
             rightHandWeaponManager = rightWeaponModel.GetComponentInChildren<WeaponManager>();
             rightHandWeaponManager.SetWeaponDamage(player, player.playerInventoryManager.currentRightHandWeapon);
+            RefreshWeaponModelVisibility();
 
             player.playerAnimatorManager.UpdateAnimatorController(player.playerInventoryManager.currentRightHandWeapon.weaponAnimator);
         }
@@ -836,6 +839,7 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
 
             leftHandWeaponManager = leftWeaponModel.GetComponentInChildren<WeaponManager>();
             leftHandWeaponManager.SetWeaponDamage(player, player.playerInventoryManager.currentLeftHandWeapon);
+            RefreshWeaponModelVisibility();
         }
     }
     public void SwitchLeftWeapon()
@@ -1042,6 +1046,8 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
         var companionSlot = fromRightHand ? leftHandWeaponSlot : rightHandWeaponSlot;
         var companion = Instantiate(weapon.weaponModel, companionSlot.transform, false);
         pairedWeaponManager = companion.GetComponentInChildren<WeaponManager>();
+        pairedWeaponRenderers = companion.GetComponentsInChildren<Renderer>(true);
+        pairedWeaponIsInLeftHand = fromRightHand;
         pairedWeaponManager.SetWeaponDamage(player, weapon);
 
         stowedWeaponModel = fromRightHand ? leftWeaponModel : rightWeaponModel;
@@ -1057,6 +1063,7 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
             pairedWeaponManager.gameObject.SetActive(false);
             Destroy(pairedWeaponManager.gameObject);
             pairedWeaponManager = null;
+            pairedWeaponRenderers = null;
             stowedWeaponModel = null;
             player.playerInventoryManager.currentTwoHandedWeapon = null;
             SetWeaponModelsVisible(weaponModelsVisible);
@@ -1264,14 +1271,29 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
         if (!visible)
             CloseAllWeaponDamageColliders();
 
+        RefreshWeaponModelVisibility();
+    }
+
+    public void RefreshWeaponModelVisibility()
+    {
+        var network = player.playerNetworkManager;
+
         if (rightWeaponModel != null)
-            rightWeaponModel.SetActive(visible && rightWeaponModel != stowedWeaponModel);
+            rightWeaponModel.SetActive(weaponModelsVisible && rightWeaponModel != stowedWeaponModel && !network.IsRightWeaponHiddenForAshOfWar);
 
         if (leftWeaponModel != null)
-            leftWeaponModel.SetActive(visible && leftWeaponModel != stowedWeaponModel);
+            leftWeaponModel.SetActive(weaponModelsVisible && leftWeaponModel != stowedWeaponModel && !network.IsLeftWeaponHiddenForAshOfWar);
 
         if (pairedWeaponManager != null)
-            pairedWeaponManager.gameObject.SetActive(visible);
+        {
+            pairedWeaponManager.gameObject.SetActive(weaponModelsVisible);
+            bool hidePairedWeapon = pairedWeaponIsInLeftHand
+                ? network.IsLeftWeaponHiddenForAshOfWar
+                : network.IsRightWeaponHiddenForAshOfWar;
+
+            foreach (var renderer in pairedWeaponRenderers)
+                renderer.forceRenderingOff = hidePairedWeapon;
+        }
     }
 
     public void UnhideWeaponModels()

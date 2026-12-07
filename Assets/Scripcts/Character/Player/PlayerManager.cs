@@ -307,6 +307,10 @@ public class PlayerManager : CharacterManager
 
             //重生效果 如 减少血上限
 
+            playerNetworkManager.ClearAshOfWarWeaponHide();
+            playerNetworkManager.isHoldingAshOfWar.Value = false;
+            playerCombatManager.canPerformSquareOffTypeAshOfWar = false;
+            playerEquipmentManager.UnhideWeaponModels();
             playerAnimatorManager.PlayerTargetActionAnimation("Empty", false);
 
             isDead.Value = false;
@@ -500,20 +504,7 @@ public class PlayerManager : CharacterManager
         currentCharacterSaveData.currentLegsEquipment = playerNetworkManager.legEquipmentID.Value;
         currentCharacterSaveData.currentHandEquipment = playerNetworkManager.handEquipmentID.Value;
 
-        currentCharacterSaveData.currentRightWeaponIndex = playerInventoryManager.rightWeaponIndex;
-        currentCharacterSaveData.currentLeftWeaponIndex = playerInventoryManager.leftWeaponIndex;
-
-        Func<WeaponItem, SerializableWeapon> Box = WorldSaveGameManager.instance.GetSerializableWeaponFromWeaponItem;
-        currentCharacterSaveData.currentRightWeaponIndex = playerInventoryManager.rightWeaponIndex;
-        currentCharacterSaveData.rightWeapon01 = Box(playerInventoryManager.weaponsInRightHand[0]);
-        currentCharacterSaveData.rightWeapon02 = Box(playerInventoryManager.weaponsInRightHand[1]);
-        currentCharacterSaveData.rightWeapon03 = Box(playerInventoryManager.weaponsInRightHand[2]);
-
-        currentCharacterSaveData.currentLeftWeaponIndex = playerInventoryManager.leftWeaponIndex;
-        currentCharacterSaveData.leftWeapon01 = Box(playerInventoryManager.weaponsInLeftHand[0]);
-        currentCharacterSaveData.leftWeapon02 = Box(playerInventoryManager.weaponsInLeftHand[1]);
-        currentCharacterSaveData.leftWeapon03 = Box(playerInventoryManager.weaponsInLeftHand[2]);
-
+        SaveEquippedWeaponsToCurrentCharacterData(ref currentCharacterSaveData);
 
         currentCharacterSaveData.currentSpellIndex = playerNetworkManager.currentSpellID.Value;
         currentCharacterSaveData.currentSpell01 = playerInventoryManager.spellInventory[0] != null ? playerInventoryManager.spellInventory[0].itemID : -1;
@@ -567,6 +558,20 @@ public class PlayerManager : CharacterManager
         }
     }
 
+    public void SaveEquippedWeaponsToCurrentCharacterData(ref CharacterSaveData currentCharacterSaveData)
+    {
+        Func<WeaponItem, SerializableWeapon> Box = WorldSaveGameManager.instance.GetSerializableWeaponFromWeaponItem;
+        currentCharacterSaveData.currentRightWeaponIndex = playerInventoryManager.rightWeaponIndex;
+        currentCharacterSaveData.rightWeapon01 = Box(playerInventoryManager.weaponsInRightHand[0]);
+        currentCharacterSaveData.rightWeapon02 = Box(playerInventoryManager.weaponsInRightHand[1]);
+        currentCharacterSaveData.rightWeapon03 = Box(playerInventoryManager.weaponsInRightHand[2]);
+
+        currentCharacterSaveData.currentLeftWeaponIndex = playerInventoryManager.leftWeaponIndex;
+        currentCharacterSaveData.leftWeapon01 = Box(playerInventoryManager.weaponsInLeftHand[0]);
+        currentCharacterSaveData.leftWeapon02 = Box(playerInventoryManager.weaponsInLeftHand[1]);
+        currentCharacterSaveData.leftWeapon03 = Box(playerInventoryManager.weaponsInLeftHand[2]);
+    }
+
     public void SaveInventoryToCurrentCharacterData(ref CharacterSaveData currentCharacterSaveData)
     {
         currentCharacterSaveData.weaponInInventory.Clear();
@@ -574,6 +579,8 @@ public class PlayerManager : CharacterManager
         currentCharacterSaveData.rangedProjectileInInventory.Clear();
         currentCharacterSaveData.equipmentInInventory.Clear();
         currentCharacterSaveData.spellInInventory.Clear();
+        currentCharacterSaveData.ashesOfWarInInventory ??= new List<int>();
+        currentCharacterSaveData.ashesOfWarInInventory.Clear();
         for (int i = 0; i < playerInventoryManager.characterInventory.Count; i++)
         {
             Item item = playerInventoryManager.characterInventory[i];
@@ -596,6 +603,10 @@ public class PlayerManager : CharacterManager
             else if (item is SpellItem spellItem)
             {
                 currentCharacterSaveData.spellInInventory.Add(spellItem.itemID);
+            }
+            else if (item is AshOfWar ashOfWar)
+            {
+                currentCharacterSaveData.ashesOfWarInInventory.Add(ashOfWar.itemID);
             }
         }
     }
@@ -801,6 +812,15 @@ public class PlayerManager : CharacterManager
             }
         }
 
+        if (currentCharacterSaveData.ashesOfWarInInventory != null)
+        {
+            foreach (int id in currentCharacterSaveData.ashesOfWarInInventory)
+            {
+                var ashOfWar = WorldItemDatabase.instance.GetAshOfWarByID(id);
+                if (ashOfWar != null)
+                    playerInventoryManager.characterInventory.Add(Instantiate(ashOfWar));
+            }
+        }
     }
 
     public void LoadOtherPlayerCharacterWhenJoingServer()

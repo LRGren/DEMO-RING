@@ -9,6 +9,8 @@ public class WorldSoundFXManager : MonoBehaviour
     [Header("Boss Track")]
     public AudioSource bossIntroPlayer;
     public AudioSource bossLoopPlayer;
+    private AIBossCharacterManager playingBoss;
+    private Coroutine bossFade;
 
     [Header("Damage Sounds")]
     public AudioClip[] physicalDamageSFX;
@@ -42,8 +44,17 @@ public class WorldSoundFXManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    public void PlayBossTrack(AudioClip bossIntro, AudioClip bossLoop)
+    public void PlayBossTrack(AIBossCharacterManager boss, AudioClip bossIntro, AudioClip bossLoop)
     {
+        playingBoss = boss;
+        if (bossFade != null)
+        {
+            StopCoroutine(bossFade);
+            bossFade = null;
+        }
+
+        bossIntroPlayer.Stop();
+        bossLoopPlayer.Stop();
         if (bossIntro != null)
         {
             bossIntroPlayer.volume = .5f;
@@ -65,22 +76,27 @@ public class WorldSoundFXManager : MonoBehaviour
         }
     }
 
-    public void StopBossTrack()
+    public void StopBossTrack(AIBossCharacterManager boss)
     {
-        StartCoroutine(FadeOutAudioSourceOverTime());
+        if (playingBoss != boss)
+            return;
+
+        playingBoss = null;
+        bossFade = StartCoroutine(FadeOutAudioSourceOverTime());
     }
 
     private IEnumerator FadeOutAudioSourceOverTime()
     {
-        while (bossLoopPlayer.volume > 0)
+        while (bossLoopPlayer.volume > 0f || bossIntroPlayer.volume > 0f)
         {
-            bossLoopPlayer.volume -= Time.deltaTime;
-            bossIntroPlayer.volume -= Time.deltaTime;
+            bossLoopPlayer.volume = Mathf.MoveTowards(bossLoopPlayer.volume, 0f, Time.unscaledDeltaTime);
+            bossIntroPlayer.volume = Mathf.MoveTowards(bossIntroPlayer.volume, 0f, Time.unscaledDeltaTime);
             yield return null;
         }
 
         bossLoopPlayer.Stop();
         bossIntroPlayer.Stop();
+        bossFade = null;
     }
 
     public AudioClip ChooseRandomSFXFromArray(AudioClip[] array)

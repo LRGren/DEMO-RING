@@ -13,10 +13,17 @@ public class UI_InventoryMenuSlot : MonoBehaviour
         item = newItem;
         slotIcon.GetComponent<UnityEngine.UI.Image>().sprite = item.itemIcon;
         slotAmountText.text = item is QuickSlotItem quickSlotItem ? "x" + quickSlotItem.GetAmountOfItem(NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerManager>()).ToString() : "";
+
+        slotAmountText.text = item is RangedProjectileItem rangedProjectileItem ? "x" + rangedProjectileItem.currentAmmoAmount.ToString() : slotAmountText.text;
     }
 
     public void ShowInfo()
     {
         PlayerUIManager.instance.playerUIInventoryMenuManager.ShowInfo(item);
+    }
+
+    public void Use()
+    {
+
     }
 }

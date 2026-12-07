@@ -30,34 +30,33 @@ public class AICharacterSpawner : MonoBehaviour
 
     public void ResetSpawnedCharacter()
     {
-        if (spawnedAICharacter == null)
+        if (aiCharacrer == null || !aiCharacrer.IsSpawned || !aiCharacrer.IsOwner)
             return;
 
-        if (aiCharacrer == null)
+        var boss = aiCharacrer as AIBossCharacterManager;
+        if (boss != null && boss.hasBeenDefeated.Value)
             return;
 
-        if (aiCharacrer is AIBossCharacterManager boss && boss.hasBeenDefeated.Value)
-            return;
+        aiCharacrer.attack.ResetAttackForRespawn(aiCharacrer);
+        aiCharacrer.aiCharacterCombatManager.ResetCombatForRespawn();
 
-        spawnedAICharacter.transform.position = transform.position;
-        spawnedAICharacter.transform.rotation = transform.rotation;
+        var agent = aiCharacrer.navMeshAgent;
+        if (agent != null && agent.isActiveAndEnabled && agent.Warp(transform.position) && agent.isOnNavMesh)
+            agent.ResetPath();
 
-        aiCharacrer.aiCharacterNetworkManager.currentHealth.Value = aiCharacrer.aiCharacterNetworkManager.maxHealth.Value;
+        aiCharacrer.transform.SetPositionAndRotation(transform.position, transform.rotation);
+        var network = aiCharacrer.aiCharacterNetworkManager;
+        network.currentHealth.Value = network.maxHealth.Value;
+        network.isMoving.Value = false;
+        aiCharacrer.isDead.Value = false;
 
-        aiCharacrer.aiCharacterCombatManager.previousPoiseDamageTaken = 0f;
+        if (boss != null)
+            boss.ResetEncounter();
+        else
+            aiCharacrer.currentState = aiCharacrer.idle;
 
-        aiCharacrer.currentState = aiCharacrer.idle;
-        aiCharacrer.navMeshAgent.Warp(transform.position);
-
-        aiCharacrer.aiCharacterNetworkManager.isMoving.Value = false;
-
-        aiCharacrer.aiCharacterCombatManager.currentTarget = null;
-
-        if (aiCharacrer.isDead.Value)
-        {
-            aiCharacrer.isDead.Value = false;
-            aiCharacrer.characterAnimatorManager.PlayerTargetActionAnimation("Empty", false, false, true, true, true, true);
-        }
+        if (boss == null || boss.hasBeenAwakened.Value)
+            aiCharacrer.characterAnimatorManager.PlayerTargetActionAnimationInstantly("Empty", false, false, true, true, true, true);
 
         aiCharacrer.characterUIManager.ResetCharacterHPBar();
     }

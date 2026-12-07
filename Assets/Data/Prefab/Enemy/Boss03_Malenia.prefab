@@ -3535,8 +3535,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cf4212a1d1eb334996409613640b997, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damageGrunts: []
-  attackGrunts: []
+  damageGrunts:
+  - {fileID: 8300000, guid: adc45099c0a74b24bacc57357ddca31c, type: 3}
+  attackGrunts:
+  - {fileID: 8300000, guid: 4e1ec86f75e9f8f41b80a74eb11cb065, type: 3}
   footstepSFX:
   - {fileID: 8300000, guid: 419336aa8912ae0468e104596863a0a1, type: 3}
   footstepSFXGrass:
@@ -3643,6 +3645,9 @@ MonoBehaviour:
   stanceRegenerationTimer: 15
   defaultTimeUntilStanceRegenerationBegins: 15
   isPerformingAttackAction: 0
+  attackWhooshes:
+  - {fileID: 8300000, guid: 482611fe6bc559142a00be6e726b4862, type: 3}
+  - {fileID: 8300000, guid: 4d4ef7516a431934681038a3dc391e55, type: 3}
   swordTrail: {fileID: 713884194483550345}
   currentDistanceBand: 3
   range: 0.25

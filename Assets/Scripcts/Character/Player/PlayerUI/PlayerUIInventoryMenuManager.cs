@@ -9,6 +9,11 @@ public class PlayerUIInventoryMenuManager : MonoBehaviour
     [Header("Menu")]
     public GameObject menu;
 
+    /*[Header("Option")]
+    public GameObject optionWindow;
+    public Button optionUseButton;
+    public Button optionCancelButton;*/
+
     [Header("Inventory Slots")]
     public GameObject slotPrefab;
     public List<GameObject> showList = new List<GameObject>();
@@ -17,6 +22,8 @@ public class PlayerUIInventoryMenuManager : MonoBehaviour
     public GameObject showInfoWindow;
     public TextMeshProUGUI showInfoNameText;
     public Image showInfoIcon;
+    public TextMeshProUGUI showInfoAshOfWarText;
+    public Image showInfoAshOfWarIcon;
     public TextMeshProUGUI showInfoAmountText;
     public TextMeshProUGUI showInfoDescriptionText;
     public TextMeshProUGUI showInfoDamageText;
@@ -46,6 +53,25 @@ public class PlayerUIInventoryMenuManager : MonoBehaviour
         showInfoWindow.SetActive(true);
         showInfoNameText.text = item.itemName;
         showInfoIcon.sprite = item.itemIcon;
+        showInfoAshOfWarText.enabled = item is WeaponItem;
+        showInfoAshOfWarIcon.enabled = item is WeaponItem;
+
+        if (item is WeaponItem weaponItem)
+        {
+            if (weaponItem.ashOfWar_Action != null)
+            {
+                showInfoAshOfWarIcon.sprite = weaponItem.ashOfWar_Action.itemIcon;
+                showInfoAshOfWarText.text = weaponItem.ashOfWar_Action.itemName;
+            }
+            else
+            {
+                showInfoAshOfWarIcon.sprite = WorldItemDatabase.instance.noneAshOfWarSprite;
+                showInfoAshOfWarText.text = "None";
+            }
+
+            showInfoAshOfWarIcon.enabled = true;
+        }
+
         if (item is QuickSlotItem quickSlotItem)
         {
             showInfoAmountText.text = quickSlotItem.GetAmountOfItem(NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerManager>()).ToString() + "/999";
@@ -145,40 +171,58 @@ public class PlayerUIInventoryMenuManager : MonoBehaviour
 
         foreach (var item in inventoryManager.characterInventory)
             if (item != null)
-                allItems.Add(Instantiate(item));
+                allItems.Add(item);
         foreach (var item in inventoryManager.spellInventory)
             if (item != null)
-                allItems.Add(Instantiate(item));
+                allItems.Add(item);
         foreach (var item in inventoryManager.quickSlotItemInventory)
             if (item != null)
-                allItems.Add(Instantiate(item));
+                allItems.Add(item);
 
+        List<WeaponItem> allWeapons = new List<WeaponItem>();
         foreach (var item in inventoryManager.weaponsInLeftHand)
+        {
             if (item != null && item.itemID != WorldItemDatabase.instance.unarmedWeapon.itemID)
-                allItems.Add(Instantiate(item));
+            {
+                allItems.Add(item);
+                allWeapons.Add(item);
+            }
+        }
         foreach (var item in inventoryManager.weaponsInRightHand)
+        {
             if (item != null && item.itemID != WorldItemDatabase.instance.unarmedWeapon.itemID)
-                allItems.Add(Instantiate(item));
+            {
+                allItems.Add(item);
+                allWeapons.Add(item);
+            }
+        }
 
         if (inventoryManager.headEquipment != null)
-            allItems.Add(Instantiate(inventoryManager.headEquipment));
+            allItems.Add(inventoryManager.headEquipment);
         if (inventoryManager.bodyEquipment != null)
-            allItems.Add(Instantiate(inventoryManager.bodyEquipment));
+            allItems.Add(inventoryManager.bodyEquipment);
         if (inventoryManager.legEquipment != null)
-            allItems.Add(Instantiate(inventoryManager.legEquipment));
+            allItems.Add(inventoryManager.legEquipment);
         if (inventoryManager.handEquipment != null)
-            allItems.Add(Instantiate(inventoryManager.handEquipment));
+            allItems.Add(inventoryManager.handEquipment);
 
         if (inventoryManager.mainProjectile != null)
-            allItems.Add(Instantiate(inventoryManager.mainProjectile));
+            allItems.Add(inventoryManager.mainProjectile);
         if (inventoryManager.secondaryProjectile != null)
-            allItems.Add(Instantiate(inventoryManager.secondaryProjectile));
+            allItems.Add(inventoryManager.secondaryProjectile);
+
+        foreach (var weapon in allWeapons)
+        {
+            if (weapon != null && weapon.ashOfWar_Action != null)
+                allItems.Add(weapon.ashOfWar_Action);
+        }
 
         allItems.Sort((x, y) => x.itemID.CompareTo(y.itemID));
 
         return allItems;
     }
 
+    // Inventory
     public void RefreshAll()
     {
         Refresh(0);
@@ -194,9 +238,9 @@ public class PlayerUIInventoryMenuManager : MonoBehaviour
         Refresh(1);
     }
 
-    public void RefreshProjectilesAndQuickSlotItems()
+    public void RefreshOthers()
     {
-        Refresh(4);
+        Refresh(3);
     }
 
     public void RefreshAshOfWar()

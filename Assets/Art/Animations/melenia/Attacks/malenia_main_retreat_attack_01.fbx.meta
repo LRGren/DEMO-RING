@@ -80,6 +80,13 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
+      - time: 0.22653589
+        functionName: PlayAttackGruntSFX
+        data:
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
       - time: 0.24153589
         functionName: EnableKnockdownSwordDamageCollider
         data: 

@@ -113,6 +113,21 @@ public class AICharacterCombatManager : CharacterCombatManager
         }
     }
 
+    public virtual void ResetCombatForRespawn()
+    {
+        SetTarget(null);
+        aiCharacterManager.aiCharacterNetworkManager.currentTargetNetworkObjectID.Value = 0;
+        actionRecoveryTimer = 0f;
+        currentStance = maxStance;
+        stanceRegenerationTimer = 0f;
+        stanceTickTimer = 0f;
+        launchReactionRequestedFrame = -1;
+        previousPoiseDamageTaken = 0f;
+        aiCharacterManager.characterStatsManager.totalPoiseDamage = 0f;
+        aiCharacterManager.characterStatsManager.poiseResetTimer = 0f;
+        CloseAllDamageColliders();
+    }
+
     public void ResetStanceForLaunchReaction()
     {
         currentStance = maxStance;

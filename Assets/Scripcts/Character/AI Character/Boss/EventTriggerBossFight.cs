@@ -8,6 +8,14 @@ public class EventTriggerBossFight : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (Unity.Netcode.NetworkManager.Singleton?.IsServer != true ||
+            WorldGameSessionManager.instance?.isRespawning == true)
+            return;
+
+        var player = other.GetComponentInParent<PlayerManager>();
+        if (player == null || !player.IsSpawned || player.isDead.Value)
+            return;
+
         AIBossCharacterManager bossCharacter = WorldAIManager.instance.GetBossCharacterByID(bossID);
 
         if (WorldSaveGameManager.instance.currentCharacterData.bossesDefeated.ContainsKey(bossID) && WorldSaveGameManager.instance.currentCharacterData.bossesDefeated[bossID])

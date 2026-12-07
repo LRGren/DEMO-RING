@@ -11,6 +11,19 @@ public class PlayerNetworkManager : CharacterNetworkManager
 {
     private PlayerManager player;
 
+    internal enum AshOfWarHiddenHand : byte
+    {
+        None,
+        Left,
+        Right
+    }
+
+    private readonly NetworkVariable<AshOfWarHiddenHand> ashOfWarHiddenHand = new NetworkVariable<AshOfWarHiddenHand>(
+        AshOfWarHiddenHand.None, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+
+    public bool IsRightWeaponHiddenForAshOfWar => ashOfWarHiddenHand.Value == AshOfWarHiddenHand.Right;
+    public bool IsLeftWeaponHiddenForAshOfWar => ashOfWarHiddenHand.Value == AshOfWarHiddenHand.Left;
+
     public NetworkVariable<FixedString64Bytes> characterName = new NetworkVariable<FixedString64Bytes>("sereinjians", NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
     [Header("Gold")]
@@ -65,6 +78,36 @@ public class PlayerNetworkManager : CharacterNetworkManager
         base.Awake();
 
         player = GetComponent<PlayerManager>();
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
+        ashOfWarHiddenHand.OnValueChanged += OnAshOfWarHiddenHandChanged;
+        player.playerEquipmentManager.RefreshWeaponModelVisibility();
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        ashOfWarHiddenHand.OnValueChanged -= OnAshOfWarHiddenHandChanged;
+        base.OnNetworkDespawn();
+    }
+
+    public void HideOtherWeaponForAshOfWar(bool usingRightHand)
+    {
+        if (IsOwner && IsSpawned)
+            ashOfWarHiddenHand.Value = usingRightHand ? AshOfWarHiddenHand.Left : AshOfWarHiddenHand.Right;
+    }
+
+    public void ClearAshOfWarWeaponHide()
+    {
+        if (IsOwner && IsSpawned)
+            ashOfWarHiddenHand.Value = AshOfWarHiddenHand.None;
+    }
+
+    private void OnAshOfWarHiddenHandChanged(AshOfWarHiddenHand previousHand, AshOfWarHiddenHand hiddenHand)
+    {
+        player.playerEquipmentManager.RefreshWeaponModelVisibility();
     }
 
     // Network Item Animation Event

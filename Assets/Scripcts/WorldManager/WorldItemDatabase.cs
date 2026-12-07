@@ -108,10 +108,15 @@ public class WorldItemDatabase : MonoBehaviour
         if (weapon == null)
             return Instantiate(unarmedWeapon);
 
-        if (GetAshOfWarByID(serializableWeapon.ashOfWarID))
+        if (serializableWeapon.ashOfWarID == -1)
         {
-            AshOfWar ashOfWar = Instantiate(GetAshOfWarByID(serializableWeapon.ashOfWarID));
-            weapon.ashOfWar_Action = ashOfWar;
+            weapon.ashOfWar_Action = null;
+        }
+        else
+        {
+            var ashOfWar = GetAshOfWarByID(serializableWeapon.ashOfWarID);
+            if (ashOfWar != null)
+                weapon.ashOfWar_Action = Instantiate(ashOfWar);
         }
 
         return weapon;
