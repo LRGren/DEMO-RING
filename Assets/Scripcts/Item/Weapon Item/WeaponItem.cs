@@ -7,6 +7,9 @@ public class WeaponItem : EquipmentItem
     [Header("Weapon Item Settings")]
     public DualWieldGroup dualWieldGroup = DualWieldGroup.None;
 
+    [Header("Weapon Level")]
+    public int weaponLevel = 0;
+
     //ANIMATION CONTROLLE 覆盖（基于武器需要有不同的攻击模组）
     [Header("Weapon Animator Override Controller")]
     public AnimatorOverrideController weaponAnimator;
@@ -111,4 +114,23 @@ public class WeaponItem : EquipmentItem
     [Header("Weapon SFX")]
     public AudioClip[] wooshes;
     public AudioClip[] blocks;
+
+    [Header("Weapon Upgrade Settings")]
+    public List<WeaponUpgradeSettings> weaponUpgradeSettings;
+
+    public WeaponUpgradeSettings GetUpgradeSettings(int level)
+    {
+        return weaponUpgradeSettings?.Find(setting => setting != null && setting.targetWeaponLevel == level);
+    }
+
+    public (int physical, int magical, int fire, int holy, int lightning) GetDamageAtLevel(int level)
+    {
+        var settings = level > 0 ? GetUpgradeSettings(level) : null;
+        return (
+            Mathf.RoundToInt(physicalDamage * (1f + (settings?.physicalDamageIncrease ?? 0f))),
+            Mathf.RoundToInt(magicalDamage * (1f + (settings?.magicalDamageIncrease ?? 0f))),
+            Mathf.RoundToInt(fireDamage * (1f + (settings?.fireDamageIncrease ?? 0f))),
+            Mathf.RoundToInt(holyDamage * (1f + (settings?.holyDamageIncrease ?? 0f))),
+            Mathf.RoundToInt(lightningDamage * (1f + (settings?.lightningDamageIncrease ?? 0f))));
+    }
 }

@@ -15,6 +15,11 @@ public class UI_WeaponSlot : MonoBehaviour
         PlayerUIManager.instance.playerUISiteOfGraceManager.playerUIWeaponMenuManager.SetCurrentWeaponSlot(this);
     }
 
+    public void PressButton()
+    {
+        PlayerUIManager.instance.playerUISiteOfGraceManager.playerUIWeaponMenuManager.OpenChoicePopUp(selectButton.GetComponent<RectTransform>());
+    }
+
     public void SetWeaponItem(WeaponItem newWeaponItem)
     {
         weaponItem = newWeaponItem;

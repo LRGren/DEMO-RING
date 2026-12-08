@@ -685,6 +685,19 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
     }
 
     // Right Weapon
+    public void RefreshUpgradedWeaponDamage(WeaponItem weapon)
+    {
+        var inventory = player.playerInventoryManager;
+        if (weapon == inventory.currentRightHandWeapon && rightHandWeaponManager != null)
+            rightHandWeaponManager.SetWeaponDamage(player, weapon);
+
+        if (weapon == inventory.currentLeftHandWeapon && leftHandWeaponManager != null)
+            leftHandWeaponManager.SetWeaponDamage(player, weapon);
+
+        if (weapon == inventory.currentTwoHandedWeapon && pairedWeaponManager != null)
+            pairedWeaponManager.SetWeaponDamage(player, weapon);
+    }
+
     public void LoadRightWeapon()
     {
         if (player.playerInventoryManager.currentRightHandWeapon != null)

@@ -107,6 +107,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b4d9928658fedb146a5e5f9248bc8549, type: 2}
   - {fileID: 11400000, guid: 97f1a48435a47c8498a4c56e65ac7952, type: 2}
   - {fileID: 11400000, guid: 530c2995708ff9446845bc6ced8c76b9, type: 2}
+  - {fileID: 11400000, guid: dc42b3c2be483804086cb413db3f367b, type: 2}
   weaponKey: 10000
   headKey: 20000
   bodyKey: 30000

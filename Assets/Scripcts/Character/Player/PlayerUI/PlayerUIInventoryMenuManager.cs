@@ -91,7 +91,8 @@ public class PlayerUIInventoryMenuManager : MonoBehaviour
         string damageText = "";
         if (item is WeaponItem weapon)
         {
-            damageText = $"Physical: {weapon.physicalDamage}\nMagic: {weapon.magicalDamage}\nFire: {weapon.fireDamage}\nLightning: {weapon.lightningDamage}\nHoly: {weapon.holyDamage}";
+            var damage = weapon.GetDamageAtLevel(weapon.weaponLevel);
+            damageText = $"Physical: {damage.physical}\nMagic: {damage.magical}\nFire: {damage.fire}\nLightning: {damage.lightning}\nHoly: {damage.holy}";
         }
 
         showInfoDamageText.text = damageText;

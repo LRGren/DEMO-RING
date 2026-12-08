@@ -14,10 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Battle Axe
   itemIcon: {fileID: 21300000, guid: 072c57e6cf256cb4eaba6231099a8b22, type: 3}
-  itemDescription: 'A broad-headed axe that puts its weight behind each chop. A practical weapon for close combat.'
+  itemDescription: A broad-headed axe that puts its weight behind each chop. A practical
+    weapon for close combat.
   itemID: 10007
   itemWeight: 4.5
   dualWieldGroup: 2
+  weaponLevel: 0
   weaponAnimator: {fileID: 22100000, guid: a59fb39090ff46549394def341ac80a8, type: 2}
   weaponType: 0
   weaponClass: 5
@@ -55,6 +57,9 @@ MonoBehaviour:
   backstep_Attack_01_Modifier: 1
   jump_Light_Attack_01_Modifier: 1.2
   jump_Heavy_Attack_01_Modifier: 1.8
+  hunt_Giant_01_Modifier: 2.2
+  square_Light_Attack_01_Modifier: 2
+  square_Heavy_Attack_01_Modifier: 2.4
   basicStaminaCost: 24
   lightAttackStaminaModifier: 0.9
   heavyAttackStaminaModifier: 1.2
@@ -64,9 +69,11 @@ MonoBehaviour:
   backstepAttackStaminaModifier: 1
   jumpLightAttackStaminaModifier: 1
   jumpHeavyAttackStaminaModifier: 1.5
+  huntGiantStaminaModifier: 1.7
   oh_RB_Action: {fileID: 11400000, guid: 18802e8d12332d04096e8492274a531b, type: 2}
   oh_RT_Action: {fileID: 11400000, guid: 1df7a69a19c7dbc418ec1104055cfdb8, type: 2}
-  oh_LB_Attack_Action: {fileID: 11400000, guid: 302e5e9a98cf91648900a52e926fb893, type: 2}
+  oh_LB_Attack_Action: {fileID: 11400000, guid: 302e5e9a98cf91648900a52e926fb893,
+    type: 2}
   oh_LB_Block_Action: {fileID: 11400000, guid: 4609420e1337d1c4d8e66d9d718e80eb, type: 2}
   ashOfWar_Action: {fileID: 0}
   wooshes:
@@ -74,3 +81,5 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 4d4ef7516a431934681038a3dc391e55, type: 3}
   blocks:
   - {fileID: 8300000, guid: 738e3bff6c9edfe409dcb5b68d82d66a, type: 3}
+  weaponUpgradeSettings:
+  - {fileID: 11400000, guid: bcf5de26fd13a584984840771c87c7cb, type: 2}

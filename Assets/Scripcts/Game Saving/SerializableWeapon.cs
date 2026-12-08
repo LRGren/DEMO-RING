@@ -5,7 +5,9 @@ using UnityEngine;
 [System.Serializable]
 public class SerializableWeapon : ISerializationCallbackReceiver
 {
+    public string itemName;
     public int itemID;
+    public int weaponLevel;
     public int ashOfWarID;
 
     public WeaponItem GetWeapon()

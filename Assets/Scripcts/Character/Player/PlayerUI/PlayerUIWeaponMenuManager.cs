@@ -3,14 +3,12 @@ using UnityEngine;
 using UnityEngine.UI;
 using Unity.Netcode;
 using System.Linq;
+using TMPro;
 
 public class PlayerUIWeaponMenuManager : MonoBehaviour
 {
     [Header("Menu")]
     public GameObject menu;
-
-    [Header("Switch Ash Of War Menu")]
-    public GameObject switchAshOfWarMenu;
 
     [Header("Weapon Slots")]
     public UI_WeaponSlot currentWeaponSlot;
@@ -18,7 +16,10 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
     public GameObject waepons;
     public List<WeaponItem> weaponItems = new List<WeaponItem>();
     private List<GameObject> showList = new List<GameObject>();
-    public Button exit;
+
+    [Header("Choice Pop Up")]
+    public GameObject choicePopUp;
+    public Button switchAshOfWarButtonInChoicePopUp;
 
     [Header("Ash Of War Select Window")]
     public GameObject ashOfWarSelectWindow;
@@ -27,19 +28,69 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
     public List<GameObject> ashOfWarShowList = new List<GameObject>();
     public Button cancel;
 
+    [Header("Upgrade Weapon Menu")]
+    public GameObject upgradeWeaponMenu;
+    public Button confirmUpgradeButton;
+    [SerializeField] private Button cancelUpgradeButton;
+
+    public TextMeshProUGUI preNameText;
+    public TextMeshProUGUI postNameText;
+
+    public Image weaponIcon;
+    public Image smithingStoneIcon;
+    public TextMeshProUGUI smithingStoneAmountText;
+    public TextMeshProUGUI smithingStoneInfoText;
+
+    public TextMeshProUGUI preDamageValueText;
+    public TextMeshProUGUI postDamageValueText;
+
     public void OpenMenu()
     {
         RefreshWeaponsWindow();
         menu.SetActive(true);
-        switchAshOfWarMenu.SetActive(false);
+
+        showList.FirstOrDefault()?.GetComponent<Button>()?.Select();
+
+        choicePopUp.SetActive(false);
+        ashOfWarSelectWindow.SetActive(false);
     }
 
     public void CloseMenu()
     {
         menu.SetActive(false);
-        switchAshOfWarMenu.SetActive(false);
+        choicePopUp.SetActive(false);
+        ashOfWarSelectWindow.SetActive(false);
     }
 
+    // Choice Pop Up
+    public void OpenChoicePopUp(RectTransform buttonTransform)
+    {
+        if (currentWeaponSlot == null || currentWeaponSlot.weaponItem == null || buttonTransform == null)
+            return;
+
+        var popup = choicePopUp.GetComponent<RectTransform>();
+        var slotRight = new Vector3(buttonTransform.rect.xMax, buttonTransform.rect.center.y, 0f);
+        var localPoint = popup.parent.InverseTransformPoint(buttonTransform.TransformPoint(slotRight));
+
+        popup.localPosition = new Vector3(
+            localPoint.x - popup.rect.xMin + 12f,
+            localPoint.y - 20f,
+            popup.localPosition.z);
+
+        choicePopUp.SetActive(true);
+        ashOfWarSelectWindow.SetActive(false);
+        switchAshOfWarButtonInChoicePopUp.Select();
+    }
+
+    public void CloseChoicePopUp()
+    {
+        choicePopUp.SetActive(false);
+        ashOfWarSelectWindow.SetActive(false);
+
+        showList.FirstOrDefault()?.GetComponent<Button>()?.Select();
+    }
+
+    // Switch Ash Of War Menu
     public void OpenSwitchAshOfWarMenu()
     {
         if (currentWeaponSlot == null || currentWeaponSlot.weaponItem == null)
@@ -47,13 +98,46 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
 
         RefreshAshOfWarSelectWindow();
         ashOfWarSelectWindow.SetActive(true);
-        cancel.Select();
+        choicePopUp.SetActive(false);
+        ConfigureAshOfWarNavigation().Select();
+    }
+
+    private Button ConfigureAshOfWarNavigation()
+    {
+        var buttons = ashOfWarShowList.Select(slot => slot.GetComponent<Button>()).ToArray();
+        int columns = ashOfWarSlotsParent.GetComponent<GridLayoutGroup>().constraintCount;
+        int lastIndex = buttons.Length - 1;
+        int lastRowStart = lastIndex < 0 ? 0 : lastIndex - lastIndex % columns;
+
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            int column = i % columns;
+            var button = buttons[i];
+            button.navigation = new Navigation
+            {
+                mode = Navigation.Mode.Explicit,
+                selectOnLeft = column > 0 ? buttons[i - 1] : null,
+                selectOnRight = column < columns - 1 && i < lastIndex ? buttons[i + 1] : null,
+                selectOnUp = i >= columns ? buttons[i - columns] : null,
+                selectOnDown = i < lastRowStart ? buttons[Mathf.Min(i + columns, lastIndex)] : cancel
+            };
+        }
+
+        cancel.navigation = new Navigation
+        {
+            mode = Navigation.Mode.Explicit,
+            selectOnUp = lastIndex >= 0 ? buttons[lastIndex] : null
+        };
+
+        return buttons.Length > 0 ? buttons[0] : cancel;
     }
 
     public void CloseSwitchAshOfWarMenu()
     {
         ashOfWarSelectWindow.SetActive(false);
-        exit.Select();
+        choicePopUp.SetActive(false);
+
+        currentWeaponSlot?.GetComponent<Button>()?.Select();
     }
 
     public void RefreshWeaponsWindow()
@@ -99,7 +183,6 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
                 slot.GetComponent<UI_WeaponSlot>().SetWeaponItem(weapon);
                 slot.GetComponent<UI_WeaponSlot>().slotIndex = index;
                 slot.name = "WeaponSlot_" + index.ToString();
-                slot.GetComponent<Button>().onClick.AddListener(() => OpenSwitchAshOfWarMenu());
                 index++;
                 showList.Add(slot);
             }
@@ -153,4 +236,150 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
         currentWeaponSlot = newCurrentWeaponSlot;
     }
 
+    // Upgrade Weapon Menu
+    public void OpenUpgradeWeaponMenu()
+    {
+        if (currentWeaponSlot == null || currentWeaponSlot.weaponItem == null)
+            return;
+
+        upgradeWeaponMenu.SetActive(true);
+        choicePopUp.SetActive(false);
+        ashOfWarSelectWindow.SetActive(false);
+        SetUpgradeWeaponInfo(currentWeaponSlot.weaponItem);
+        (confirmUpgradeButton.interactable ? confirmUpgradeButton : cancelUpgradeButton).Select();
+    }
+
+    public void CloseUpgradeWeaponMenu()
+    {
+        upgradeWeaponMenu.SetActive(false);
+        choicePopUp.SetActive(false);
+        ashOfWarSelectWindow.SetActive(false);
+        showList.FirstOrDefault()?.GetComponent<Button>()?.Select();
+    }
+
+    // 修改武器升级信息
+    public void SetUpgradeWeaponInfo(WeaponItem weapon)
+    {
+        if (weapon == null)
+            return;
+
+        // 设置升级之前的武器信息
+        string weaponName = weapon.itemName;
+        if (string.IsNullOrWhiteSpace(weaponName))
+            weaponName = WorldItemDatabase.instance.GetWeaponByID(weapon.itemID)?.itemName ?? weapon.name;
+
+        preNameText.text = FormatWeaponName(weaponName, weapon.weaponLevel);
+        weaponIcon.sprite = weapon.itemIcon;
+
+        var nextSettings = weapon.GetUpgradeSettings(weapon.weaponLevel + 1);
+
+        preDamageValueText.text = FormatUpgradeDamage(weapon, weapon.weaponLevel);
+        postNameText.text = nextSettings != null ? FormatWeaponName(weaponName, nextSettings.targetWeaponLevel) : "N/A";
+        postDamageValueText.text = nextSettings != null ? FormatUpgradeDamage(weapon, nextSettings.targetWeaponLevel) : "N/A\n\nN/A\n\nN/A\n\nN/A\n\nN/A\n\nN/A\n\nN/A";
+
+        // 设置升级所需的锻造石信息
+        var requiredStone = nextSettings != null ? nextSettings.requiredSmithingStone : null;
+        smithingStoneIcon.sprite = requiredStone != null ? requiredStone.itemIcon : null;
+        smithingStoneIcon.enabled = requiredStone != null;
+        smithingStoneAmountText.text = "";
+        smithingStoneInfoText.text = nextSettings == null ? "No upgrade available" : "Upgrade material is not configured";
+        smithingStoneInfoText.color = Color.white;
+
+        // 检查玩家是否拥有足够的锻造石来升级武器
+        bool canUpgrade = false;
+        if (requiredStone != null && nextSettings.smithingStoneAmountRequirement > 0)
+        {
+            var player = NetworkManager.Singleton?.LocalClient?.PlayerObject?.GetComponent<PlayerManager>();
+            int ownedAmount = player != null
+                ? GetUpgradeStones(player, requiredStone).Sum(stone => stone.GetAmountOfItem(player))
+                : 0;
+            int requiredAmount = nextSettings.smithingStoneAmountRequirement;
+
+            canUpgrade = ownedAmount >= requiredAmount;
+            smithingStoneAmountText.text = $"{ownedAmount}/{requiredAmount}";
+            smithingStoneInfoText.text = $"Required Smithing Stone: {requiredStone.itemName} x{requiredAmount}";
+            smithingStoneInfoText.color = canUpgrade ? Color.white : Color.red;
+        }
+
+        var previewColor = nextSettings == null ? Color.white : (canUpgrade ? Color.green : Color.red);
+        postNameText.color = previewColor;
+        postDamageValueText.color = previewColor;
+        confirmUpgradeButton.interactable = canUpgrade;
+    }
+
+    // 生成武器的名称
+    private static string FormatWeaponName(string weaponName, int level)
+    {
+        return level > 0 ? $"{weaponName} +{level}" : weaponName;
+    }
+
+    // 生成武器升级后的伤害信息
+    private static string FormatUpgradeDamage(WeaponItem weapon, int level)
+    {
+        var (physical, magical, fire, holy, lightning) = weapon.GetDamageAtLevel(level);
+        return $"{physical}\n\n{magical}\n\n{fire}\n\n{holy}\n\n{lightning}\n\n{weapon.criticalDamage}\n\n{weapon.poiseDamage}";
+    }
+
+    public void ApplyUpgradeToCurrentWeapon()
+    {
+        var weapon = currentWeaponSlot != null ? currentWeaponSlot.weaponItem : null;
+        var network = NetworkManager.Singleton;
+        var player = network?.LocalClient?.PlayerObject?.GetComponent<PlayerManager>();
+        if (!upgradeWeaponMenu.activeInHierarchy || weapon == null || player == null || !player.IsOwner)
+            return;
+
+        var inventory = player.playerInventoryManager;
+        if (!inventory.characterInventory.Contains(weapon) &&
+            System.Array.IndexOf(inventory.weaponsInRightHand, weapon) < 0 &&
+            System.Array.IndexOf(inventory.weaponsInLeftHand, weapon) < 0)
+            return;
+
+        var nextSettings = weapon.GetUpgradeSettings(weapon.weaponLevel + 1);
+        if (nextSettings == null || nextSettings.requiredSmithingStone == null || nextSettings.smithingStoneAmountRequirement <= 0)
+        {
+            SetUpgradeWeaponInfo(weapon);
+            cancelUpgradeButton.Select();
+            return;
+        }
+
+        var stones = GetUpgradeStones(player, nextSettings.requiredSmithingStone).ToArray();
+        int remaining = nextSettings.smithingStoneAmountRequirement;
+        if (stones.Sum(stone => stone.GetAmountOfItem(player)) < remaining)
+        {
+            SetUpgradeWeaponInfo(weapon);
+            cancelUpgradeButton.Select();
+            return;
+        }
+
+        foreach (var stone in stones)
+        {
+            int owned = stone.GetAmountOfItem(player);
+            int used = Mathf.Min(owned, remaining);
+            stone.SetAmountOfItem(player, owned - used);
+            if (owned == used)
+                inventory.RemoveItemFromInventory(stone);
+
+            remaining -= used;
+            if (remaining == 0)
+                break;
+        }
+
+        weapon.weaponLevel = nextSettings.targetWeaponLevel;
+        player.playerEquipmentManager.RefreshUpgradedWeaponDamage(weapon);
+
+        if (network.IsServer)
+            WorldSaveGameManager.instance.SaveGame();
+        else
+            WorldSaveGameManager.instance.SaveClientInventory();
+
+        SetUpgradeWeaponInfo(weapon);
+        if (!confirmUpgradeButton.interactable)
+            cancelUpgradeButton.Select();
+    }
+
+    private static IEnumerable<SmithingStoneItem> GetUpgradeStones(PlayerManager player, SmithingStoneItem requiredStone)
+    {
+        return player.playerInventoryManager.characterInventory.OfType<SmithingStoneItem>()
+            .Where(stone => stone != null && stone.isConsumable && stone.itemID == requiredStone.itemID);
+    }
 }

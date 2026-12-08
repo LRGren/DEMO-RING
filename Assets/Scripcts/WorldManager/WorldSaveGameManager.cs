@@ -396,6 +396,12 @@ public class WorldSaveGameManager : MonoBehaviour
         SerializableWeapon serializableWeapon = new SerializableWeapon();
         serializableWeapon.itemID = weapon != null ? weapon.itemID : -1;
 
+        if (weapon != null)
+        {
+            serializableWeapon.itemName = weapon.itemName;
+            serializableWeapon.weaponLevel = weapon.weaponLevel;
+        }
+
         if (weapon != null && weapon.ashOfWar_Action != null)
         {
             serializableWeapon.ashOfWarID = weapon.ashOfWar_Action.itemID;

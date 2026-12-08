@@ -19,11 +19,12 @@ public class WeaponManager : MonoBehaviour
         meleeWeaponDamageCollider.weaponClass = (int)weaponItem.weaponClass;
 
         meleeWeaponDamageCollider.characterCasuingDamage = characterWeildingDamage;
-        meleeWeaponDamageCollider.physicalDamage = weaponItem.physicalDamage;
-        meleeWeaponDamageCollider.magicalDamage = weaponItem.magicalDamage;
-        meleeWeaponDamageCollider.fireDamage = weaponItem.fireDamage;
-        meleeWeaponDamageCollider.holyDamage = weaponItem.holyDamage;
-        meleeWeaponDamageCollider.lightningDamage = weaponItem.lightningDamage;
+        var damage = weaponItem.GetDamageAtLevel(weaponItem.weaponLevel);
+        meleeWeaponDamageCollider.physicalDamage = damage.physical;
+        meleeWeaponDamageCollider.magicalDamage = damage.magical;
+        meleeWeaponDamageCollider.fireDamage = damage.fire;
+        meleeWeaponDamageCollider.holyDamage = damage.holy;
+        meleeWeaponDamageCollider.lightningDamage = damage.lightning;
 
         meleeWeaponDamageCollider.poiseDamage = weaponItem.poiseDamage;
 

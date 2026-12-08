@@ -52,7 +52,7 @@ public class StormBladeAshOfWar : AshOfWar
         Vector3 spawnPosition = playerPerformingAction.transform.position + playerPerformingAction.transform.forward * 1.5f + Vector3.up * 1.2f;
         GameObject stormBladeBulletInstance = Instantiate(stormBladeBulletPrefab, spawnPosition, Quaternion.identity);
         StormBladeBullet stormBladeBullet = stormBladeBulletInstance.GetComponent<StormBladeBullet>();
-        stormBladeBullet.InitializeStormBladeBullet(playerPerformingAction, weapon.physicalDamage);
+        stormBladeBullet.InitializeStormBladeBullet(playerPerformingAction, weapon.GetDamageAtLevel(weapon.weaponLevel).physical);
         Rigidbody bulletRigidbody = stormBladeBulletInstance.GetComponent<Rigidbody>();
         bulletRigidbody.linearVelocity = playerPerformingAction.transform.forward * stormBladeBulletSpeed;
     }

@@ -93,11 +93,12 @@ public class PlayerCombatManager : CharacterCombatManager
         TakeCriticalDamageEffect damageEffect = WorldCharacterEffectsManager.instance.takeCriticalDamageEffect;
 
         // Apply All Stats From The Collider To The Damage Effect
-        damageEffect.physicalDamage = riposteWeapon.physicalDamage;
-        damageEffect.magicalDamage = riposteWeapon.magicalDamage;
-        damageEffect.fireDamage = riposteWeapon.fireDamage;
-        damageEffect.lightningDamage = riposteWeapon.lightningDamage;
-        damageEffect.holyDamage = riposteWeapon.holyDamage;
+        var damage = riposteWeapon.GetDamageAtLevel(riposteWeapon.weaponLevel);
+        damageEffect.physicalDamage = damage.physical;
+        damageEffect.magicalDamage = damage.magical;
+        damageEffect.fireDamage = damage.fire;
+        damageEffect.lightningDamage = damage.lightning;
+        damageEffect.holyDamage = damage.holy;
         damageEffect.poiseDamage = riposteWeapon.poiseDamage;
 
         float modifier = (float)(riposteWeapon.criticalDamage / 100f) * WorldUtilityManager.instance.GetCriticalAttackDamageMultiplierBasedOnWeaponClass(riposteWeapon.weaponClass);
@@ -147,11 +148,12 @@ public class PlayerCombatManager : CharacterCombatManager
         TakeCriticalDamageEffect damageEffect = WorldCharacterEffectsManager.instance.takeCriticalDamageEffect;
 
         // Apply All Stats From The Collider To The Damage Effect
-        damageEffect.physicalDamage = riposteWeapon.physicalDamage;
-        damageEffect.magicalDamage = riposteWeapon.magicalDamage;
-        damageEffect.fireDamage = riposteWeapon.fireDamage;
-        damageEffect.lightningDamage = riposteWeapon.lightningDamage;
-        damageEffect.holyDamage = riposteWeapon.holyDamage;
+        var damage = riposteWeapon.GetDamageAtLevel(riposteWeapon.weaponLevel);
+        damageEffect.physicalDamage = damage.physical;
+        damageEffect.magicalDamage = damage.magical;
+        damageEffect.fireDamage = damage.fire;
+        damageEffect.lightningDamage = damage.lightning;
+        damageEffect.holyDamage = damage.holy;
         damageEffect.poiseDamage = riposteWeapon.poiseDamage;
 
         float modifier = (float)(riposteWeapon.criticalDamage / 100f) * WorldUtilityManager.instance.GetBackstabAttackDamageMultiplierBasedOnWeaponClass(riposteWeapon.weaponClass);
