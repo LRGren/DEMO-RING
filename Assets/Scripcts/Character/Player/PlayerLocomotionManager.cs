@@ -396,9 +396,9 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         //注意是单手跳跃，还是双持跳跃
 
         if (player.playerNetworkManager.isTwoHandingWeapon.Value)
-            player.playerAnimatorManager.PlayerTargetActionAnimation("TH_Jump_01", false);
+            player.playerAnimatorManager.PlayerTargetActionAnimation("TH_Jump_01", false, true, true);
         else
-            player.playerAnimatorManager.PlayerTargetActionAnimation("Main_Jump_01", false);
+            player.playerAnimatorManager.PlayerTargetActionAnimation("Main_Jump_01", false, true, true);
 
         player.playerNetworkManager.isJumping.Value = true;
 

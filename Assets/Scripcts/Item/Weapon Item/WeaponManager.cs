@@ -11,15 +11,15 @@ public class WeaponManager : MonoBehaviour
         meleeWeaponDamageCollider = GetComponentInChildren<MeleeWeaponDamageCollider>();
     }
 
-    public void SetWeaponDamage(CharacterManager characterWeildingDamage, WeaponItem weaponItem)
+    public void SetWeaponDamage(CharacterManager character, WeaponItem weaponItem)
     {
         if (meleeWeaponDamageCollider == null)
             return;
 
         meleeWeaponDamageCollider.weaponClass = (int)weaponItem.weaponClass;
 
-        meleeWeaponDamageCollider.characterCasuingDamage = characterWeildingDamage;
-        var damage = weaponItem.GetDamageAtLevel(weaponItem.weaponLevel);
+        meleeWeaponDamageCollider.characterCasuingDamage = character;
+        var damage = weaponItem.GetPanelDamage(character);
         meleeWeaponDamageCollider.physicalDamage = damage.physical;
         meleeWeaponDamageCollider.magicalDamage = damage.magical;
         meleeWeaponDamageCollider.fireDamage = damage.fire;

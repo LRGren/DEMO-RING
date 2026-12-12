@@ -558,6 +558,18 @@ public class PlayerManager : CharacterManager
         }
     }
 
+    public void SaveTreasureInfoToCurrentCharacterData(ref CharacterSaveData currentCharacterSaveData, int treasureID, bool isOpened)
+    {
+        if (!currentCharacterSaveData.treasureChestsOpened.ContainsKey(treasureID))
+        {
+            currentCharacterSaveData.treasureChestsOpened.Add(treasureID, isOpened);
+        }
+        else
+        {
+            currentCharacterSaveData.treasureChestsOpened[treasureID] = isOpened;
+        }
+    }
+
     public void SaveEquippedWeaponsToCurrentCharacterData(ref CharacterSaveData currentCharacterSaveData)
     {
         Func<WeaponItem, SerializableWeapon> Box = WorldSaveGameManager.instance.GetSerializableWeaponFromWeaponItem;
@@ -716,9 +728,6 @@ public class PlayerManager : CharacterManager
         playerInventoryManager.weaponsInLeftHand[0] = currentCharacterSaveData.leftWeapon01.GetWeapon();
         playerInventoryManager.weaponsInLeftHand[1] = currentCharacterSaveData.leftWeapon02.GetWeapon();
         playerInventoryManager.weaponsInLeftHand[2] = currentCharacterSaveData.leftWeapon03.GetWeapon();
-
-        playerInventoryManager.currentRightHandWeapon = playerInventoryManager.weaponsInRightHand[playerInventoryManager.rightWeaponIndex];
-        playerInventoryManager.currentLeftHandWeapon = playerInventoryManager.weaponsInLeftHand[playerInventoryManager.leftWeaponIndex];
 
         playerEquipmentManager.RefreshRightWeapon();
         playerEquipmentManager.RefreshLeftWeapon();

@@ -230,5 +230,37 @@ public class WorldUtilityManager : MonoBehaviour
         return ImpactType.LaunchUp;
     }
 
+    public float GetWeaponScalingMultiplier(ScalingLevel scalingLevel)
+    {
+        float multiplier = 0f;
+
+        switch (scalingLevel)
+        {
+            case ScalingLevel.None:
+                multiplier = 0f;
+                break;
+            case ScalingLevel.EScaling:
+                multiplier = 0.24f;
+                break;
+            case ScalingLevel.DScaling:
+                multiplier = 0.59f;
+                break;
+            case ScalingLevel.CScaling:
+                multiplier = 0.89f;
+                break;
+            case ScalingLevel.BScaling:
+                multiplier = 1.39f;
+                break;
+            case ScalingLevel.AScaling:
+                multiplier = 1.74f;
+                break;
+            case ScalingLevel.Scaling:
+                multiplier = 1.8f;
+                break;
+        }
+
+        return multiplier;
+    }
+
 }
 

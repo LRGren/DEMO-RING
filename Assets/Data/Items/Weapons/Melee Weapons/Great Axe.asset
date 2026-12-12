@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73ca27b6157a4f4a81a71c9a439ee3af, type: 3}
   m_Name: Great Axe
   m_EditorClassIdentifier: 
-  itemName: Greataxe
+  itemName: 'Greataxe'
   itemIcon: {fileID: 21300000, guid: 8b94c200afa55e744b71d91fdffb7788, type: 3}
-  itemDescription: 'A heavy axe with a broad head. With room to swing, it can deliver a powerful chopping blow.'
+  itemDescription: 'An oversized axe with a heavy head. It takes great strength to wield, but each committed chop lands with tremendous force.'
   itemID: 10008
   itemWeight: 13
   dualWieldGroup: 4
@@ -35,6 +35,11 @@ MonoBehaviour:
   holyDamage: 0
   lightningDamage: 0
   criticalDamage: 100
+  STH_Scaling: 1
+  DEX_Scaling: 1
+  INT_Scaling: -1
+  FTH_Scaling: -1
+  ARC_Scaling: -1
   poiseDamage: 5.5
   chargedHeavyPoiseDamage: 33
   twoHandedChargedHeavyPoiseDamage: 36.3
@@ -74,3 +79,40 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 4d4ef7516a431934681038a3dc391e55, type: 3}
   blocks:
   - {fileID: 8300000, guid: 738e3bff6c9edfe409dcb5b68d82d66a, type: 3}
+  weaponUpgradeSettings:
+  - {fileID: 11400000, guid: bcf5de26fd13a584984840771c87c7cb, type: 2}
+  - {fileID: 11400000, guid: 06fc1c87cae5402ba25bb8ba3764c93c, type: 2}
+  - {fileID: 11400000, guid: 8a812eb319874abcae3b5e8686981c40, type: 2}
+  - {fileID: 11400000, guid: 0c7c2d266ce443d4b3cd1417fdd412dc, type: 2}
+  - {fileID: 11400000, guid: c5047eb23d1240468d019a0d4dfd0097, type: 2}
+  scalingLevelSettings:
+  - STH_Scaling: 1
+    DEX_Scaling: 1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 2
+    DEX_Scaling: 1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 2
+    DEX_Scaling: 1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 2
+    DEX_Scaling: 1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 2
+    DEX_Scaling: 1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 2
+    DEX_Scaling: 1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1

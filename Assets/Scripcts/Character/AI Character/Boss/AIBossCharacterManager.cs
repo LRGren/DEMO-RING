@@ -178,7 +178,7 @@ public class AIBossCharacterManager : AICharacterManager
 
             currentState = bossSleepState;
 
-            WorldSaveGameManager.instance.SaveGame();
+            WorldSaveGameManager.instance.SaveHostGame();
         }
 
         yield return new WaitForSeconds(5);

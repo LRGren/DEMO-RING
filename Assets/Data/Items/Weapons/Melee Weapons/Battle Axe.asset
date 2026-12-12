@@ -12,10 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73ca27b6157a4f4a81a71c9a439ee3af, type: 3}
   m_Name: Battle Axe
   m_EditorClassIdentifier: 
-  itemName: Battle Axe
+  itemName: 'Battle Axe'
   itemIcon: {fileID: 21300000, guid: 072c57e6cf256cb4eaba6231099a8b22, type: 3}
-  itemDescription: A broad-headed axe that puts its weight behind each chop. A practical
-    weapon for close combat.
+  itemDescription: 'A broad-bladed axe carried by warriors. Its weight gives sweeping chops the force to break through an enemy line.'
   itemID: 10007
   itemWeight: 4.5
   dualWieldGroup: 2
@@ -37,6 +36,11 @@ MonoBehaviour:
   holyDamage: 0
   lightningDamage: 0
   criticalDamage: 100
+  STH_Scaling: 1
+  DEX_Scaling: 1
+  INT_Scaling: -1
+  FTH_Scaling: -1
+  ARC_Scaling: -1
   poiseDamage: 5
   chargedHeavyPoiseDamage: 30
   twoHandedChargedHeavyPoiseDamage: 33
@@ -83,3 +87,38 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 738e3bff6c9edfe409dcb5b68d82d66a, type: 3}
   weaponUpgradeSettings:
   - {fileID: 11400000, guid: bcf5de26fd13a584984840771c87c7cb, type: 2}
+  - {fileID: 11400000, guid: 06fc1c87cae5402ba25bb8ba3764c93c, type: 2}
+  - {fileID: 11400000, guid: 8a812eb319874abcae3b5e8686981c40, type: 2}
+  - {fileID: 11400000, guid: 0c7c2d266ce443d4b3cd1417fdd412dc, type: 2}
+  - {fileID: 11400000, guid: c5047eb23d1240468d019a0d4dfd0097, type: 2}
+  scalingLevelSettings:
+  - STH_Scaling: 1
+    DEX_Scaling: 1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 1
+    DEX_Scaling: 1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 1
+    DEX_Scaling: 1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 2
+    DEX_Scaling: 1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 2
+    DEX_Scaling: 1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 2
+    DEX_Scaling: 1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1

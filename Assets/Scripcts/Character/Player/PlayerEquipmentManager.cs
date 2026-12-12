@@ -466,7 +466,7 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
 
         if (player.IsOwner)
         {
-            Debug.Log("Main Projectile ID: " + mainProjectile.itemID);
+            // Debug.Log("Main Projectile ID: " + mainProjectile.itemID);
             player.playerNetworkManager.mainProjectileID.Value = mainProjectile.itemID;
             PlayerUIManager.instance.playerUIEquipmentManager.SetMainProjectileCountText(mainProjectile.currentAmmoAmount);
         }
@@ -696,6 +696,9 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
 
         if (weapon == inventory.currentTwoHandedWeapon && pairedWeaponManager != null)
             pairedWeaponManager.SetWeaponDamage(player, weapon);
+
+        if (player.playerNetworkManager.isBlocking.Value)
+            player.playerNetworkManager.RefreshBlockingAbsorption();
     }
 
     public void LoadRightWeapon()
@@ -1185,6 +1188,7 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
         rightHandWeaponManager.SetWeaponDamage(player, player.playerInventoryManager.currentRightHandWeapon);
         leftHandWeaponManager.SetWeaponDamage(player, player.playerInventoryManager.currentLeftHandWeapon);
     }
+
     #endregion
 
     // Called by the weapon animation events.

@@ -45,7 +45,7 @@ public class LocalWorldPickUp : MonoBehaviour, IInteractable
         WorldSaveGameManager.instance.currentCharacterData.worldItemsLooted.Add(worldSpawnedLootedItemID, true);
         RefreshFromSave(WorldSaveGameManager.instance.currentCharacterData);
 
-        WorldSaveGameManager.instance.SaveClientInventory();
+        WorldSaveGameManager.instance.SaveInventory();
 
         // Display a message to the player that they have picked up the item
         PlayerUIManager.instance.playerUIPopUpManager.SendItemPopUp(item, itemCount);

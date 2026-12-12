@@ -204,7 +204,7 @@ public class AICharacterCombatManager : CharacterCombatManager
                         if (enablePivot)
                             PivotTowardsTarget(aiCharacter);
 
-                        Debug.Log("Target Found: " + targetCharacter.name);
+                        // Debug.Log("Target Found: " + targetCharacter.name);
                     }
                 }
             }

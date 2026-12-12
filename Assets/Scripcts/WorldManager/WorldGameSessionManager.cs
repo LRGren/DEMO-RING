@@ -262,7 +262,7 @@ public class WorldGameSessionManager : MonoBehaviour
             {
                 if (network.NetworkConfig.NetworkTransport is SinglePlayerTransport)
                 {
-                    WorldSaveGameManager.instance.SaveGame();
+                    WorldSaveGameManager.instance.SaveHostGame();
                     network.Shutdown();
                 }
                 else
@@ -503,7 +503,7 @@ public class WorldGameSessionManager : MonoBehaviour
         }
 
         isChangingSession = true;
-        WorldSaveGameManager.instance.SaveClientInventory();
+        WorldSaveGameManager.instance.SaveInventory();
 
         Debug.Log("Leaving room...");
         network.Shutdown();
@@ -567,7 +567,7 @@ public class WorldGameSessionManager : MonoBehaviour
                 yield break;
             }
 
-            WorldSaveGameManager.instance.SaveGame();
+            WorldSaveGameManager.instance.SaveHostGame();
             network.Shutdown();
 
             while (network.ShutdownInProgress || network.IsListening)
@@ -604,7 +604,7 @@ public class WorldGameSessionManager : MonoBehaviour
     {
         try
         {
-            WorldSaveGameManager.instance.SaveGame();
+            WorldSaveGameManager.instance.SaveHostGame();
             StopRoomDiscovery();
             network.Shutdown();
 

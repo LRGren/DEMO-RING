@@ -53,6 +53,9 @@ public class CharacterSaveData
     [Header("Item")]
     public SerializableDictionary<int, bool> worldItemsLooted;
 
+    [Header("Treasure Chests")]
+    public SerializableDictionary<int, bool> treasureChestsOpened;
+
     [Header("Inventory")]
     public List<SerializableWeapon> weaponInInventory;
     public List<SerializableQuickSlotItem> quickSlotItemInInventory;
@@ -117,6 +120,8 @@ public class CharacterSaveData
         bossesDefeated = new SerializableDictionary<string, bool>();
 
         worldItemsLooted = new SerializableDictionary<int, bool>();
+
+        treasureChestsOpened = new SerializableDictionary<int, bool>();
 
         weaponInInventory = new List<SerializableWeapon>();
         quickSlotItemInInventory = new List<SerializableQuickSlotItem>();

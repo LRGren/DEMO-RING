@@ -51,14 +51,17 @@ public class ProjectileSpellManager : SpellManager
     {
         _damageCollider.spellCaster = caster;
 
-        var multiplier = isFullCharge ? 3f : 1f;
+        float chargeMultiplier = isFullCharge ? 3f : 1f;
+        var player = caster as PlayerManager;
+        var castingTool = player?.playerInventoryManager.GetCurrentUsingWeapon() as CasterWeaponItem;
+        var damage = spellSetup.CalculateDamage(player, castingTool, chargeMultiplier);
 
-        _damageCollider.fireDamage = spellSetup.fireDamage * multiplier;
-        _damageCollider.magicalDamage = spellSetup.magicalDamage * multiplier;
-        _damageCollider.lightningDamage = spellSetup.lightningDamage * multiplier;
-        _damageCollider.holyDamage = spellSetup.holyDamage * multiplier;
-        _damageCollider.poiseDamage = spellSetup.poiseDamage * multiplier;
-        _damageCollider.physicalDamage = spellSetup.physicalDamage * multiplier;
+        _damageCollider.physicalDamage = damage.physical;
+        _damageCollider.magicalDamage = damage.magical;
+        _damageCollider.fireDamage = damage.fire;
+        _damageCollider.holyDamage = damage.holy;
+        _damageCollider.lightningDamage = damage.lightning;
+        _damageCollider.poiseDamage = spellSetup.poiseDamage * chargeMultiplier;
     }
 
     protected virtual void InstantiateImpactParticleFX()

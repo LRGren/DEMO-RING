@@ -102,6 +102,7 @@ public class PlayerInventoryManager : CharacterInventoryManager
         }
 
         PlayerUIManager.instance.playerUIHudManager.RefreshHUD();
+        RefreshInventory();
     }
     private bool TryStackInventoryItemAndQuickSlotItems(Item item, int itemCount)
     {
@@ -158,6 +159,20 @@ public class PlayerInventoryManager : CharacterInventoryManager
         }
     }
 
+
+    public void RefreshInventory()
+    {
+        for (int i = characterInventory.Count - 1; i >= 0; i--)
+        {
+            var item = characterInventory[i];
+            if (item == null
+                || (item is QuickSlotItem quickSlotItem && quickSlotItem.isConsumable && quickSlotItem.GetAmountOfItem(player) <= 0)
+                || (item is RangedProjectileItem rangedProjectileItem && rangedProjectileItem.currentAmmoAmount <= 0))
+            {
+                characterInventory.RemoveAt(i);
+            }
+        }
+    }
 
     // Quick Slot Item Management
     public void SetItemInQuickSlot(QuickSlotItem item, int slotIndex)

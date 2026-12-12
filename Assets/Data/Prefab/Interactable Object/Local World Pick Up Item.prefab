@@ -4919,7 +4919,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalWorldPickUp
   InteractableText: Press Y To Pick Up
-  worldSpawnedLootedItemID: 0
+  worldSpawnedLootedItemID: -1
   item: {fileID: 11400000, guid: 636b97032cdd28f4b9ad6df80841469f, type: 2}
   itemCount: 10
   interactableCollider: {fileID: 6987710547053240534}

@@ -41,6 +41,13 @@ public class WeaponItem : EquipmentItem
     public int lightningDamage = 0;
     public int criticalDamage = 100;
 
+    [Header("Weapon Scaling")]
+    public ScalingLevel STH_Scaling = ScalingLevel.EScaling;
+    public ScalingLevel DEX_Scaling = ScalingLevel.EScaling;
+    public ScalingLevel INT_Scaling = ScalingLevel.EScaling;
+    public ScalingLevel FTH_Scaling = ScalingLevel.EScaling;
+    public ScalingLevel ARC_Scaling = ScalingLevel.EScaling;
+
     //武器格挡强度
 
     [Header("Weapon Poise")]
@@ -118,9 +125,35 @@ public class WeaponItem : EquipmentItem
     [Header("Weapon Upgrade Settings")]
     public List<WeaponUpgradeSettings> weaponUpgradeSettings;
 
+    [System.Serializable]
+    public struct ScalingLevelStruct
+    {
+        public ScalingLevel STH_Scaling;
+        public ScalingLevel DEX_Scaling;
+        public ScalingLevel INT_Scaling;
+        public ScalingLevel FTH_Scaling;
+        public ScalingLevel ARC_Scaling;
+    }
+    [Header("Target Scaling")]
+    public List<ScalingLevelStruct> scalingLevelSettings;
+
     public WeaponUpgradeSettings GetUpgradeSettings(int level)
     {
-        return weaponUpgradeSettings?.Find(setting => setting != null && setting.targetWeaponLevel == level);
+        return weaponUpgradeSettings?.Find(setting =>
+            setting != null && setting.targetWeaponLevel == level && level <= setting.maxUpgradeLevel);
+    }
+
+    public (float physical, float magical, float fire, float holy, float lightning, float stamina) GetGuardAtLevel(int level)
+    {
+        var settings = level > 0 ? GetUpgradeSettings(level) : null;
+        float elementalBonus = settings?.elementalGuardBonus ?? 0f;
+        return (
+            Mathf.Clamp(physicalDamageAbsorption + (settings?.physicalGuardBonus ?? 0f), 0f, 100f),
+            Mathf.Clamp(magicalDamageAbsorption + elementalBonus, 0f, 100f),
+            Mathf.Clamp(fireDamageAbsorption + elementalBonus, 0f, 100f),
+            Mathf.Clamp(holyDamageAbsorption + elementalBonus, 0f, 100f),
+            Mathf.Clamp(lightningDamageAbsorption + elementalBonus, 0f, 100f),
+            Mathf.Clamp(staminaAbsorption + (settings?.staminaGuardBonus ?? 0f), 0f, 100f));
     }
 
     public (int physical, int magical, int fire, int holy, int lightning) GetDamageAtLevel(int level)
@@ -132,5 +165,33 @@ public class WeaponItem : EquipmentItem
             Mathf.RoundToInt(fireDamage * (1f + (settings?.fireDamageIncrease ?? 0f))),
             Mathf.RoundToInt(holyDamage * (1f + (settings?.holyDamageIncrease ?? 0f))),
             Mathf.RoundToInt(lightningDamage * (1f + (settings?.lightningDamageIncrease ?? 0f))));
+    }
+
+    public (float physical, float magical, float fire, float holy, float lightning) GetPanelDamage(CharacterManager character)
+    {
+        var damage = GetDamageAtLevel(weaponLevel);
+        var scaling = GetScalingAtLevel(weaponLevel);
+        var stats = character.characterNetworkManager;
+        var utility = WorldUtilityManager.instance;
+
+        int effectiveStrength = stats.strength.Value;
+        if (character is PlayerManager player && player.playerNetworkManager.isTwoHandingWeapon.Value &&
+            player.playerInventoryManager.currentTwoHandedWeapon == this)
+            effectiveStrength += stats.strengthModifiers.Value;
+
+        float physicalBonus = effectiveStrength * utility.GetWeaponScalingMultiplier(scaling.STH)
+            + stats.dexterity.Value * utility.GetWeaponScalingMultiplier(scaling.DEX)
+            + stats.arcane.Value * utility.GetWeaponScalingMultiplier(scaling.ARC);
+        float magicalBonus = stats.intelligence.Value * utility.GetWeaponScalingMultiplier(scaling.INT);
+        float faithBonus = stats.faith.Value * utility.GetWeaponScalingMultiplier(scaling.FTH);
+
+        return (damage.physical + physicalBonus, damage.magical + magicalBonus,
+            damage.fire + faithBonus, damage.holy + faithBonus, damage.lightning + faithBonus);
+    }
+
+    public (ScalingLevel STH, ScalingLevel DEX, ScalingLevel INT, ScalingLevel FTH, ScalingLevel ARC) GetScalingAtLevel(int level)
+    {
+        var settings = scalingLevelSettings[level];
+        return (settings.STH_Scaling, settings.DEX_Scaling, settings.INT_Scaling, settings.FTH_Scaling, settings.ARC_Scaling);
     }
 }

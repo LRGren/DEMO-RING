@@ -5,6 +5,7 @@ using UnityEngine;
 public class ChannelingSpellManager : SpellManager
 {
     public PlayerManager player;
+    private (float physical, float magical, float fire, float holy, float lightning) damage;
     protected List<LineRenderer> lineRenderer;
 
     [Header("Channeling Spell Settings")]
@@ -33,6 +34,11 @@ public class ChannelingSpellManager : SpellManager
     [Header("Damage")]
     protected Vector3 directionToAttacker;
     protected float dotFromDamageTargetToAttacker;
+
+    public void InitializeDamage(CasterWeaponItem castingTool)
+    {
+        damage = spellSetup.CalculateDamage(player, castingTool);
+    }
 
     protected override void Awake()
     {
@@ -308,11 +314,11 @@ public class ChannelingSpellManager : SpellManager
         damagedTargets.Add(damageTarget);
 
         TakeDamageEffect damageEffect = Instantiate(WorldCharacterEffectsManager.instance.takeDamageEffect);
-        damageEffect.physicalDamage = spellSetup.physicalDamage;
-        damageEffect.magicalDamage = spellSetup.magicalDamage;
-        damageEffect.fireDamage = spellSetup.fireDamage;
-        damageEffect.lightningDamage = spellSetup.lightningDamage;
-        damageEffect.holyDamage = spellSetup.holyDamage;
+        damageEffect.physicalDamage = damage.physical;
+        damageEffect.magicalDamage = damage.magical;
+        damageEffect.fireDamage = damage.fire;
+        damageEffect.lightningDamage = damage.lightning;
+        damageEffect.holyDamage = damage.holy;
         damageEffect.poiseDamage = spellSetup.poiseDamage;
         damageEffect.contactPoint = hit.point;
         damageEffect.angleHitFrom = Vector3.SignedAngle(player.transform.forward, damageTarget.transform.forward, Vector3.up);
@@ -350,8 +356,8 @@ public class ChannelingSpellManager : SpellManager
             damagedTargets.Add(damageTarget);
 
             damageTarget.characterNetworkManager.RequestBlockedDamage(player,
-                spellSetup.physicalDamage, spellSetup.magicalDamage, spellSetup.fireDamage,
-                spellSetup.holyDamage, spellSetup.lightningDamage,
+                damage.physical, damage.magical,
+                damage.fire, damage.holy, damage.lightning,
                 spellSetup.poiseDamage, spellSetup.poiseDamage,
                 Vector3.SignedAngle(player.transform.forward, damageTarget.transform.forward, Vector3.up), hit.point);
         }

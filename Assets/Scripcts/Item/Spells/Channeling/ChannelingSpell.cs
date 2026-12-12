@@ -131,6 +131,13 @@ public class ChannelingSpell : SpellItem
         var startPoint = castLocation.transform;
         var beamManager = Instantiate(spellCastReleaseFX, startPoint.position, Quaternion.identity).GetComponent<ChannelingSpellManager>();
         beamManager.player = player;
+        if (player.IsOwner)
+        {
+            var castingTool = isUsingRightHand
+                ? player.playerInventoryManager.currentRightHandWeapon
+                : player.playerInventoryManager.currentLeftHandWeapon;
+            beamManager.InitializeDamage(castingTool as CasterWeaponItem);
+        }
         beamManager.SetChannelForward(forward.normalized);
         beamManager.SetStartPoint(startPoint);
         beamManager.channelingSpell = this;

@@ -166,6 +166,7 @@ public class TakeDamageEffect : InstantCharacterEffect
         if (character is PlayerManager playerManager)
             playerManager.playerCombatManager.CancelUsingItem();
 
+        // 如果 malenia 正在攻击，且 impactType 小于等于 LongStagger 或者玩家正在被反击，则不播放受击动画
         bool maleniaIsAttacking = character.characterCombatManager is AIMaleniaCharacterCombatManager malenia &&
             malenia.IsInAttackState;
         if (maleniaIsAttacking && (impactType <= (int)ImpactType.LongStagger ||
@@ -251,6 +252,7 @@ public class TakeDamageEffect : InstantCharacterEffect
 
             animator.PlayerTargetActionAnimation(damageAnimation, true);
             character.characterCombatManager.DestoryAllAttemptedActions();
+            character.characterCombatManager.CloseAllDamageColliders();
         }
         else if (!alwaysPlayPing)
         {

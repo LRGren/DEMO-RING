@@ -44,6 +44,12 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
     public TextMeshProUGUI preDamageValueText;
     public TextMeshProUGUI postDamageValueText;
 
+    public TextMeshProUGUI preScalingText1;
+    public TextMeshProUGUI preScalingText2;
+
+    public TextMeshProUGUI postScalingText1;
+    public TextMeshProUGUI postScalingText2;
+
     public void OpenMenu()
     {
         RefreshWeaponsWindow();
@@ -102,6 +108,7 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
         ConfigureAshOfWarNavigation().Select();
     }
 
+    // 保证导航在切换战灰选择菜单中正确工作
     private Button ConfigureAshOfWarNavigation()
     {
         var buttons = ashOfWarShowList.Select(slot => slot.GetComponent<Button>()).ToArray();
@@ -274,8 +281,14 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
         var nextSettings = weapon.GetUpgradeSettings(weapon.weaponLevel + 1);
 
         preDamageValueText.text = FormatUpgradeDamage(weapon, weapon.weaponLevel);
+        preScalingText1.text = FormatScalingLevel(weapon, weapon.weaponLevel, 1);
+        preScalingText2.text = FormatScalingLevel(weapon, weapon.weaponLevel, 2);
+
+        // 设置升级之后的武器信息
         postNameText.text = nextSettings != null ? FormatWeaponName(weaponName, nextSettings.targetWeaponLevel) : "N/A";
-        postDamageValueText.text = nextSettings != null ? FormatUpgradeDamage(weapon, nextSettings.targetWeaponLevel) : "N/A\n\nN/A\n\nN/A\n\nN/A\n\nN/A\n\nN/A\n\nN/A";
+        postDamageValueText.text = nextSettings != null ? FormatUpgradeDamage(weapon, nextSettings.targetWeaponLevel) : string.Join("\n", Enumerable.Repeat("N/A", 14));
+        postScalingText1.text = nextSettings != null ? FormatScalingLevel(weapon, nextSettings.targetWeaponLevel, 1) : "-\n-\n-";
+        postScalingText2.text = nextSettings != null ? FormatScalingLevel(weapon, nextSettings.targetWeaponLevel, 2) : "-\n-\n-";
 
         // 设置升级所需的锻造石信息
         var requiredStone = nextSettings != null ? nextSettings.requiredSmithingStone : null;
@@ -297,13 +310,17 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
 
             canUpgrade = ownedAmount >= requiredAmount;
             smithingStoneAmountText.text = $"{ownedAmount}/{requiredAmount}";
-            smithingStoneInfoText.text = $"Required Smithing Stone: {requiredStone.itemName} x{requiredAmount}";
+            smithingStoneInfoText.text = $"{requiredStone.itemName} x{requiredAmount}";
             smithingStoneInfoText.color = canUpgrade ? Color.white : Color.red;
         }
 
+        // 设置升级后的武器信息的颜色
         var previewColor = nextSettings == null ? Color.white : (canUpgrade ? Color.green : Color.red);
         postNameText.color = previewColor;
         postDamageValueText.color = previewColor;
+        postScalingText1.color = previewColor;
+        postScalingText2.color = previewColor;
+
         confirmUpgradeButton.interactable = canUpgrade;
     }
 
@@ -317,7 +334,31 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
     private static string FormatUpgradeDamage(WeaponItem weapon, int level)
     {
         var (physical, magical, fire, holy, lightning) = weapon.GetDamageAtLevel(level);
-        return $"{physical}\n\n{magical}\n\n{fire}\n\n{holy}\n\n{lightning}\n\n{weapon.criticalDamage}\n\n{weapon.poiseDamage}";
+        var guard = weapon.GetGuardAtLevel(level);
+        string spell = weapon is CasterWeaponItem caster ? $"{caster.GetSpellDamageIncreaseAtLevel(level):+0%;-0%;0%}" : "—";
+
+        return $"{physical}\n{magical}\n{fire}\n{holy}\n{lightning}\n{weapon.criticalDamage}\n{weapon.poiseDamage}\n{spell}\n" +
+            $"{guard.physical:0.#}%\n{guard.magical:0.#}%\n{guard.fire:0.#}%\n{guard.holy:0.#}%\n{guard.lightning:0.#}%\n{guard.stamina:0.#}%";
+    }
+
+    private static Dictionary<ScalingLevel, string> scalingLevelToString = new Dictionary<ScalingLevel, string>{
+        { ScalingLevel.None, "-" },
+        { ScalingLevel.EScaling, "E" },
+        { ScalingLevel.DScaling, "D" },
+        { ScalingLevel.CScaling, "C" },
+        { ScalingLevel.BScaling, "B" },
+        { ScalingLevel.AScaling, "A" },
+        { ScalingLevel.Scaling, "S" }
+    };
+    private static string FormatScalingLevel(WeaponItem weapon, int level, int type = 1)
+    {
+        var (STH, DEX, INT, FTH, ARC) = weapon.GetScalingAtLevel(level);
+        return type switch
+        {
+            1 => $"{scalingLevelToString.GetValueOrDefault(STH, "-")}\n{scalingLevelToString.GetValueOrDefault(INT, "-")}\n{scalingLevelToString.GetValueOrDefault(ARC, "-")}",
+            2 => $"{scalingLevelToString.GetValueOrDefault(DEX, "-")}\n{scalingLevelToString.GetValueOrDefault(FTH, "-")}\n-",
+            _ => "-"
+        };
     }
 
     public void ApplyUpgradeToCurrentWeapon()
@@ -368,13 +409,15 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
         player.playerEquipmentManager.RefreshUpgradedWeaponDamage(weapon);
 
         if (network.IsServer)
-            WorldSaveGameManager.instance.SaveGame();
+            WorldSaveGameManager.instance.SaveHostGame();
         else
-            WorldSaveGameManager.instance.SaveClientInventory();
+            WorldSaveGameManager.instance.SaveInventory();
 
         SetUpgradeWeaponInfo(weapon);
         if (!confirmUpgradeButton.interactable)
             cancelUpgradeButton.Select();
+
+        player.playerInventoryManager.RefreshInventory();
     }
 
     private static IEnumerable<SmithingStoneItem> GetUpgradeStones(PlayerManager player, SmithingStoneItem requiredStone)

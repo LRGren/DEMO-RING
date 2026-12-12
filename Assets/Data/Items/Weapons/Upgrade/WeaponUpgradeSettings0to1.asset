@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40cf3c1f4c87c804b851e72b8684f962, type: 3}
   m_Name: WeaponUpgradeSettings0to1
   m_EditorClassIdentifier: Assembly-CSharp::WeaponUpgradeSettings
-  maxUpgradeLevel: 10
+  maxUpgradeLevel: 5
   targetWeaponLevel: 1
   requiredSmithingStone: {fileID: 11400000, guid: dc42b3c2be483804086cb413db3f367b,
     type: 2}
@@ -22,3 +22,7 @@ MonoBehaviour:
   fireDamageIncrease: 0.1
   holyDamageIncrease: 0.1
   lightningDamageIncrease: 0.1
+  spellDamageIncrease: 0.05
+  physicalGuardBonus: 1
+  elementalGuardBonus: 1
+  staminaGuardBonus: 2

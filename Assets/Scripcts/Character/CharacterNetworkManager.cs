@@ -53,7 +53,7 @@ public class CharacterNetworkManager : NetworkBehaviour
     public NetworkVariable<int> arcane = new NetworkVariable<int>(1, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
     [Header("Stats Modifiers")]
-    public NetworkVariable<int> strengthModifiers = new NetworkVariable<int>(1, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+    public NetworkVariable<int> strengthModifiers = new NetworkVariable<int>(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
 
     [Header("Resources")]
@@ -148,6 +148,7 @@ public class CharacterNetworkManager : NetworkBehaviour
 
     public virtual void OnIsDeadChanged(bool old, bool newStatus)
     {
+        character.characterCombatManager.CloseAllDamageColliders();
         character.animator.SetBool("isDead", character.isDead.Value);
     }
 

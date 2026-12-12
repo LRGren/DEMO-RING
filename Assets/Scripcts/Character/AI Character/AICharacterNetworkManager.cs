@@ -25,6 +25,7 @@ public class AICharacterNetworkManager : CharacterNetworkManager
     public override void OnIsDeadChanged(bool old, bool newStatus)
     {
         base.OnIsDeadChanged(old, newStatus);
+        aiCharacterManager.characterController.enabled = !aiCharacterManager.isDead.Value;
 
         if (!IsOwner)
             return;

@@ -74,9 +74,9 @@ public class UI_WeaponSlot : MonoBehaviour
         hud.SetAshOfWarText();
 
         if (network.IsServer)
-            WorldSaveGameManager.instance.SaveGame();
+            WorldSaveGameManager.instance.SaveHostGame();
         else
-            WorldSaveGameManager.instance.SaveClientInventory();
+            WorldSaveGameManager.instance.SaveInventory();
 
         return true;
     }

@@ -30,7 +30,7 @@ public class LocalCharacterDropItem : MonoBehaviour, IInteractable
 
         player.playerInventoryManager.AddItemToInventory(item, itemCount);
 
-        WorldSaveGameManager.instance.SaveClientInventory();
+        WorldSaveGameManager.instance.SaveInventory();
 
         // Display a message to the player that they have picked up the item
         PlayerUIManager.instance.playerUIPopUpManager.SendItemPopUp(item, itemCount);

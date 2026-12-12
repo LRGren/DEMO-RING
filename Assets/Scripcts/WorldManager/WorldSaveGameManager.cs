@@ -62,7 +62,7 @@ public class WorldSaveGameManager : MonoBehaviour
         if (saveGame)
         {
             saveGame = false;
-            SaveGame();
+            SaveHostGame();
         }
 
         if (loadGame)
@@ -218,7 +218,7 @@ public class WorldSaveGameManager : MonoBehaviour
 
     private void NewGame()
     {
-        SaveGame();
+        SaveHostGame();
         LoadWorldScene(worldSceneIndex);
     }
 
@@ -241,7 +241,7 @@ public class WorldSaveGameManager : MonoBehaviour
         LoadWorldScene(worldSceneIndex);
     }
 
-    public void SaveGame()
+    public void SaveHostGame()
     {
         var network = NetworkManager.Singleton;
         if (!network || !network.IsServer || !player || currentCharacterData == null)
@@ -259,11 +259,11 @@ public class WorldSaveGameManager : MonoBehaviour
         saveFileDataWriter.CreateNewCharacterSaveFile(currentCharacterData);
     }
 
-    public void SaveClientInventory()
+    public void SaveInventory()
     {
-        var network = NetworkManager.Singleton;
+        /*var network = NetworkManager.Singleton;
         if (!network || network.IsServer || !player || currentCharacterData == null)
-            return;
+            return;*/
 
         //传输需要保存的数据
         player.SaveInventoryToCurrentCharacterData(ref currentCharacterData);
@@ -278,6 +278,21 @@ public class WorldSaveGameManager : MonoBehaviour
         writer.CreateNewCharacterSaveFile(currentCharacterData);
     }
 
+    public void SaveTreasureChestOpened(int chestID, bool isOpened)
+    {
+        /*var network = NetworkManager.Singleton;
+        if (!network || !network.IsHost || !player || currentCharacterData == null)
+            return;*/
+
+        //传输需要保存的数据
+        player.SaveTreasureInfoToCurrentCharacterData(ref currentCharacterData, chestID, isOpened);
+
+        var writer = new SaveFileDataWriter();
+        writer.saveDataDirectoryPath = Application.persistentDataPath;
+        writer.saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(currentCharacterSlotBeingUsed);
+
+        writer.CreateNewCharacterSaveFile(currentCharacterData);
+    }
     /// <summary>
     /// (临时添加用以测试)保存Boss的觉醒和击败状态
     /// </summary>

@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73ca27b6157a4f4a81a71c9a439ee3af, type: 3}
   m_Name: ColossalSword
   m_EditorClassIdentifier: 
-  itemName: 'Colossal Sword'
+  itemName: 'Greatsword'
   itemIcon: {fileID: 21300000, guid: 9025d73472856cf498782de0557378b8, type: 3}
-  itemDescription: 'A blade of immense weight, built to carry its momentum through slow, sweeping blows.'
+  itemDescription: 'An immense blade hewn from rough iron. A wielder strong enough to swing it can cleave through even monstrous foes.'
   itemID: 10015
   itemWeight: 13
   dualWieldGroup: 8
@@ -35,6 +35,11 @@ MonoBehaviour:
   holyDamage: 0
   lightningDamage: 0
   criticalDamage: 100
+  STH_Scaling: 2
+  DEX_Scaling: 0
+  INT_Scaling: -1
+  FTH_Scaling: -1
+  ARC_Scaling: -1
   poiseDamage: 6
   chargedHeavyPoiseDamage: 36
   twoHandedChargedHeavyPoiseDamage: 39.6
@@ -79,3 +84,40 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 4d4ef7516a431934681038a3dc391e55, type: 3}
   blocks:
   - {fileID: 8300000, guid: 738e3bff6c9edfe409dcb5b68d82d66a, type: 3}
+  weaponUpgradeSettings:
+  - {fileID: 11400000, guid: bcf5de26fd13a584984840771c87c7cb, type: 2}
+  - {fileID: 11400000, guid: 06fc1c87cae5402ba25bb8ba3764c93c, type: 2}
+  - {fileID: 11400000, guid: 8a812eb319874abcae3b5e8686981c40, type: 2}
+  - {fileID: 11400000, guid: 0c7c2d266ce443d4b3cd1417fdd412dc, type: 2}
+  - {fileID: 11400000, guid: c5047eb23d1240468d019a0d4dfd0097, type: 2}
+  scalingLevelSettings:
+  - STH_Scaling: 2
+    DEX_Scaling: 0
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 2
+    DEX_Scaling: 0
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 2
+    DEX_Scaling: 0
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 2
+    DEX_Scaling: 0
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 2
+    DEX_Scaling: 1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 3
+    DEX_Scaling: 1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1

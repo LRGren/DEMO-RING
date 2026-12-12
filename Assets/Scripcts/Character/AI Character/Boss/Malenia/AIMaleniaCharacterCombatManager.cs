@@ -404,7 +404,7 @@ public class AIMaleniaCharacterCombatManager : AIBossCharacterCombatManager
                 currentDistanceBand = type;
                 lastDistance = distanceFromTarget;
 
-                Debug.Log($"Distance Band changed to: {type}");
+                // Debug.Log($"Distance Band changed to: {type}");
             }
         }
     }

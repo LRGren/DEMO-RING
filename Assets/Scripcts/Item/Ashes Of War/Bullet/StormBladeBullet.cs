@@ -3,7 +3,7 @@ using UnityEngine;
 public class StormBladeBullet : MonoBehaviour
 {
     private PlayerManager caster;
-    private float physicalDamage;
+    private (float physical, float magical, float fire, float holy, float lightning) damage;
 
     [Header("Instantiated FX")]
     private GameObject instantiatedImpactParticle;
@@ -50,7 +50,7 @@ public class StormBladeBullet : MonoBehaviour
 
             target.characterNetworkManager.NotifyTheServerOfCharacterDamageServerRpc(
                 target.NetworkObjectId, caster.NetworkObjectId,
-                physicalDamage, 0f, 0f, 0f, 0f,
+                damage.physical, damage.magical, damage.fire, damage.holy, damage.lightning,
                 angle, 0f, hitPoint.x, hitPoint.y, hitPoint.z);
         }
 
@@ -68,9 +68,10 @@ public class StormBladeBullet : MonoBehaviour
         Destroy(gameObject);
     }
 
-    public void InitializeStormBladeBullet(PlayerManager player, float damage)
+    public void InitializeStormBladeBullet(PlayerManager player,
+        (float physical, float magical, float fire, float holy, float lightning) damage)
     {
         caster = player;
-        physicalDamage = damage;
+        this.damage = damage;
     }
 }

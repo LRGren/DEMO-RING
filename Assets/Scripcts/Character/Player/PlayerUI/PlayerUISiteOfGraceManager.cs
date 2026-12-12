@@ -384,9 +384,20 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
         player.playerNetworkManager.faith.Value = temporaryPlayerAtrributeDraft.faith;
         player.playerNetworkManager.arcane.Value = temporaryPlayerAtrributeDraft.arcane;
 
+        if (player.playerNetworkManager.isTwoHandingWeapon.Value && player.playerInventoryManager.currentTwoHandedWeapon != null && !player.playerInventoryManager.currentTwoHandedWeapon.isPairedWeapon)
+        {
+            player.playerEffectsManager.RemoveStaticEffect(WorldCharacterEffectsManager.instance.twoHandingEffect.staticEffectID);
+            player.playerEffectsManager.AddStaticEffect(WorldCharacterEffectsManager.instance.twoHandingEffect);
+        }
+
+        player.playerEquipmentManager.RefreshUpgradedWeaponDamage(player.playerInventoryManager.currentRightHandWeapon);
+        player.playerEquipmentManager.RefreshUpgradedWeaponDamage(player.playerInventoryManager.currentLeftHandWeapon);
+
+
+
         deltaLevel = 0;
         // ApplyLevelUp() 末尾，写回等级和属性之后
-        WorldSaveGameManager.instance.SaveGame();
+        WorldSaveGameManager.instance.SaveHostGame();
         InitializeCurrentPlayerAtrributeDraft();
     }
 

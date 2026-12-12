@@ -430,33 +430,32 @@ public class PlayerNetworkManager : CharacterNetworkManager
     }
 
     // Blocking
-    public override void OnIsBlockingChanged(bool old, bool isLockedOn)
+    public override void OnIsBlockingChanged(bool old, bool isBlocking)
     {
-        base.OnIsBlockingChanged(old, isLockedOn);
+        base.OnIsBlockingChanged(old, isBlocking);
 
-        if (IsOwner)
-        {
-            if (player.playerNetworkManager.isTwoHandingWeapon.Value)
-            {
-                player.playerStatsManager.blockingPhysicalAbsorption = player.playerInventoryManager.currentTwoHandedWeapon.physicalDamageAbsorption;
-                player.playerStatsManager.blockingMagicalAbsorption = player.playerInventoryManager.currentTwoHandedWeapon.magicalDamageAbsorption;
-                player.playerStatsManager.blockingFireAbsorption = player.playerInventoryManager.currentTwoHandedWeapon.fireDamageAbsorption;
-                player.playerStatsManager.blockingHolyAbsorption = player.playerInventoryManager.currentTwoHandedWeapon.holyDamageAbsorption;
-                player.playerStatsManager.blockingLightningAbsorption = player.playerInventoryManager.currentTwoHandedWeapon.lightningDamageAbsorption;
+        if (IsOwner && isBlocking)
+            RefreshBlockingAbsorption();
+    }
 
-                player.playerStatsManager.blockingStaminaAbsorption = player.playerInventoryManager.currentTwoHandedWeapon.staminaAbsorption;
-            }
-            else
-            {
-                player.playerStatsManager.blockingPhysicalAbsorption = player.playerInventoryManager.currentLeftHandWeapon.physicalDamageAbsorption;
-                player.playerStatsManager.blockingMagicalAbsorption = player.playerInventoryManager.currentLeftHandWeapon.magicalDamageAbsorption;
-                player.playerStatsManager.blockingFireAbsorption = player.playerInventoryManager.currentLeftHandWeapon.fireDamageAbsorption;
-                player.playerStatsManager.blockingHolyAbsorption = player.playerInventoryManager.currentLeftHandWeapon.holyDamageAbsorption;
-                player.playerStatsManager.blockingLightningAbsorption = player.playerInventoryManager.currentLeftHandWeapon.lightningDamageAbsorption;
+    public WeaponItem GetBlockingWeapon()
+    {
+        var inventory = player.playerInventoryManager;
+        return isTwoHandingWeapon.Value ? inventory.currentTwoHandedWeapon : inventory.currentLeftHandWeapon;
+    }
 
-                player.playerStatsManager.blockingStaminaAbsorption = player.playerInventoryManager.currentLeftHandWeapon.staminaAbsorption;
-            }
-        }
+    public void RefreshBlockingAbsorption()
+    {
+        var weapon = GetBlockingWeapon();
+        var guard = weapon != null ? weapon.GetGuardAtLevel(weapon.weaponLevel) : default;
+
+        var stats = player.playerStatsManager;
+        stats.blockingPhysicalAbsorption = guard.physical;
+        stats.blockingMagicalAbsorption = guard.magical;
+        stats.blockingFireAbsorption = guard.fire;
+        stats.blockingHolyAbsorption = guard.holy;
+        stats.blockingLightningAbsorption = guard.lightning;
+        stats.blockingStaminaAbsorption = guard.stamina;
     }
 
     // Two Hand Weapon
@@ -470,13 +469,14 @@ public class PlayerNetworkManager : CharacterNetworkManager
                 isTwoHandingLeftWeapon.Value = false;
             }
 
+            player.playerEffectsManager.RemoveStaticEffect(WorldCharacterEffectsManager.instance.twoHandingEffect.staticEffectID);
             player.playerEquipmentManager.UnTwoHandWeapon();
             PlayerUIManager.instance.playerUIHudManager.SetAshOfWarText();
-            player.playerEffectsManager.RemoveStaticEffect(WorldCharacterEffectsManager.instance.twoHandingEffect.staticEffectID);
         }
         else if (player.playerInventoryManager.currentTwoHandedWeapon?.isPairedWeapon != true)
         {
             player.playerEffectsManager.AddStaticEffect(WorldCharacterEffectsManager.instance.twoHandingEffect);
+            player.playerEquipmentManager.RefreshUpgradedWeaponDamage(player.playerInventoryManager.currentTwoHandedWeapon);
         }
 
         player.animator.SetBool("isTwoHandWeapon", isTwoHandingWeapon.Value);
@@ -881,7 +881,7 @@ public class PlayerNetworkManager : CharacterNetworkManager
     [Rpc(SendTo.SpecifiedInParams, InvokePermission = RpcInvokePermission.Server)]
     private void NotifyPersonalDropRpc(int itemId, Vector3 spawnPosition, RpcParams rpcParams = default)
     {
-        Debug.Log($"我收到了个人掉落，物品 ID：{itemId}");
+        // Debug.Log($"我收到了个人掉落，物品 ID：{itemId}");
         var item = WorldItemDatabase.instance.GetItemByID(itemId);
         if (item == null)
         {
@@ -960,9 +960,9 @@ public class PlayerNetworkManager : CharacterNetworkManager
             save.currentCharacterData.bossesDefeated[bossID] = true;
 
             if (IsServer)
-                save.SaveGame();
+                save.SaveHostGame();
             else
-                save.SaveClientInventory();
+                save.SaveInventory();
         }
     }
 }

@@ -82,6 +82,9 @@ public class PlayerCombatManager : CharacterCombatManager
             riposteWeapon = player.playerInventoryManager.currentRightHandWeapon as MeleeWeaponItem;
         }
 
+        if (riposteWeapon == null)
+            return;
+
         characterManager.characterAnimatorManager.PlayerTargetActionAnimationInstantly("Riposte_01", true);
 
         if (player.IsOwner)
@@ -89,28 +92,14 @@ public class PlayerCombatManager : CharacterCombatManager
             player.playerNetworkManager.isInvulnerable.Value = true;
         }
 
-        // Take Critical Damage Effect
-        TakeCriticalDamageEffect damageEffect = WorldCharacterEffectsManager.instance.takeCriticalDamageEffect;
+        var damage = riposteWeapon.GetPanelDamage(player);
+        float modifier = riposteWeapon.criticalDamage / 100f *
+            WorldUtilityManager.instance.GetCriticalAttackDamageMultiplierBasedOnWeaponClass(riposteWeapon.weaponClass);
 
-        // Apply All Stats From The Collider To The Damage Effect
-        var damage = riposteWeapon.GetDamageAtLevel(riposteWeapon.weaponLevel);
-        damageEffect.physicalDamage = damage.physical;
-        damageEffect.magicalDamage = damage.magical;
-        damageEffect.fireDamage = damage.fire;
-        damageEffect.lightningDamage = damage.lightning;
-        damageEffect.holyDamage = damage.holy;
-        damageEffect.poiseDamage = riposteWeapon.poiseDamage;
-
-        float modifier = (float)(riposteWeapon.criticalDamage / 100f) * WorldUtilityManager.instance.GetCriticalAttackDamageMultiplierBasedOnWeaponClass(riposteWeapon.weaponClass);
-
-        damageEffect.physicalDamage *= modifier;
-        damageEffect.magicalDamage *= modifier;
-        damageEffect.fireDamage *= modifier;
-        damageEffect.lightningDamage *= modifier;
-        damageEffect.holyDamage *= modifier;
-
-        // Using A Server RPC
-        targetCharacter.characterNetworkManager.NotifyTheServerOfRiposteServerRpc(targetCharacter.NetworkObjectId, characterManager.NetworkObjectId, "Riposted_01", riposteWeapon.itemID, damageEffect.physicalDamage, damageEffect.magicalDamage, damageEffect.fireDamage, damageEffect.lightningDamage, damageEffect.holyDamage, damageEffect.poiseDamage);
+        targetCharacter.characterNetworkManager.NotifyTheServerOfRiposteServerRpc(
+            targetCharacter.NetworkObjectId, characterManager.NetworkObjectId, "Riposted_01", riposteWeapon.itemID,
+            damage.physical * modifier, damage.magical * modifier, damage.fire * modifier,
+            damage.holy * modifier, damage.lightning * modifier, riposteWeapon.poiseDamage);
 
     }
 
@@ -137,6 +126,9 @@ public class PlayerCombatManager : CharacterCombatManager
             riposteWeapon = player.playerInventoryManager.currentRightHandWeapon as MeleeWeaponItem;
         }
 
+        if (riposteWeapon == null)
+            return;
+
         characterManager.characterAnimatorManager.PlayerTargetActionAnimationInstantly("Backstab_01", true);
 
         if (player.IsOwner)
@@ -144,29 +136,14 @@ public class PlayerCombatManager : CharacterCombatManager
             player.playerNetworkManager.isInvulnerable.Value = true;
         }
 
-        // Take Critical Damage Effect
-        TakeCriticalDamageEffect damageEffect = WorldCharacterEffectsManager.instance.takeCriticalDamageEffect;
+        var damage = riposteWeapon.GetPanelDamage(player);
+        float modifier = riposteWeapon.criticalDamage / 100f *
+            WorldUtilityManager.instance.GetBackstabAttackDamageMultiplierBasedOnWeaponClass(riposteWeapon.weaponClass);
 
-        // Apply All Stats From The Collider To The Damage Effect
-        var damage = riposteWeapon.GetDamageAtLevel(riposteWeapon.weaponLevel);
-        damageEffect.physicalDamage = damage.physical;
-        damageEffect.magicalDamage = damage.magical;
-        damageEffect.fireDamage = damage.fire;
-        damageEffect.lightningDamage = damage.lightning;
-        damageEffect.holyDamage = damage.holy;
-        damageEffect.poiseDamage = riposteWeapon.poiseDamage;
-
-        float modifier = (float)(riposteWeapon.criticalDamage / 100f) * WorldUtilityManager.instance.GetBackstabAttackDamageMultiplierBasedOnWeaponClass(riposteWeapon.weaponClass);
-
-        damageEffect.physicalDamage *= modifier;
-        damageEffect.magicalDamage *= modifier;
-        damageEffect.fireDamage *= modifier;
-        damageEffect.lightningDamage *= modifier;
-        damageEffect.holyDamage *= modifier;
-        damageEffect.poiseDamage *= modifier;
-
-        // Using A Server RPC
-        targetCharacter.characterNetworkManager.NotifyTheServerOfBackstabServerRpc(targetCharacter.NetworkObjectId, characterManager.NetworkObjectId, "Backstabbed_01", riposteWeapon.itemID, damageEffect.physicalDamage, damageEffect.magicalDamage, damageEffect.fireDamage, damageEffect.lightningDamage, damageEffect.holyDamage, damageEffect.poiseDamage);
+        targetCharacter.characterNetworkManager.NotifyTheServerOfBackstabServerRpc(
+            targetCharacter.NetworkObjectId, characterManager.NetworkObjectId, "Backstabbed_01", riposteWeapon.itemID,
+            damage.physical * modifier, damage.magical * modifier, damage.fire * modifier,
+            damage.holy * modifier, damage.lightning * modifier, riposteWeapon.poiseDamage * modifier);
     }
 
     public virtual void DrainStaminaBasedOnAttack()
@@ -291,8 +268,23 @@ public class PlayerCombatManager : CharacterCombatManager
 
         // (TODO:) 伤害计算，距离衰减
         liveProjectileDamageCollider.physicalDamage = projectileToFire.physicalDamage;
+        liveProjectileDamageCollider.magicalDamage = projectileToFire.magicalDamage;
+        liveProjectileDamageCollider.fireDamage = projectileToFire.fireDamage;
+        liveProjectileDamageCollider.holyDamage = projectileToFire.holyDamage;
+        liveProjectileDamageCollider.lightningDamage = projectileToFire.lightningDamage;
+
         if (player.playerInventoryManager.GetCurrentUsingWeapon() is RangedWeaponItem bow)
+        {
+            var bowDamage = bow.GetPanelDamage(player);
+
+            // Ammunition supplies the base damage. The bow contributes upgrades and scaling.
+            liveProjectileDamageCollider.physicalDamage += bowDamage.physical - bow.physicalDamage;
+            liveProjectileDamageCollider.magicalDamage += bowDamage.magical - bow.magicalDamage;
+            liveProjectileDamageCollider.fireDamage += bowDamage.fire - bow.fireDamage;
+            liveProjectileDamageCollider.holyDamage += bowDamage.holy - bow.holyDamage;
+            liveProjectileDamageCollider.lightningDamage += bowDamage.lightning - bow.lightningDamage;
             liveProjectileDamageCollider.poiseDamage = bow.poiseDamage;
+        }
         liveProjectileDamageCollider.characterShootingProjectile = player;
 
         // 三种发射方式

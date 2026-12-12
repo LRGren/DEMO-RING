@@ -108,7 +108,6 @@ public class WorldItemDatabase : MonoBehaviour
         if (weapon == null)
             return Instantiate(unarmedWeapon);
 
-        weapon.itemName = serializableWeapon.itemName;
         weapon.weaponLevel = serializableWeapon.weaponLevel;
 
         if (serializableWeapon.ashOfWarID == -1)

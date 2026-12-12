@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a288d2163b090f4fadaf0cf07f13604, type: 3}
+  m_Name: 'SmithingStoneItem[3]'
+  m_EditorClassIdentifier: Assembly-CSharp::SmithingStoneItem
+  itemName: 'Smithing Stone [3]'
+  itemIcon: {fileID: -6836063585742677882, guid: f78b046a948e4af4eb67bf609e5c0057,
+    type: 3}
+  itemDescription: 
+  itemID: 0
+  itemCount: 0
+  itemModel: {fileID: 0}
+  useItemAnimation: 
+  isConsumable: 1
+  smithingStoneLevel: 0

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40cf3c1f4c87c804b851e72b8684f962, type: 3}
+  m_Name: WeaponUpgradeSettings2to3
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponUpgradeSettings
+  maxUpgradeLevel: 5
+  targetWeaponLevel: 3
+  requiredSmithingStone: {fileID: 11400000, guid: 174790c52afd5af4282788c76626329b,
+    type: 2}
+  smithingStoneAmountRequirement: 1
+  physicalDamageIncrease: 0.26
+  magicalDamageIncrease: 0.26
+  fireDamageIncrease: 0.26
+  holyDamageIncrease: 0.26
+  lightningDamageIncrease: 0.26
+  spellDamageIncrease: 0.13
+  physicalGuardBonus: 3
+  elementalGuardBonus: 3
+  staminaGuardBonus: 6

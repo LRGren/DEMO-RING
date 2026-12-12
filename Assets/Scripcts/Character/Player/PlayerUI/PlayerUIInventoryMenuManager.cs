@@ -91,7 +91,9 @@ public class PlayerUIInventoryMenuManager : MonoBehaviour
         string damageText = "";
         if (item is WeaponItem weapon)
         {
-            var damage = weapon.GetDamageAtLevel(weapon.weaponLevel);
+            var player = NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerManager>();
+
+            var damage = weapon.GetPanelDamage(player);
             damageText = $"Physical: {damage.physical}\nMagic: {damage.magical}\nFire: {damage.fire}\nLightning: {damage.lightning}\nHoly: {damage.holy}";
         }
 

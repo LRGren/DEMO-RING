@@ -108,8 +108,6 @@ public class SiteOfGraceInteractable : Interactable
         player.playerNetworkManager.HideWeaponsServerRpc();
         player.playerAnimatorManager.PlayerTargetActionAnimation("Rest_Site_Of_Grace_01", true);
 
-
-
         //Debug.Log("Player is resting at the Site of Grace");
         //Play The Rest Animation
         //Update/Force Move Quest Character
@@ -123,7 +121,11 @@ public class SiteOfGraceInteractable : Interactable
         player.playerNetworkManager.remainingHealthFlasks.Value = player.playerNetworkManager.maxHealthFlasks.Value;
         player.playerNetworkManager.remainingManaFlasks.Value = player.playerNetworkManager.maxManaFlasks.Value;
 
-        WorldSaveGameManager.instance.SaveGame();
+        var LocalCharacterDropItems = FindObjectsByType<LocalCharacterDropItem>(FindObjectsSortMode.None);
+        foreach (var dropItem in LocalCharacterDropItems)
+            Destroy(dropItem.gameObject);
+
+        WorldSaveGameManager.instance.SaveHostGame();
 
         interactableCollider.enabled = true;
 

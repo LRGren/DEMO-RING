@@ -12,14 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2405ee6274666c4fa5961abce226fe4, type: 3}
   m_Name: Charm
   m_EditorClassIdentifier: 
-  itemName: Charm
+  itemName: Staff of the Great Beyond
   itemIcon: {fileID: 21300000, guid: 56a7a94b06900a14b8227a09214c9513, type: 3}
-  itemDescription: A handheld focus for shaping and releasing spells. It can be carried
-    alongside a weapon or shield.
+  itemDescription: A catalyst fashioned from the remnants of Metyr. It can channel
+    both sorceries and incantations.
   itemID: 10005
   itemWeight: 1.5
   dualWieldGroup: 0
-  weaponAnimator: {fileID: 22100000, guid: 830d08253f11c7d40a528b234b01be4b, type: 2}
+  weaponLevel: 0
+  weaponAnimator: {fileID: 22100000, guid: 1d7562ca4b85e944fbd0a6327324d2b8, type: 2}
   weaponType: 0
   weaponClass: 0
   weaponModel: {fileID: 1711130412322516538, guid: de72cad6e5e861844af06a53cdbdb2f3,
@@ -30,12 +31,17 @@ MonoBehaviour:
   dexterityREQ: 0
   intelligenceREQ: 0
   faithREQ: 0
-  physicalDamage: 0
+  physicalDamage: 10
   magicalDamage: 0
   fireDamage: 0
   holyDamage: 0
   lightningDamage: 0
   criticalDamage: 100
+  STH_Scaling: 0
+  DEX_Scaling: -1
+  INT_Scaling: 1
+  FTH_Scaling: 1
+  ARC_Scaling: -1
   poiseDamage: 10
   chargedHeavyPoiseDamage: 0
   twoHandedChargedHeavyPoiseDamage: 0
@@ -78,3 +84,40 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 482611fe6bc559142a00be6e726b4862, type: 3}
   blocks:
   - {fileID: 8300000, guid: 738e3bff6c9edfe409dcb5b68d82d66a, type: 3}
+  weaponUpgradeSettings:
+  - {fileID: 11400000, guid: bcf5de26fd13a584984840771c87c7cb, type: 2}
+  - {fileID: 11400000, guid: 06fc1c87cae5402ba25bb8ba3764c93c, type: 2}
+  - {fileID: 11400000, guid: 8a812eb319874abcae3b5e8686981c40, type: 2}
+  - {fileID: 11400000, guid: 0c7c2d266ce443d4b3cd1417fdd412dc, type: 2}
+  - {fileID: 11400000, guid: c5047eb23d1240468d019a0d4dfd0097, type: 2}
+  scalingLevelSettings:
+  - STH_Scaling: 0
+    DEX_Scaling: -1
+    INT_Scaling: 1
+    FTH_Scaling: 1
+    ARC_Scaling: -1
+  - STH_Scaling: 0
+    DEX_Scaling: -1
+    INT_Scaling: 2
+    FTH_Scaling: 2
+    ARC_Scaling: -1
+  - STH_Scaling: 0
+    DEX_Scaling: -1
+    INT_Scaling: 2
+    FTH_Scaling: 2
+    ARC_Scaling: -1
+  - STH_Scaling: 1
+    DEX_Scaling: -1
+    INT_Scaling: 3
+    FTH_Scaling: 3
+    ARC_Scaling: -1
+  - STH_Scaling: 1
+    DEX_Scaling: -1
+    INT_Scaling: 3
+    FTH_Scaling: 3
+    ARC_Scaling: -1
+  - STH_Scaling: 1
+    DEX_Scaling: -1
+    INT_Scaling: 3
+    FTH_Scaling: 3
+    ARC_Scaling: -1

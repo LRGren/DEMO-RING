@@ -243,3 +243,14 @@ public enum NetWorkItemType
     LeaveRoom,
     CloseRoom,
 }
+
+public enum ScalingLevel
+{
+    None = -1,
+    EScaling = 0,
+    DScaling = 1,
+    CScaling = 2,
+    BScaling = 3,
+    AScaling = 4,
+    Scaling = 5,
+}

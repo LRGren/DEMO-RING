@@ -13,6 +13,13 @@ public class PlayerSoundFXManager : CharacterSoundFXManager
 
     public override void PlayBlockSFX()
     {
-        PlaySoundFX(WorldSoundFXManager.instance.ChooseRandomSFXFromArray(player.playerCombatManager.currentWeaponBedingUsed.blocks));
+        var weapon = player.playerNetworkManager.GetBlockingWeapon();
+        var clips = weapon?.blocks;
+        if (clips == null || clips.Length == 0)
+            return;
+
+        var clip = WorldSoundFXManager.instance.ChooseRandomSFXFromArray(clips);
+        if (clip != null)
+            PlaySoundFX(clip);
     }
 }

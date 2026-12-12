@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73ca27b6157a4f4a81a71c9a439ee3af, type: 3}
   m_Name: Knight Shield
   m_EditorClassIdentifier: 
-  itemName: Knight Shield
+  itemName: 'Heater Shield'
   itemIcon: {fileID: 21300000, guid: d50d9f3cb2fe1364f8b95bb0ad724483, type: 3}
-  itemDescription: 'An iron-faced shield used by armored knights. It can guard against blows or deflect a melee attack with a timed parry.'
+  itemDescription: 'A steel-faced shield shaped for reliable defense. Its design balances coverage and weight for use alongside a weapon.'
   itemID: 10010
   itemWeight: 3.5
   weaponAnimator: {fileID: 22100000, guid: 9be177efe1fcba84294f9aff999f6bfe, type: 2}
@@ -34,6 +34,11 @@ MonoBehaviour:
   holyDamage: 0
   lightningDamage: 0
   criticalDamage: 100
+  STH_Scaling: 1
+  DEX_Scaling: -1
+  INT_Scaling: -1
+  FTH_Scaling: -1
+  ARC_Scaling: -1
   poiseDamage: 5.5
   chargedHeavyPoiseDamage: 33
   twoHandedChargedHeavyPoiseDamage: 36.3
@@ -42,7 +47,7 @@ MonoBehaviour:
   fireDamageAbsorption: 43
   holyDamageAbsorption: 43
   lightningDamageAbsorption: 27
-  staminaAbsorption: 52
+  staminaAbsorption: 50
   light_Attack_01_Modifier: 1.1
   light_Attack_02_Modifier: 1.2
   heavy_Attack_01_Modifier: 1.4
@@ -73,3 +78,40 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 4d4ef7516a431934681038a3dc391e55, type: 3}
   blocks:
   - {fileID: 8300000, guid: 82ef6eaed5d940240a305b0266087f97, type: 3}
+  weaponUpgradeSettings:
+  - {fileID: 11400000, guid: bcf5de26fd13a584984840771c87c7cb, type: 2}
+  - {fileID: 11400000, guid: 06fc1c87cae5402ba25bb8ba3764c93c, type: 2}
+  - {fileID: 11400000, guid: 8a812eb319874abcae3b5e8686981c40, type: 2}
+  - {fileID: 11400000, guid: 0c7c2d266ce443d4b3cd1417fdd412dc, type: 2}
+  - {fileID: 11400000, guid: c5047eb23d1240468d019a0d4dfd0097, type: 2}
+  scalingLevelSettings:
+  - STH_Scaling: 1
+    DEX_Scaling: -1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 1
+    DEX_Scaling: -1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 1
+    DEX_Scaling: -1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 2
+    DEX_Scaling: -1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 2
+    DEX_Scaling: -1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
+  - STH_Scaling: 2
+    DEX_Scaling: -1
+    INT_Scaling: -1
+    FTH_Scaling: -1
+    ARC_Scaling: -1
