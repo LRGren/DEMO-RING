@@ -28,7 +28,13 @@ public class LocalCharacterDropItem : MonoBehaviour, IInteractable
 
         player.characterSoundFXManager.PlaySoundFX(player.characterSoundFXManager.pickUpItemSFX);
 
-        player.playerInventoryManager.AddItemToInventory(item, itemCount);
+        bool stackable = item is RangedProjectileItem ||
+            (item is QuickSlotItem quick && quick.isConsumable && !(quick is FlaskItem));
+        if (stackable || itemCount <= 1)
+            player.playerInventoryManager.AddItemToInventory(item, itemCount);
+        else
+            for (int i = 0; i < itemCount; i++)
+                player.playerInventoryManager.AddItemToInventory(item);
 
         WorldSaveGameManager.instance.SaveInventory();
 

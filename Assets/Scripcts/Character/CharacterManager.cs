@@ -23,6 +23,11 @@ public class CharacterManager : NetworkBehaviour
     [Header("Character Group")]
     public CharacterGroup characterGroup;
 
+    public bool CanTargetEnemy(CharacterManager target)
+    {
+        return target != null && WorldUtilityManager.instance.CanIDamageThisTarget(characterGroup, target.characterGroup);
+    }
+
     [Header("Flags")]
     public bool isPerformingAction = false;
 

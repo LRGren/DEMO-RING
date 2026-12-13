@@ -11,6 +11,21 @@ public class AICharacterInventoryManager : CharacterInventoryManager
     public int dropItemChance = 50;
     [SerializeField] private List<Item> lootItems = new List<Item>();
 
+    [System.Serializable]
+    public class LootEntry
+    {
+        public Item item;
+        [Range(0, 100)] public int chance = 50;
+        [Min(1)] public int quantity = 1;
+    }
+
+    private List<LootEntry> lootOverride;
+
+    public void SetLootOverride(List<LootEntry> entries)
+    {
+        lootOverride = entries;
+    }
+
     private GameObject droppedItem;
 
     protected override void Awake()
@@ -25,7 +40,7 @@ public class AICharacterInventoryManager : CharacterInventoryManager
         if (!aiCharacterManager.IsServer)
             return;
 
-        if (lootItems == null || lootItems.Count == 0)
+        if (lootOverride == null && (lootItems == null || lootItems.Count == 0))
             return;
 
         foreach (var player in NetworkManager.Singleton.ConnectedClientsList)
@@ -37,19 +52,19 @@ public class AICharacterInventoryManager : CharacterInventoryManager
             if (client == null)
                 continue;
 
-            int randomChance = Random.Range(0, 100);
-            if (randomChance > dropItemChance)
-                continue;
-
             if (Vector3.Distance(client.transform.position, transform.position) > 20f)
                 continue;
 
-            // If we reach here, it means there is a player within 20 units of the AI character.
-            // We can proceed to drop the item.
-            int droppedItemId = lootItems[Random.Range(0, lootItems.Count)].itemID;
-
-            Vector3 spawnPosition = transform.position + new Vector3(Random.Range(-1f, 1f), 0.1f, Random.Range(-1f, 1f)); // Randomize spawn position slightly
-            client.playerNetworkManager.SendPersonalDrop(droppedItemId, spawnPosition);
+            if (lootOverride != null)
+            {
+                foreach (var entry in lootOverride)
+                    if (entry != null && entry.item != null && Random.Range(0, 100) < entry.chance)
+                        SendDrop(client, entry.item, Mathf.Max(1, entry.quantity));
+            }
+            else if (Random.Range(0, 100) < dropItemChance)
+            {
+                SendDrop(client, lootItems[Random.Range(0, lootItems.Count)]);
+            }
 
             /*Item itemToDrop = lootItems[Random.Range(0, lootItems.Count)];
             droppedItem = Instantiate(WorldItemDatabase.instance.characterDropPickUpItemPrefab);
@@ -64,6 +79,15 @@ public class AICharacterInventoryManager : CharacterInventoryManager
             pickUpItemInteractable.droppingCreatureID.Reset(aiCharacterManager.NetworkObjectId);
             pickUpItemInteractable.GetComponent<NetworkObject>().Spawn();*/
         }
+    }
+
+    private void SendDrop(PlayerManager client, Item item, int quantity = 0)
+    {
+        if (item == null)
+            return;
+
+        Vector3 position = transform.position + new Vector3(Random.Range(-1f, 1f), 0.1f, Random.Range(-1f, 1f));
+        client.playerNetworkManager.SendPersonalDrop(item.itemID, position, quantity);
     }
 
     public void ClearDroppedItem()

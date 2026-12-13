@@ -11,6 +11,11 @@ public class AICharacterSpawner : MonoBehaviour
     [SerializeField] private GameObject aiCharacterPrefab;
     [SerializeField] private GameObject spawnedAICharacter;
 
+    [Header("Regular Enemy Loot")]
+    [SerializeField] private bool overrideLoot;
+    [Tooltip("Each entry rolls independently per nearby player. An empty override disables drops.")]
+    [SerializeField] private List<AICharacterInventoryManager.LootEntry> loot = new List<AICharacterInventoryManager.LootEntry>();
+
     void Start()
     {
         WorldAIManager.instance.SpawnCharacter(this);
@@ -23,8 +28,12 @@ public class AICharacterSpawner : MonoBehaviour
         {
             spawnedAICharacter = Instantiate(aiCharacterPrefab, transform.position, transform.rotation);
 
-            spawnedAICharacter.GetComponent<NetworkObject>().Spawn();
             aiCharacrer = spawnedAICharacter.GetComponent<AICharacterManager>();
+            if (overrideLoot && !(aiCharacrer is AIBossCharacterManager) &&
+                spawnedAICharacter.TryGetComponent(out AICharacterInventoryManager inventory))
+                inventory.SetLootOverride(loot);
+
+            spawnedAICharacter.GetComponent<NetworkObject>().Spawn();
         }
     }
 

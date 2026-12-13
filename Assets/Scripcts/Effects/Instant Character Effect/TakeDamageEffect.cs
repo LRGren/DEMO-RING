@@ -71,7 +71,7 @@ public class TakeDamageEffect : InstantCharacterEffect
         //如果是 AI 将敌人设置为发动攻击的人
         if (character is AICharacterManager aiCharacter)
         {
-            if (characterCausingDamage != null)
+            if (aiCharacter.CanTargetEnemy(characterCausingDamage))
             {
                 aiCharacter.aiCharacterCombatManager.currentTarget = characterCausingDamage;
             }

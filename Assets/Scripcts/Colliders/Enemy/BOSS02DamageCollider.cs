@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class BOSS02DamageCollider : DamageCollider
 {
-    [SerializeField] private AIBossCharacterManager bossCharacter;
+    [SerializeField] private AICharacterManager bossCharacter;
 
     protected override void Awake()
     {
         base.Awake();
         damageCollider = GetComponent<Collider>();
-        bossCharacter = GetComponentInParent<AIBossCharacterManager>();
+        bossCharacter = GetComponentInParent<AICharacterManager>();
     }
 
     protected override void CalculateDirectionToAttacker(CharacterManager damageTarget)

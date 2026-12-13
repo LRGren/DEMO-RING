@@ -865,7 +865,7 @@ public class PlayerNetworkManager : CharacterNetworkManager
         player.playerCombatManager.currentChannelingSpellManager.channelingSpell.DestoryBeamVisual(player);
     }
 
-    public void SendPersonalDrop(int itemId, Vector3 spwanPosition)
+    public void SendPersonalDrop(int itemId, Vector3 spwanPosition, int quantity = 0)
     {
         if (!IsServer || !IsSpawned)
             return;
@@ -873,13 +873,14 @@ public class PlayerNetworkManager : CharacterNetworkManager
         NotifyPersonalDropRpc(
             itemId,
             spwanPosition,
+            quantity,
             RpcTarget.Single(OwnerClientId, RpcTargetUse.Temp));
     }
 
 
     // 个人掉落
     [Rpc(SendTo.SpecifiedInParams, InvokePermission = RpcInvokePermission.Server)]
-    private void NotifyPersonalDropRpc(int itemId, Vector3 spawnPosition, RpcParams rpcParams = default)
+    private void NotifyPersonalDropRpc(int itemId, Vector3 spawnPosition, int quantity, RpcParams rpcParams = default)
     {
         // Debug.Log($"我收到了个人掉落，物品 ID：{itemId}");
         var item = WorldItemDatabase.instance.GetItemByID(itemId);
@@ -893,13 +894,14 @@ public class PlayerNetworkManager : CharacterNetworkManager
 
         LocalCharacterDropItem localCharacterDropItem = droppedItem.GetComponent<LocalCharacterDropItem>();
         localCharacterDropItem.item = item;
-        localCharacterDropItem.itemCount = 0;
+        // Zero preserves the original prefab drop rules.
+        localCharacterDropItem.itemCount = quantity;
 
-        if (item is QuickSlotItem quickSlotItem && quickSlotItem.isConsumable)
+        if (quantity <= 0 && item is QuickSlotItem quickSlotItem && quickSlotItem.isConsumable)
         {
             localCharacterDropItem.itemCount = Random.Range(5, 10);
         }
-        else if (item is RangedProjectileItem)
+        else if (quantity <= 0 && item is RangedProjectileItem)
         {
             localCharacterDropItem.itemCount = Random.Range(10, 20);
         }

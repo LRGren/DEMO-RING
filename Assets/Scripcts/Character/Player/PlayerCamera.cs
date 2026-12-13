@@ -224,6 +224,7 @@ public class PlayerCamera : MonoBehaviour
 
     public void HandleLocatingLockOnTargets()
     {
+        ClearLockOnTargets();
         float shortestDistance = Mathf.Infinity;                //锁定目标的最短距离
         float shortestDistanceOfRightTarget = Mathf.Infinity;   //用于确定某一轴【当前目标右侧】的最短距离
         float shortestDistanceOfLeftTarget = -Mathf.Infinity;   //用于确定某一轴【当前目标左侧】的最短距离
@@ -235,7 +236,7 @@ public class PlayerCamera : MonoBehaviour
         {
             CharacterManager lockOnTarget = colliders[i].GetComponent<CharacterManager>();
 
-            if (lockOnTarget != null)
+            if (player.CanTargetEnemy(lockOnTarget))
             {
                 Vector3 lockTargetDirection = lockOnTarget.transform.position - player.transform.position;
                 float distanceFromTarget = Vector3.Distance(player.transform.position, lockOnTarget.transform.position);
@@ -370,7 +371,7 @@ public class PlayerCamera : MonoBehaviour
 
         if (nearestLockOnTarget != null)
         {
-            player.playerCombatManager.currentTarget = nearestLockOnTarget;
+            player.playerCombatManager.SetTarget(nearestLockOnTarget);
             player.playerNetworkManager.isLockOn.Value = true;
         }
 

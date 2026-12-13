@@ -7,6 +7,7 @@ public class SiteOfGraceInteractable : Interactable
 {
     [Header("Site Of Grace Info")]
     public int siteOfGraceID;
+    private readonly NetworkVariable<int> networkGraceID = new(-1);
     public NetworkVariable<bool> isActivated = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
     [Header("Particle Effects")]
@@ -52,10 +53,16 @@ public class SiteOfGraceInteractable : Interactable
     {
         base.OnNetworkSpawn();
 
-        if (!IsOwner)
+        if (IsServer)
+            networkGraceID.Value = siteOfGraceID;
+        else
         {
+            siteOfGraceID = networkGraceID.Value;
             OnIsActivatedChanged(false, isActivated.Value);
         }
+
+        if (siteOfGraceID is >= 2 and <= 4)
+            hostOnlyInteractable = true;
 
         isActivated.OnValueChanged += OnIsActivatedChanged;
         WorldObjectManager.instance.AddSiteOfGraceToList(this);
@@ -91,6 +98,9 @@ public class SiteOfGraceInteractable : Interactable
             WorldSaveGameManager.instance.currentCharacterData.siteOfGraceActivated.Remove(siteOfGraceID);
 
         WorldSaveGameManager.instance.currentCharacterData.siteOfGraceActivated.Add(siteOfGraceID, true);
+
+        if (IsServer)
+            WorldSaveGameManager.instance.SaveHostGame();
 
         //Player An Animation
         player.playerAnimatorManager.PlayerTargetActionAnimation("Activate_Site_Of_Grace_01", true);
@@ -133,6 +143,13 @@ public class SiteOfGraceInteractable : Interactable
         loadingScreen.ActivateLoadingScreen();
 
         // TODO: 当这个站点被激活时，重置所有怪物和敌人，但是如果当人物太多的时候，可能会导致性能问题，所以需要优化
+        if (IsServer)
+        {
+            foreach (var boss in WorldAIManager.instance.spawnedInBossCharacters)
+                if (boss && boss.IsSpawned && boss.hasBeenDefeated.Value)
+                    boss.aiCharacterNetworkManager.isActive.Value = false;
+        }
+
         WorldAIManager.instance.ResetAllCharacters();
 
         PlayerUIManager.instance.playerUIHudManager.RefreshHUDFromPlayer(player);

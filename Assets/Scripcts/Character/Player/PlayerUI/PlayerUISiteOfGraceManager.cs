@@ -59,10 +59,11 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
             return;
 
         playerUISpellManager = GetComponent<PlayerUISpellManager>();
-        Button[] buttons = teleportButtonParent.GetComponentsInChildren<Button>();
+        Button[] buttons = teleportButtonParent.GetComponentsInChildren<Button>(true);
         foreach (var button in buttons)
         {
-            teleportButtons.Add(button.gameObject);
+            if (button != teleportReturnButton)
+                teleportButtons.Add(button.gameObject);
         }
     }
 
@@ -161,30 +162,24 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
         mainMenu.SetActive(false);
 
         PlayerUIManager.instance.menuWindowIsOpen = false;
+        playerUIHudManager.ToggleHUD(true);
     }
 
     private void ToggleTeleportMenuButtons()
     {
-        foreach (var siteOfGrace in WorldObjectManager.instance.siteOfGraces)
-        {
-            if (WorldSaveGameManager.instance.currentCharacterData.siteOfGraceActivated.ContainsKey(siteOfGrace.siteOfGraceID)
-             && WorldSaveGameManager.instance.currentCharacterData.siteOfGraceActivated[siteOfGrace.siteOfGraceID])
-            {
-                // Enable the button for this Site of Grace
-                // Assuming you have a method to enable buttons based on Site of Grace ID
-                teleportButtons[siteOfGrace.siteOfGraceID].SetActive(WorldSaveGameManager.instance.currentCharacterData.siteOfGraceActivated[siteOfGrace.siteOfGraceID]);
-            }
-            else
-            {
-                // Disable the button for this Site of Grace
-                teleportButtons[siteOfGrace.siteOfGraceID].SetActive(false);
-            }
-        }
+        foreach (var button in teleportButtons)
+            button.SetActive(false);
 
-        if (currentSiteOfGraceID >= 0 && currentSiteOfGraceID < teleportButtons.Count)
+        var activated = WorldSaveGameManager.instance.currentCharacterData.siteOfGraceActivated;
+        foreach (var site in WorldObjectManager.instance.siteOfGraces)
         {
-            // Disable the button for the current Site of Grace
-            teleportButtons[currentSiteOfGraceID].SetActive(false);
+            if (!site)
+                continue;
+
+            int id = site.siteOfGraceID;
+            if (id >= 0 && id < teleportButtons.Count && id != currentSiteOfGraceID &&
+                activated.TryGetValue(id, out bool unlocked) && unlocked && site.isActivated.Value)
+                teleportButtons[id].SetActive(true);
         }
     }
 

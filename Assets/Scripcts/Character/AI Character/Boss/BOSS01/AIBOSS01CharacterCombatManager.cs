@@ -83,7 +83,7 @@ public class AIBOSS01CharacterCombatManager : AIBossCharacterCombatManager
         {
             CharacterManager character = coll.GetComponentInParent<CharacterManager>();
 
-            if (character != null)
+            if (characterManager.CanTargetEnemy(character))
             {
                 if (characterDamaged.Contains(character))
                     continue;

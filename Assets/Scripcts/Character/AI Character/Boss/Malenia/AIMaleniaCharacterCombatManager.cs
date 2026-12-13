@@ -119,7 +119,7 @@ public class AIMaleniaCharacterCombatManager : AIBossCharacterCombatManager
         foreach (var collider in colliders)
         {
             var player = collider.GetComponentInParent<PlayerManager>();
-            if (!IsLiveTarget(player) || player.playerNetworkManager.isInvulnerable.Value ||
+            if (!IsLiveTarget(player) || !malenia.CanTargetEnemy(player) || player.playerNetworkManager.isInvulnerable.Value ||
                 player.playerNetworkManager.isBeingRiposted.Value)
                 continue;
 

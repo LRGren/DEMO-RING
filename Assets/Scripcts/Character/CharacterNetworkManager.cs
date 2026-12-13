@@ -102,10 +102,10 @@ public class CharacterNetworkManager : NetworkBehaviour
         if (IsOwner)
             return;
 
-        character.characterCombatManager.currentTarget =
-            NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(newID, out var target)
-                ? target.GetComponent<CharacterManager>()
-                : null;
+        var candidate = NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(newID, out var target)
+            ? target.GetComponent<CharacterManager>()
+            : null;
+        character.characterCombatManager.currentTarget = character.CanTargetEnemy(candidate) ? candidate : null;
     }
 
     public void OnIsLockOnChanged(bool old, bool isLockedOn)
@@ -276,6 +276,15 @@ public class CharacterNetworkManager : NetworkBehaviour
     #endregion
 
     #region Damage
+    private bool CanApplyHit(ulong targetId, ulong attackerId)
+    {
+        var objects = NetworkManager.SpawnManager.SpawnedObjects;
+        return objects.TryGetValue(targetId, out var target)
+            && objects.TryGetValue(attackerId, out var attacker)
+            && attacker.TryGetComponent(out CharacterManager source)
+            && source.CanTargetEnemy(target.GetComponent<CharacterManager>());
+    }
+
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     public void NotifyTheServerOfCharacterDamageServerRpc(
         ulong damageCharacterID, ulong charcterCausingDamageID,
@@ -292,7 +301,7 @@ public class CharacterNetworkManager : NetworkBehaviour
         int weaponClass = -1,
         int impactOverride = -1)
     {
-        if (IsServer)
+        if (IsServer && CanApplyHit(damageCharacterID, charcterCausingDamageID))
         {
             NotifyTheServerOfCharacterDamageClientRpc(damageCharacterID, charcterCausingDamageID, physicalDamage, magicalDamage, fireDamage, holyDamage, lightningDamage, angleHitFrom, poiseDamage, contactPointX, contactPointY, contactPointZ, weaponClass, impactOverride);
         }
@@ -379,7 +388,7 @@ public class CharacterNetworkManager : NetworkBehaviour
         if (!NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(attackerID, out NetworkObject attackerObject)
             || attackerObject.OwnerClientId != rpcParams.Receive.SenderClientId
             || attackerObject == NetworkObject
-            || attackerObject.GetComponent<CharacterManager>() == null)
+            || !character.CanTargetEnemy(attackerObject.GetComponent<CharacterManager>()))
             return;
 
         NotifyTheClientsOfBlockedDamageClientRpc(attackerID,
@@ -424,7 +433,7 @@ public class CharacterNetworkManager : NetworkBehaviour
         float lightningDamage,
         float poiseDamage)
     {
-        if (IsServer)
+        if (IsServer && CanApplyHit(damageCharacterID, charcterCausingDamageID))
         {
             NotifyTheServerOfRiposteClientRpc(damageCharacterID, charcterCausingDamageID, criticalDamageAnimation, weaponID, physicalDamage, magicalDamage, fireDamage, holyDamage, lightningDamage, poiseDamage);
         }
@@ -501,7 +510,7 @@ public class CharacterNetworkManager : NetworkBehaviour
         float lightningDamage,
         float poiseDamage)
     {
-        if (IsServer)
+        if (IsServer && CanApplyHit(damageCharacterID, charcterCausingDamageID))
         {
             NotifyTheServerOfBackstabClientRpc(damageCharacterID, charcterCausingDamageID, criticalDamageAnimation, weaponID, physicalDamage, magicalDamage, fireDamage, holyDamage, lightningDamage, poiseDamage);
 

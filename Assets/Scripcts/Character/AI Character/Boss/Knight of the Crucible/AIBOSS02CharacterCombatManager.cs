@@ -4,7 +4,13 @@ using UnityEngine;
 
 public class AIBOSS02CharacterCombatManager : AIBossCharacterCombatManager
 {
-    AIBOSS02CharacterManager aiBOSS02CharacterManager;
+    private AIBOSS02SoundFXManager soundFX;
+    [SerializeField] private bool resistHitReactions;
+
+    public override bool CanPlayInterruptAnimation()
+    {
+        return !resistHitReactions && base.CanPlayInterruptAnimation();
+    }
 
     [Header("BOSS02 Damage Colliders")]
     [SerializeField] private BOSS02DamageCollider swordDamageCollider;
@@ -28,12 +34,12 @@ public class AIBOSS02CharacterCombatManager : AIBossCharacterCombatManager
     {
         base.Awake();
 
-        aiBOSS02CharacterManager = GetComponent<AIBOSS02CharacterManager>();
+        soundFX = GetComponent<AIBOSS02SoundFXManager>();
     }
 
     public void SetAttack01Damage()
     {
-        aiBOSS02CharacterManager.aiBOSS02SoundFXManager.PlayAttackGruntSFX();
+        soundFX.PlayAttackGruntSFX();
         swordDamageCollider.physicalDamage = baseDamage * attack01Modifier;
         swordDamageCollider.poiseDamage = basePoiseDamage * attack01Modifier;
 
@@ -43,7 +49,7 @@ public class AIBOSS02CharacterCombatManager : AIBossCharacterCombatManager
 
     public void SetAttack02Damage()
     {
-        aiBOSS02CharacterManager.aiBOSS02SoundFXManager.PlayAttackGruntSFX();
+        soundFX.PlayAttackGruntSFX();
         swordDamageCollider.physicalDamage = baseDamage * attack02Modifier;
         swordDamageCollider.poiseDamage = basePoiseDamage * attack02Modifier;
 
@@ -53,7 +59,7 @@ public class AIBOSS02CharacterCombatManager : AIBossCharacterCombatManager
 
     public void SetAttack03Damage()
     {
-        aiBOSS02CharacterManager.aiBOSS02SoundFXManager.PlayAttackGruntSFX();
+        soundFX.PlayAttackGruntSFX();
         swordDamageCollider.physicalDamage = baseDamage * attack03Modifier;
         swordDamageCollider.poiseDamage = basePoiseDamage * attack03Modifier;
 
@@ -65,7 +71,7 @@ public class AIBOSS02CharacterCombatManager : AIBossCharacterCombatManager
     {
         swordDamageCollider.EnableDamageCollider();
 
-        aiBOSS02CharacterManager.aiBOSS02SoundFXManager.PlaySoundFX(WorldSoundFXManager.instance.ChooseRandomSFXFromArray(aiBOSS02CharacterManager.aiBOSS02SoundFXManager.wooshes));
+        soundFX.PlaySoundFX(WorldSoundFXManager.instance.ChooseRandomSFXFromArray(soundFX.wooshes));
     }
 
     public void DisableSwordDamageCollider()
@@ -107,7 +113,7 @@ public class AIBOSS02CharacterCombatManager : AIBossCharacterCombatManager
         {
             CharacterManager character = coll.GetComponentInParent<CharacterManager>();
 
-            if (character != null)
+            if (characterManager.CanTargetEnemy(character))
             {
                 if (characterDamaged.Contains(character))
                     continue;
@@ -125,7 +131,7 @@ public class AIBOSS02CharacterCombatManager : AIBossCharacterCombatManager
 
         if (stumpAttackEffect != null)
         {
-            aiBOSS02CharacterManager.aiBOSS02SoundFXManager.PlaySoundFX(aiBOSS02CharacterManager.aiBOSS02SoundFXManager.stumpAttackSFX);
+            soundFX.PlaySoundFX(soundFX.stumpAttackSFX);
             Instantiate(stumpAttackEffect, stumpAttackPoint.position, Quaternion.Euler(-90f, 0f, 0f));
         }
     }

@@ -40,6 +40,10 @@ public class DamageCollider : MonoBehaviour
 
         if (damageTarget != null)
         {
+            CharacterManager attacker = GetAttackingCharacter();
+            if (attacker != null && !attacker.CanTargetEnemy(damageTarget))
+                return;
+
             contactPoint = other.GetComponent<Collider>().ClosestPointOnBounds(transform.position);
 
             //友军

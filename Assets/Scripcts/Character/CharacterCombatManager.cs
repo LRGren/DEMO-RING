@@ -52,6 +52,9 @@ public class CharacterCombatManager : NetworkBehaviour
         {
             if (newTarget != null)
             {
+                if (!characterManager.CanTargetEnemy(newTarget))
+                    return;
+
                 currentTarget = newTarget;
 
                 //通知NETWORK，让其他玩家知道这个角色锁定了一个目标

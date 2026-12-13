@@ -9633,6 +9633,9 @@ MonoBehaviour:
   pursueTarget: {fileID: 11400000, guid: a606fa0846a483d498a6d07a9cfb1bb8, type: 2}
   combatStance: {fileID: 11400000, guid: 1b7532807a294af4bbd1a1d1fdaf5453, type: 2}
   attack: {fileID: 11400000, guid: e7411df54f0034f47afafb7629dbb28d, type: 2}
+  gracePrefab: {fileID: 3663583823293427625, guid: 3c03e4cdf2606b94491d8236c985dcfb, type: 3}
+  graceID: 3
+  graceOffset: {x: 0, y: 0, z: 0}
   bossID: Boss_002
   bossIntroMusic: {fileID: 8300000, guid: 3ad8df087fc8b8d4d87460c304619e62, type: 3}
   bossLoopMusic: {fileID: 8300000, guid: 67033a6ace935ee4e8d913fdf9711235, type: 3}

@@ -10,6 +10,12 @@ public class AIBossCharacterManager : AICharacterManager
     public string bossID = "Boss_001";
 
 
+    [Header("Boss Site Of Grace")]
+    [SerializeField] private SiteOfGraceInteractable gracePrefab;
+    [SerializeField] private int graceID = -1;
+    [SerializeField] private Vector3 graceOffset;
+    private Vector3 gracePosition;
+
     [Header("Boss Music")]
     [SerializeField] private AudioClip bossIntroMusic;
     [SerializeField] private AudioClip bossLoopMusic;
@@ -55,17 +61,18 @@ public class AIBossCharacterManager : AICharacterManager
 
         if (IsServer)
         {
-            //检查是否有这个ID
-            if (!WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.ContainsKey(bossID))
+            var data = WorldSaveGameManager.instance.currentCharacterData;
+            hasBeenDefeated.Value = data.bossesDefeated.TryGetValue(bossID, out bool defeated) && defeated;
+            hasBeenAwakened.Value = data.bossesAwakened.TryGetValue(bossID, out bool awakened) && awakened;
+
+            data.bossesAwakened[bossID] = hasBeenAwakened.Value;
+            data.bossesDefeated[bossID] = hasBeenDefeated.Value;
+            gracePosition = transform.TransformPoint(graceOffset);
+            if (hasBeenDefeated.Value)
             {
-                //如果没有这个ID，就分配一个新的ID
-                WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.Add(bossID, false);
-                WorldSaveGameManager.instance.currentCharacterData.bossesDefeated.Add(bossID, false);
-            }
-            else
-            {
-                hasBeenDefeated.Value = WorldSaveGameManager.instance.currentCharacterData.bossesDefeated[bossID];
-                hasBeenAwakened.Value = WorldSaveGameManager.instance.currentCharacterData.bossesAwakened[bossID];
+                SpawnBossGrace();
+                aiCharacterNetworkManager.isActive.Value = false;
+                return;
             }
 
             StartCoroutine(ApplyFogWallState());
@@ -178,7 +185,11 @@ public class AIBossCharacterManager : AICharacterManager
 
             currentState = bossSleepState;
 
-            WorldSaveGameManager.instance.SaveHostGame();
+            var save = WorldSaveGameManager.instance;
+            save.currentCharacterData.bossesDefeated[bossID] = true;
+            save.currentCharacterData.bossesAwakened[bossID] = true;
+            SpawnBossGrace();
+            save.SaveHostGame();
         }
 
         yield return new WaitForSeconds(5);
@@ -186,6 +197,19 @@ public class AIBossCharacterManager : AICharacterManager
         //虚化
 
         //消失
+    }
+
+    private void SpawnBossGrace()
+    {
+        if (!IsServer || !gracePrefab || graceID < 0)
+            return;
+
+        if (WorldObjectManager.instance.siteOfGraces.Exists(site => site && site.siteOfGraceID == graceID))
+            return;
+
+        var grace = Instantiate(gracePrefab, gracePosition, Quaternion.identity);
+        grace.siteOfGraceID = graceID;
+        grace.GetComponent<NetworkObject>().Spawn(destroyWithScene: true);
     }
 
     public void AwakenBoss()

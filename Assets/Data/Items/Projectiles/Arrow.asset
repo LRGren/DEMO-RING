@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Arrow
   itemIcon: {fileID: 21300000, guid: 5cfa6fd987bbddc44a511bdecccf1b18, type: 3}
-  itemDescription: 'A wooden shaft with an iron point. Standard ammunition for bows.'
+  itemDescription: A wooden shaft with an iron point. Standard ammunition for bows.
   itemID: 80000
   projectileClass: 0
   forwardVelocity: 2200
   upwardVelocity: 0
   ammoMass: 1
   maxAmmoAmount: 999
-  currentAmmoAmount: 999
+  currentAmmoAmount: 10
   physicalDamage: 45
   magicalDamage: 0
   fireDamage: 0
