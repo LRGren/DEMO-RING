@@ -1490,7 +1490,7 @@ MonoBehaviour:
   defaultTimeUntilStanceRegenerationBegins: 15
   rightHandUndeadDamageCollider: {fileID: 6356024641420292441}
   leftHandUndeadDamageCollider: {fileID: 3005679609566684791}
-  baseDamage: 32
+  baseDamage: 80
   basePoiseDamage: 12
   attack01Modifier: 1.4
   attack02Modifier: 1

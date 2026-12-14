@@ -9519,12 +9519,12 @@ MonoBehaviour:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 480
+    m_InternalValue: 1200
   maxHealth:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 480
+    m_InternalValue: 1200
   currentFocusPoints:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -9581,16 +9581,18 @@ MonoBehaviour:
   shieldDamageCollider: {fileID: 5378895709390047613}
   wholeBodyDamageCollider: {fileID: 3367519543240048983}
   stumpAttackPoint: {fileID: 8995877075153966855}
-  stumpAttackRadius: 2
+  stumpAttackRadius: 3.4
   stumpAttackEffect: {fileID: 3432958286849152088, guid: 81a4c697f03d1c9419935dcf0260ec2b,
     type: 3}
   resistHitReactions: 1
-  baseDamage: 40
+  useFixedImpact: 1
+  baseDamage: 125
   basePoiseDamage: 20
   attack01Modifier: 1
-  attack02Modifier: 1.35
+  attack02Modifier: 1.4
   attack03Modifier: 1.65
-  stumpAttackDamage: 55
+  stumpAttackDamage: 187.5
+  stumpAttackPoiseDamage: 75
 --- !u!114 &4901979404351098482
 MonoBehaviour:
   m_ObjectHideFlags: 0

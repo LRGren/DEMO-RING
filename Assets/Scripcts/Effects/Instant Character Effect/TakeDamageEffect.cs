@@ -174,7 +174,8 @@ public class TakeDamageEffect : InstantCharacterEffect
             return;
 
         bool playerHitByBossWithFixedImpact = character is PlayerManager &&
-            characterCausingDamage is AIMaleniaCharacterManager or AIBOSS01CharacterManager;
+            (characterCausingDamage is AIMaleniaCharacterManager or AIBOSS01CharacterManager ||
+             characterCausingDamage?.characterCombatManager is AIBOSS02CharacterCombatManager { UseFixedImpact: true });
         if (poiseIsBroken || maleniaIsAttacking || playerHitByBossWithFixedImpact)
         {
             if (!maleniaIsAttacking &&

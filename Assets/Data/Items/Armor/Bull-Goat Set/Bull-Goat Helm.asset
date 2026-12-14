@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e6d0cde99c1d25428ff836a096dcdf8, type: 3}
+  m_Name: Bull-Goat Helm
+  m_EditorClassIdentifier: 
+  itemName: Bull-Goat Helm
+  itemIcon: {fileID: 21300000, guid: d8b29f58791844f4a80e393f65fdb720, type: 3}
+  itemDescription: A heavy closed helm crowned with a steel crest. The narrow visor leaves little exposed to a frontal blow.
+  itemID: 20005
+  itemWeight: 11.3
+  physicalDamageAbsorption: 7.5
+  magicDamageAbsorption: 4.7
+  fireDamageAbsorption: 4.8
+  lightningDamageAbsorption: 5.3
+  holyDamageAbsorption: 4.6
+  immunity: 31
+  robustness: 35
+  focus: 20
+  vitality: 23
+  poise: 15
+  equipmentModels:
+  - {fileID: 11400000, guid: e97a5bdffe8843e58802e3110e589301, type: 2}
+  - {fileID: 11400000, guid: c28ac5328f214753a4e639679fde979c, type: 2}
+  headEquipmentType: 0

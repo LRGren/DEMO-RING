@@ -3666,7 +3666,7 @@ MonoBehaviour:
   canCombo: 0
   attackInterrupted: 0
   canInterruptAttack: 0
-  baseDamage: 40
+  baseDamage: 100
   basePoiseDamage: 20
   katanaAttackModifier: 1
   rapidSlashAttackModifier: 0.6
@@ -3739,7 +3739,7 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
-  sleepAnimation: Idle
+  sleepAnimation: Sleep_01
   awakenAnimation: Awaken_01
   phaseShiftHealthThresholdPercent: 0
   phaseChangeAnimation: 

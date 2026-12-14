@@ -9584,12 +9584,13 @@ MonoBehaviour:
   stumpAttackRadius: 2
   stumpAttackEffect: {fileID: 3432958286849152088, guid: 81a4c697f03d1c9419935dcf0260ec2b,
     type: 3}
-  baseDamage: 80
+  baseDamage: 200
   basePoiseDamage: 40
   attack01Modifier: 1
   attack02Modifier: 1.35
   attack03Modifier: 1.65
-  stumpAttackDamage: 110
+  stumpAttackDamage: 275
+  stumpAttackPoiseDamage: 110
 --- !u!114 &4901979404351098482
 MonoBehaviour:
   m_ObjectHideFlags: 0

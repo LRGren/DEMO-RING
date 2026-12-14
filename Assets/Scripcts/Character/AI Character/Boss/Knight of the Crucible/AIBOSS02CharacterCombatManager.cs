@@ -6,6 +6,8 @@ public class AIBOSS02CharacterCombatManager : AIBossCharacterCombatManager
 {
     private AIBOSS02SoundFXManager soundFX;
     [SerializeField] private bool resistHitReactions;
+    [SerializeField] private bool useFixedImpact;
+    public bool UseFixedImpact => useFixedImpact;
 
     public override bool CanPlayInterruptAnimation()
     {
@@ -29,12 +31,19 @@ public class AIBOSS02CharacterCombatManager : AIBossCharacterCombatManager
     [SerializeField] private float attack02Modifier = 1.4f;
     [SerializeField] private float attack03Modifier = 2.5f;
     [SerializeField] private float stumpAttackDamage = 60f;
+    [SerializeField] private float stumpAttackPoiseDamage = 60f;
 
     override protected void Awake()
     {
         base.Awake();
 
         soundFX = GetComponent<AIBOSS02SoundFXManager>();
+        if (useFixedImpact)
+        {
+            swordDamageCollider.ImpactOverride = (int)ImpactType.LongStagger;
+            shieldDamageCollider.ImpactOverride = (int)ImpactType.Knockdown;
+            wholeBodyDamageCollider.ImpactOverride = (int)ImpactType.Knockdown;
+        }
     }
 
     public void SetAttack01Damage()
@@ -55,6 +64,12 @@ public class AIBOSS02CharacterCombatManager : AIBossCharacterCombatManager
 
         shieldDamageCollider.physicalDamage = baseDamage * attack02Modifier;
         shieldDamageCollider.poiseDamage = basePoiseDamage * attack02Modifier;
+
+        // The body and shield overlap during one charge. Reset hits once per attack.
+        wholeBodyDamageCollider.physicalDamage = shieldDamageCollider.physicalDamage;
+        wholeBodyDamageCollider.poiseDamage = shieldDamageCollider.poiseDamage;
+        shieldDamageCollider.characterDamaged.Clear();
+        wholeBodyDamageCollider.characterDamaged = shieldDamageCollider.characterDamaged;
     }
 
     public void SetAttack03Damage()
@@ -81,22 +96,22 @@ public class AIBOSS02CharacterCombatManager : AIBossCharacterCombatManager
 
     public void EnableShieldDamageCollider()
     {
-        shieldDamageCollider.EnableDamageCollider();
+        shieldDamageCollider.damageCollider.enabled = true;
     }
 
     public void DisableShieldDamageCollider()
     {
-        shieldDamageCollider.DisableDamageCollider();
+        shieldDamageCollider.damageCollider.enabled = false;
     }
 
     public void EnableWholeBodyDamageCollider()
     {
-        wholeBodyDamageCollider.EnableDamageCollider();
+        wholeBodyDamageCollider.damageCollider.enabled = true;
     }
 
     public void DisableWholeBodyDamageCollider()
     {
-        wholeBodyDamageCollider.DisableDamageCollider();
+        wholeBodyDamageCollider.damageCollider.enabled = false;
     }
 
     public void ActivateBOSS02StumpAttack()
@@ -123,7 +138,12 @@ public class AIBOSS02CharacterCombatManager : AIBossCharacterCombatManager
 
                 TakeDamageEffect damageEffect = Instantiate(WorldCharacterEffectsManager.instance.takeDamageEffect);
                 damageEffect.physicalDamage = stumpAttackDamage;
-                damageEffect.poiseDamage = stumpAttackDamage;
+                damageEffect.poiseDamage = stumpAttackPoiseDamage;
+                if (useFixedImpact)
+                {
+                    damageEffect.characterCausingDamage = characterManager;
+                    damageEffect.impactType = (int)ImpactType.Knockdown;
+                }
 
                 character.characterEffectsManager.ProcessInstantEffect(damageEffect);
             }
@@ -174,6 +194,7 @@ public class AIBOSS02CharacterCombatManager : AIBossCharacterCombatManager
         DisableSwordDamageCollider();
         DisableShieldDamageCollider();
         DisableWholeBodyDamageCollider();
+        shieldDamageCollider.characterDamaged.Clear();
     }
 
 }

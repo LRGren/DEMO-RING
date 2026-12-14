@@ -112,6 +112,9 @@ public class CharacterSaveData
     [Header("Appearance")]
     public AppearanceSaveData appearanceSaveData;
 
+    [Header("Doors")]
+    public SerializableDictionary<int, bool> doorsOpened;
+
     public CharacterSaveData()
     {
         siteOfGraceActivated = new SerializableDictionary<int, bool>();
@@ -128,6 +131,8 @@ public class CharacterSaveData
         rangedProjectileInInventory = new List<SerializableRangedProjectile>();
         equipmentInInventory = new List<int>();
         spellInInventory = new List<int>();
+
+        doorsOpened = new SerializableDictionary<int, bool>();
     }
 
 

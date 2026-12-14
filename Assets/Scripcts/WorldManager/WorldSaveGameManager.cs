@@ -313,6 +313,28 @@ public class WorldSaveGameManager : MonoBehaviour
         saveFileDataWriter.CreateNewCharacterSaveFile(currentCharacterData);
     }
 
+    public void SaveDoorOpened(int doorId, bool isOpened)
+    {
+        // 1. 判断是否为服务器
+        if (!NetworkManager.Singleton.IsServer)
+            return;
+
+        // 2. 更新 currentCharacterData.doorsOpened
+        currentCharacterData.doorsOpened[doorId] = isOpened;
+
+        // 3. 创建 SaveFileDataWriter
+        saveFileDataWriter = new SaveFileDataWriter();
+
+        // 4. 设置存档路径和文件名
+        saveFileDataWriter.saveDataDirectoryPath = Application.persistentDataPath;
+        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(currentCharacterSlotBeingUsed);
+        saveFileDataWriter.saveFileName = saveFileName;
+
+
+        // 5. 写入存档
+        saveFileDataWriter.CreateNewCharacterSaveFile(currentCharacterData);
+    }
+
     public void DeleteGame(CharacterSlot characterSlot)
     {
         saveFileDataWriter = new SaveFileDataWriter();

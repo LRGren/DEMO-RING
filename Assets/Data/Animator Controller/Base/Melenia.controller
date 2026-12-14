@@ -1666,7 +1666,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Awaken_01
-  m_Speed: 1
+  m_Speed: 0.5
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 6438137658384968728}
@@ -1679,7 +1679,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 6979063897140405335, guid: 245ccfa711a4faa4b8e8377bd7a41fc3,
+  m_Motion: {fileID: -3250332911158739521, guid: c5859af06a950214d9f2bfab3ef75094,
     type: 3}
   m_Tag: 
   m_SpeedParameter: 
@@ -3434,9 +3434,9 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0.1
+  m_TransitionDuration: 0.25
   m_TransitionOffset: 0
-  m_ExitTime: 0.93
+  m_ExitTime: 0.925
   m_HasExitTime: 1
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
@@ -3462,7 +3462,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 5595480701460671510, guid: dc0fc3a7f7b2cb64abbf1f8e11769bd0,
+  m_Motion: {fileID: -7827417325818891787, guid: e582426f7eda2144b80489adc3bb3c27,
     type: 3}
   m_Tag: 
   m_SpeedParameter: 

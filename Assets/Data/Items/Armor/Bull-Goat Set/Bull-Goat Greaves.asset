@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce00bb60fd1689a4c926891f5ed4c7f5, type: 3}
+  m_Name: Bull-Goat Greaves
+  m_EditorClassIdentifier: 
+  itemName: Bull-Goat Greaves
+  itemIcon: {fileID: 21300000, guid: 29109f43b9ce4645991bfa810594cbf5, type: 3}
+  itemDescription: Overlapping plates guard the knees and shins. A stout belt carries provisions for long marches.
+  itemID: 50004
+  itemWeight: 16.4
+  physicalDamageAbsorption: 11.9
+  magicDamageAbsorption: 7.6
+  fireDamageAbsorption: 7.7
+  lightningDamageAbsorption: 8.5
+  holyDamageAbsorption: 7.3
+  immunity: 44
+  robustness: 51
+  focus: 29
+  vitality: 34
+  poise: 28
+  equipmentModels:
+  - {fileID: 11400000, guid: 493961813fac43c6a47b3a5651f4dee5, type: 2}
+  - {fileID: 11400000, guid: 57905c7602a646a7bfbc2026416432e2, type: 2}
+  - {fileID: 11400000, guid: 58f9c6779849496eb8de5856641002f0, type: 2}
+  - {fileID: 11400000, guid: 107235ef41f247cf873e0a946c082869, type: 2}
+  - {fileID: 11400000, guid: 4613791740ef40f2823659a5bd255005, type: 2}
+  - {fileID: 11400000, guid: de31fadeee0041ad8fae0d1c2669e793, type: 2}
+  - {fileID: 11400000, guid: e383d1c9eac5460f837f1ca7a4488a95, type: 2}

@@ -2444,12 +2444,12 @@ MonoBehaviour:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 1800
+    m_InternalValue: 2200
   maxHealth:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 1800
+    m_InternalValue: 2200
   currentFocusPoints:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -2512,12 +2512,13 @@ MonoBehaviour:
   signalEffectPoint: {fileID: 5135356234062731137}
   BOSS01SignalEffect: {fileID: 119183615461286708, guid: 48aee95160c85f64c98b6ef36f2b59d6,
     type: 3}
-  baseDamage: 70
+  baseDamage: 205
   basePoiseDamage: 36
   attack01Modifier: 1
   attack02Modifier: 1.4
   attack03Modifier: 1.8
-  earthquakeDamage: 105
+  earthquakeDamage: 312.5
+  earthquakePoiseDamage: 125
 --- !u!114 &342644557822795503
 MonoBehaviour:
   m_ObjectHideFlags: 0

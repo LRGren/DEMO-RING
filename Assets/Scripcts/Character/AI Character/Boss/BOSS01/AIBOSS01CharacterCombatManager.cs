@@ -25,6 +25,7 @@ public class AIBOSS01CharacterCombatManager : AIBossCharacterCombatManager
     [SerializeField] private float attack02Modifier = 1.4f;
     [SerializeField] private float attack03Modifier = 2.5f;
     [SerializeField] private float earthquakeDamage = 60f;
+    [SerializeField] private float earthquakePoiseDamage = 60f;
 
     override protected void Awake()
     {
@@ -93,7 +94,7 @@ public class AIBOSS01CharacterCombatManager : AIBossCharacterCombatManager
 
                 TakeDamageEffect damageEffect = Instantiate(WorldCharacterEffectsManager.instance.takeDamageEffect);
                 damageEffect.physicalDamage = earthquakeDamage;
-                damageEffect.poiseDamage = earthquakeDamage;
+                damageEffect.poiseDamage = earthquakePoiseDamage;
                 damageEffect.impactType = (int)ImpactType.Knockdown;
                 damageEffect.characterCausingDamage = aiBOSS01CharacterManager;
 
