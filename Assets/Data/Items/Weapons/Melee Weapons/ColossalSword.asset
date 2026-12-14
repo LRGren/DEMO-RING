@@ -12,12 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73ca27b6157a4f4a81a71c9a439ee3af, type: 3}
   m_Name: ColossalSword
   m_EditorClassIdentifier: 
-  itemName: 'Greatsword'
+  itemName: Greatsword
   itemIcon: {fileID: 21300000, guid: 9025d73472856cf498782de0557378b8, type: 3}
-  itemDescription: 'An immense blade hewn from rough iron. A wielder strong enough to swing it can cleave through even monstrous foes.'
+  itemDescription: An immense blade hewn from rough iron. A wielder strong enough
+    to swing it can cleave through even monstrous foes.
   itemID: 10015
   itemWeight: 13
   dualWieldGroup: 8
+  weaponLevel: 0
   weaponAnimator: {fileID: 22100000, guid: 73d9585af22848fbb136281ece27baf1, type: 2}
   weaponType: 0
   weaponClass: 11
@@ -78,7 +80,7 @@ MonoBehaviour:
   oh_LB_Attack_Action: {fileID: 11400000, guid: 302e5e9a98cf91648900a52e926fb893,
     type: 2}
   oh_LB_Block_Action: {fileID: 11400000, guid: 4609420e1337d1c4d8e66d9d718e80eb, type: 2}
-  ashOfWar_Action: {fileID: 11400000, guid: 21a9315f9b3b98d409cfed8a1c0d32b7, type: 2}
+  ashOfWar_Action: {fileID: 0}
   wooshes:
   - {fileID: 8300000, guid: 482611fe6bc559142a00be6e726b4862, type: 3}
   - {fileID: 8300000, guid: 4d4ef7516a431934681038a3dc391e55, type: 3}

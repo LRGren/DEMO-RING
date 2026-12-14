@@ -69,6 +69,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a7dd31d746d041aba2b4ff19e8eae568, type: 2}
   - {fileID: 11400000, guid: 742b3a53ecc74f2885dbe614d7b1ea0b, type: 2}
   - {fileID: 11400000, guid: 7a7ed3be98db42219a6de12a0e694324, type: 2}
+  - {fileID: 11400000, guid: caab14c2aa581924c8eab6272b89f59d, type: 2}
   bodyEquipment:
   - {fileID: 11400000, guid: 80ebf9e87d58d424a83bca9be888b238, type: 2}
   - {fileID: 11400000, guid: d8f8cde1353043c4af11f0d706f41124, type: 2}
@@ -108,6 +109,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 97f1a48435a47c8498a4c56e65ac7952, type: 2}
   - {fileID: 11400000, guid: 530c2995708ff9446845bc6ced8c76b9, type: 2}
   - {fileID: 11400000, guid: dc42b3c2be483804086cb413db3f367b, type: 2}
+  - {fileID: 11400000, guid: 40ed72e9449842a48b7727b461442a55, type: 2}
+  - {fileID: 11400000, guid: 174790c52afd5af4282788c76626329b, type: 2}
+  - {fileID: 11400000, guid: a3f50d47c7f2a884eb00c96275c9fd70, type: 2}
+  - {fileID: 11400000, guid: bd0b8816bb704854d9e6798da562d08a, type: 2}
   weaponKey: 10000
   headKey: 20000
   bodyKey: 30000

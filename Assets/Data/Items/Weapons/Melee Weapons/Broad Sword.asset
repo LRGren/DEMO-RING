@@ -12,12 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73ca27b6157a4f4a81a71c9a439ee3af, type: 3}
   m_Name: Broad Sword
   m_EditorClassIdentifier: 
-  itemName: 'Broadsword'
+  itemName: Broadsword
   itemIcon: {fileID: 21300000, guid: e9619a4d3e5a2e547a2be6069487c392, type: 3}
-  itemDescription: 'A straight sword with a wide blade built for slashing. Its broad sweeps are especially useful in tight skirmishes.'
+  itemDescription: A straight sword with a wide blade built for slashing. Its broad
+    sweeps are especially useful in tight skirmishes.
   itemID: 10002
   itemWeight: 4
   dualWieldGroup: 1
+  weaponLevel: 0
   weaponAnimator: {fileID: 22100000, guid: 7233d515cbc095a44b72c59e7a1d72f8, type: 2}
   weaponType: 0
   weaponClass: 1
@@ -60,6 +62,9 @@ MonoBehaviour:
   backstep_Attack_01_Modifier: 1
   jump_Light_Attack_01_Modifier: 1.2
   jump_Heavy_Attack_01_Modifier: 1.8
+  hunt_Giant_01_Modifier: 2.2
+  square_Light_Attack_01_Modifier: 2
+  square_Heavy_Attack_01_Modifier: 2.4
   basicStaminaCost: 20
   lightAttackStaminaModifier: 0.9
   heavyAttackStaminaModifier: 1.2
@@ -69,12 +74,13 @@ MonoBehaviour:
   backstepAttackStaminaModifier: 1
   jumpLightAttackStaminaModifier: 1
   jumpHeavyAttackStaminaModifier: 1.5
+  huntGiantStaminaModifier: 1.7
   oh_RB_Action: {fileID: 11400000, guid: 18802e8d12332d04096e8492274a531b, type: 2}
   oh_RT_Action: {fileID: 11400000, guid: 1df7a69a19c7dbc418ec1104055cfdb8, type: 2}
   oh_LB_Attack_Action: {fileID: 11400000, guid: 302e5e9a98cf91648900a52e926fb893,
     type: 2}
   oh_LB_Block_Action: {fileID: 11400000, guid: 4609420e1337d1c4d8e66d9d718e80eb, type: 2}
-  ashOfWar_Action: {fileID: 0}
+  ashOfWar_Action: {fileID: 11400000, guid: 964c06ecaa8dd8e4c98aec4bd829405f, type: 2}
   wooshes:
   - {fileID: 8300000, guid: 482611fe6bc559142a00be6e726b4862, type: 3}
   - {fileID: 8300000, guid: 4d4ef7516a431934681038a3dc391e55, type: 3}
