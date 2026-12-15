@@ -151,6 +151,8 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
             PlayerUIManager.instance.playerUILoadingScreenManager.DeactivateLoadingScreen();
 
             targetSiteOfGrace.StandUpFromResting(player);
+
+            WorldSaveGameManager.instance.SaveHostGame();
         }
     }
 
@@ -366,7 +368,7 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
             return;
         }
 
-        player.playerNetworkManager.currentGold.Value -= currentCost;
+        player.playerNetworkManager.SendGoldReward(-currentCost);
         currentCost = 0;
 
         player.playerNetworkManager.level.Value = temporaryPlayerAtrributeDraft.level + deltaLevel;
@@ -388,7 +390,7 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
         player.playerEquipmentManager.RefreshUpgradedWeaponDamage(player.playerInventoryManager.currentRightHandWeapon);
         player.playerEquipmentManager.RefreshUpgradedWeaponDamage(player.playerInventoryManager.currentLeftHandWeapon);
 
-
+        // 更新右下角数量
 
         deltaLevel = 0;
         // ApplyLevelUp() 末尾，写回等级和属性之后

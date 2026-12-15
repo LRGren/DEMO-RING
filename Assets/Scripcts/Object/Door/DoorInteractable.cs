@@ -128,9 +128,12 @@ public class DoorInteractable : Interactable
 
         var playerOpeningDoor = client.PlayerObject.GetComponent<PlayerManager>();
 
-        // 验证距离和开门方向
+        // 验证开门方向
         if (!IsInAllowedDirection(playerOpeningDoor))
+        {
+            PlayerUIManager.instance.playerUIPopUpManager.SendMessagePopUp("Does not open from this side");
             return;
+        }
 
         PlayOpenDoorAnimationRpc(RpcTarget.Single(clientID, RpcTargetUse.Temp));
 

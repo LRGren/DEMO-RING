@@ -1,7 +1,14 @@
 fileFormatVersion: 2
 guid: dd5c437ce0f7cc14a98cfa8fe9840081
+AssetOrigin:
+  serializedVersion: 1
+  productId: 409456
+  packageName: Low Poly Dungeon & Torture Chamber Pack
+  packageVersion: 1.0
+  assetPath: Assets/Dungon Pack/Models/Stairs_down_B.fbx
+  uploadId: 1000182
 ModelImporter:
-  serializedVersion: 24200
+  serializedVersion: 24300
   internalIDToNameTable: []
   externalObjects: {}
   materials:
@@ -9,6 +16,7 @@ ModelImporter:
     materialName: 0
     materialSearch: 1
     materialLocation: 1
+    searchTexturesGlobally: 1
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0
@@ -46,7 +54,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 0
+    generateSecondaryUV: 1
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1
@@ -108,10 +116,3 @@ ModelImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 409456
-  packageName: Low Poly Dungeon & Torture Chamber Pack
-  packageVersion: 1.0
-  assetPath: Assets/Dungon Pack/Models/Stairs_down_B.fbx
-  uploadId: 1000182

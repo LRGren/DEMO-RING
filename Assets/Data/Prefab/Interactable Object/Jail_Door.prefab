@@ -95,6 +95,7 @@ GameObject:
   - component: {fileID: 7694100766054491957}
   - component: {fileID: 1287623301033617363}
   - component: {fileID: 3464751517455752210}
+  - component: {fileID: -7947118875862448715}
   m_Layer: 3
   m_Name: Jail_Door
   m_TagString: Untagged
@@ -132,14 +133,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2634884803
+  GlobalObjectIdHash: 1275976767
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -166,9 +167,42 @@ MonoBehaviour:
   centerTransform: {fileID: 7694100766054491957}
   enableDirectionTransform:
   - {fileID: 6714237083857108461}
+  doorId: 0
+  isOpened:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
   doorAnimator: {fileID: 6381082742498347674}
   openedAnimationName: Opened
-  playerOpenDoorAnimationName: OpenDoor
+  playerOpenDoorAnimationName: Open_Door_R
+--- !u!54 &-7947118875862448715
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6240465268707805269}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 126
+  m_CollisionDetection: 0
 --- !u!1001 &6176748282274514651
 PrefabInstance:
   m_ObjectHideFlags: 0
