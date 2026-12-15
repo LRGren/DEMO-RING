@@ -51,7 +51,9 @@ public class PlayerUIInventoryMenuManager : MonoBehaviour
     public void ShowInfo(Item item)
     {
         showInfoWindow.SetActive(true);
-        showInfoNameText.text = item.itemName;
+        showInfoNameText.text = item is WeaponItem namedWeapon
+            ? PlayerUIWeaponMenuManager.FormatWeaponName(namedWeapon.itemName, namedWeapon.weaponLevel)
+            : item.itemName;
         showInfoIcon.sprite = item.itemIcon;
         showInfoAshOfWarText.enabled = item is WeaponItem;
         showInfoAshOfWarIcon.enabled = item is WeaponItem;
@@ -94,7 +96,13 @@ public class PlayerUIInventoryMenuManager : MonoBehaviour
             var player = NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerManager>();
 
             var damage = weapon.GetPanelDamage(player);
-            damageText = $"Physical: {damage.physical}\nMagic: {damage.magical}\nFire: {damage.fire}\nLightning: {damage.lightning}\nHoly: {damage.holy}";
+            var scaling = weapon.GetScalingAtLevel(weapon.weaponLevel);
+            string Grade(ScalingLevel level) => PlayerUIWeaponMenuManager.ScalingGrade(level);
+            damageText = $"Physical: {damage.physical:0.##}\nMagic: {damage.magical:0.##}\nFire: {damage.fire:0.##}\n" +
+                         $"Lightning: {damage.lightning:0.##}\nHoly: {damage.holy:0.##}\n" +
+                         "<size=78%><color=#DFCA9A>Attribute Scaling</color>\n" +
+                         $"STR {Grade(scaling.STH)}<pos=34%>DEX {Grade(scaling.DEX)}<pos=68%>INT {Grade(scaling.INT)}\n" +
+                         $"FTH {Grade(scaling.FTH)}<pos=34%>ARC {Grade(scaling.ARC)}</size>";
         }
 
         showInfoDamageText.text = damageText;

@@ -224,6 +224,10 @@ public class UI_EquipmentInventorySlot : MonoBehaviour
                 break;
         }
 
+        if (player.playerNetworkManager.isTwoHandingWeapon.Value)
+        {
+            player.playerNetworkManager.isTwoHandingWeapon.Value = false;
+        }
         PlayerUIManager.instance.playerUIEquipmentManager.FromEquipmentInventoryWindowBackToEquipmentMenu();
     }
 

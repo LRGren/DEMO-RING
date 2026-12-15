@@ -952,7 +952,8 @@ public class PlayerNetworkManager : CharacterNetworkManager
 
             var item = WorldItemDatabase.instance.GetItemByID(itemID);
 
-            if (item != null)
+            // Record the boss defeat even when its configured reward is a weapon.
+            if (item != null && item is not WeaponItem)
             {
                 player.playerInventoryManager.AddItemToInventory(item, 1);
                 PlayerUIManager.instance.playerUIPopUpManager.SendItemPopUp(item, 1);

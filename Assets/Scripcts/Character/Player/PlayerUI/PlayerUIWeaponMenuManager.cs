@@ -325,7 +325,7 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
     }
 
     // 生成武器的名称
-    private static string FormatWeaponName(string weaponName, int level)
+    internal static string FormatWeaponName(string weaponName, int level)
     {
         return level > 0 ? $"{weaponName} +{level}" : weaponName;
     }
@@ -350,6 +350,8 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
         { ScalingLevel.AScaling, "A" },
         { ScalingLevel.Scaling, "S" }
     };
+    internal static string ScalingGrade(ScalingLevel level) => scalingLevelToString.GetValueOrDefault(level, "-");
+
     private static string FormatScalingLevel(WeaponItem weapon, int level, int type = 1)
     {
         var (STH, DEX, INT, FTH, ARC) = weapon.GetScalingAtLevel(level);

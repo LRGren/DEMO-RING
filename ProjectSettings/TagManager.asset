@@ -49,3 +49,5 @@ TagManager:
     locked: 0
   m_RenderingLayers:
   - Default
+  - Player Fill
+  - Enemy Fill

@@ -83,7 +83,7 @@ public class AICharacterInventoryManager : CharacterInventoryManager
 
     private void SendDrop(PlayerManager client, Item item, int quantity = 0)
     {
-        if (item == null)
+        if (item == null || item is WeaponItem)
             return;
 
         Vector3 position = transform.position + new Vector3(Random.Range(-1f, 1f), 0.1f, Random.Range(-1f, 1f));

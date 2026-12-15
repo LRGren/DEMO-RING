@@ -903,6 +903,11 @@ public class PlayerUIEquipmentManager : MonoBehaviour
 
         RefreshMenu();
 
+        if (player.playerNetworkManager.isTwoHandingWeapon.Value)
+        {
+            player.playerNetworkManager.isTwoHandingWeapon.Value = false;
+        }
+
         if (equipmentInventoryWindow.activeSelf)
         {
             LoadEquipmentInventorySlots();

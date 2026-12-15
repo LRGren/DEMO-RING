@@ -12,18 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73ca27b6157a4f4a81a71c9a439ee3af, type: 3}
   m_Name: Curved Sword
   m_EditorClassIdentifier: 
-  itemName: 'Shamshir'
-  itemIcon: {fileID: 21300000, guid: c84ccd7416ca37645a193aa8f6157839, type: 3}
-  itemDescription: 'A slender curved sword with a long, light blade. Its balance favors rapid slashes with little pause between cuts.'
+  itemName: Shamshir
+  itemIcon: {fileID: 21300000, guid: 2de9f66c06604afe81ffe599b670b28a, type: 3}
+  itemDescription: A curved sword with a brass knuckle guard and a leather-wrapped
+    grip. Its sweeping edge lends itself to quick, flowing cuts.
   itemID: 10013
   itemWeight: 3.5
   dualWieldGroup: 3
+  weaponLevel: 0
   weaponAnimator: {fileID: 22100000, guid: 7554fb9c49d54b30811af366a670c77a, type: 2}
   weaponType: 0
   weaponClass: 7
-  weaponModel: {fileID: 1711130412322516538, guid: 56af49cc44ec3a24dba59291ba12d421,
+  weaponModel: {fileID: 4115755918347065635, guid: 7a1668e1e609a394a91678522f60cfe5,
     type: 3}
-  useAsymmetricLeftHandSlot: 0
+  useAsymmetricLeftHandSlot: 1
   isPairedWeapon: 0
   strengthREQ: 10
   dexterityREQ: 10
@@ -60,6 +62,9 @@ MonoBehaviour:
   backstep_Attack_01_Modifier: 1
   jump_Light_Attack_01_Modifier: 1.2
   jump_Heavy_Attack_01_Modifier: 1.8
+  hunt_Giant_01_Modifier: 2.2
+  square_Light_Attack_01_Modifier: 2
+  square_Heavy_Attack_01_Modifier: 2.4
   basicStaminaCost: 20
   lightAttackStaminaModifier: 0.9
   heavyAttackStaminaModifier: 0.9
@@ -69,6 +74,7 @@ MonoBehaviour:
   backstepAttackStaminaModifier: 1
   jumpLightAttackStaminaModifier: 1
   jumpHeavyAttackStaminaModifier: 1.5
+  huntGiantStaminaModifier: 1.7
   oh_RB_Action: {fileID: 11400000, guid: 18802e8d12332d04096e8492274a531b, type: 2}
   oh_RT_Action: {fileID: 11400000, guid: 1df7a69a19c7dbc418ec1104055cfdb8, type: 2}
   oh_LB_Attack_Action: {fileID: 11400000, guid: 302e5e9a98cf91648900a52e926fb893,

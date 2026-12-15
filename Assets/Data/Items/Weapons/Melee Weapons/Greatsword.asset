@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Greatsword
   m_EditorClassIdentifier: 
   itemName: 'Lordsworn''s Greatsword'
-  itemIcon: {fileID: 21300000, guid: c84ccd7416ca37645a193aa8f6157839, type: 3}
-  itemDescription: 'A greatsword issued to soldiers who serve the lords of the Lands Between. Its sturdy blade can still bear a fine edge with care.'
+  itemIcon: {fileID: 21300000, guid: 2c2e552e733145978cf02b53b3b8761e, type: 3}
+  itemDescription: 'A broad, battle-worn greatsword carried by sworn soldiers. Nicks scar the blade, but the gilded guard still bears the mark of its former lord.'
   itemID: 10014
   itemWeight: 9
   dualWieldGroup: 7
   weaponAnimator: {fileID: 22100000, guid: a037c7a20f1c4e39a9703535e6ac897d, type: 2}
   weaponType: 0
   weaponClass: 10
-  weaponModel: {fileID: 1711130412322516538, guid: 56af49cc44ec3a24dba59291ba12d421,
+  weaponModel: {fileID: 2850475730271525891, guid: 2b622bc1320b56645a35f87be2862fab,
     type: 3}
   useAsymmetricLeftHandSlot: 0
   isPairedWeapon: 0

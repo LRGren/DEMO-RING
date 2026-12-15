@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine;
 
 public class PlayerCamera : MonoBehaviour
@@ -49,6 +51,69 @@ public class PlayerCamera : MonoBehaviour
     [Header("Cinema")]
     [SerializeField, Min(0f)] private float thrownCameraExtraDistance = 1.5f;
 
+    [Header("Local Player Fill Light")]
+    [SerializeField] private bool enablePlayerFill = true;
+    [SerializeField, Min(0)] private float fillIntensity = 0.6f;
+    [SerializeField, Min(0.1f)] private float fillRange = 3.5f;
+    [SerializeField] private Color fillColor = new Color(1f, 0.898f, 0.784f);
+    [SerializeField] private Vector3 fillOffset = new Vector3(0.35f, 1.8f, -0.8f);
+
+    private const uint PlayerFillLayer = 1u << 1;
+    private Light playerFill;
+    private PlayerManager fillTarget;
+    private readonly List<SkinnedMeshRenderer> fillMeshes = new List<SkinnedMeshRenderer>();
+
+    private void ReleasePlayerFill()
+    {
+        if (playerFill) playerFill.enabled = false;
+        foreach (var mesh in fillMeshes)
+            if (mesh) mesh.renderingLayerMask &= ~PlayerFillLayer;
+        fillMeshes.Clear();
+        fillTarget = null;
+    }
+
+    private void OnDisable() => ReleasePlayerFill();
+
+    private void UpdatePlayerFill()
+    {
+        if (!enablePlayerFill || !player || !player.IsSpawned || !player.IsOwner ||
+            !player.isActiveAndEnabled || !cameraObject || !cameraObject.isActiveAndEnabled ||
+            !(GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset pipeline) ||
+            !pipeline.useRenderingLayers)
+        {
+            if (fillMeshes.Count != 0 || (playerFill && playerFill.enabled)) ReleasePlayerFill();
+            return;
+        }
+
+        if (fillTarget != player)
+        {
+            ReleasePlayerFill();
+            fillTarget = player;
+            player.GetComponentsInChildren(true, fillMeshes);
+            // Keep the normal scene lighting and include unequipped armor pieces.
+            fillMeshes.RemoveAll(mesh => (mesh.renderingLayerMask & PlayerFillLayer) != 0);
+            foreach (var mesh in fillMeshes) mesh.renderingLayerMask |= PlayerFillLayer;
+        }
+
+        if (!playerFill)
+        {
+            var obj = new GameObject("Local Player Fill Light");
+            obj.transform.SetParent(transform, false);
+            playerFill = obj.AddComponent<Light>();
+            playerFill.type = LightType.Point;
+            playerFill.shadows = LightShadows.None;
+            playerFill.bounceIntensity = 0f;
+            playerFill.GetUniversalAdditionalLightData().renderingLayers = PlayerFillLayer;
+        }
+
+        var yaw = Quaternion.Euler(0f, cameraObject.transform.eulerAngles.y, 0f);
+        playerFill.transform.position = player.transform.position + yaw * fillOffset;
+        playerFill.color = fillColor;
+        playerFill.range = fillRange;
+        playerFill.intensity = fillIntensity;
+        playerFill.enabled = true;
+    }
+
     private void Awake()
     {
         if (instance == null)
@@ -89,7 +154,15 @@ public class PlayerCamera : MonoBehaviour
             HandleRotation();
             //与物体碰撞
             HandleCollisions();
+            UpdatePlayerFill();
         }
+    }
+
+    // The player stops calling HandleAllCameraActions when the session ends.
+    private void LateUpdate()
+    {
+        if (playerFill && playerFill.enabled && (!player || !player.isActiveAndEnabled || !player.IsSpawned || !player.IsOwner))
+            ReleasePlayerFill();
     }
 
     private void HandleFollowTarget()
