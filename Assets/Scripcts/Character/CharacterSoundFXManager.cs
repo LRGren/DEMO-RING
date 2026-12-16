@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class CharacterSoundFXManager : MonoBehaviour
 {
@@ -32,28 +33,74 @@ public class CharacterSoundFXManager : MonoBehaviour
 
     [Space(10)]
 
-    [SerializeField] private AudioSource audioSource;
+    [Header("Audio Sources")]
+    public AudioSource combatAudioSource;
+    public AudioSource movementAudioSource;
+    public AudioSource voiceAudioSource;
+    public AudioSource magicAudioSource;
+    public AudioSource interactionAudioSource;
 
-    private void Awake()
+    protected virtual void Awake()
     {
-        audioSource = GetComponent<AudioSource>();
+        combatAudioSource = GetComponent<AudioSource>();
     }
 
-    public void PlaySoundFX(AudioClip soundFX, float volume = 1f, bool randomizePitch = true, float randomPitchRange = 0.1f)
+    protected virtual void Start()
     {
-        audioSource.PlayOneShot(soundFX, volume);
+        WorldSoundFXManager soundManager = WorldSoundFXManager.instance;
 
-        audioSource.pitch = 1;
+        combatAudioSource.outputAudioMixerGroup = soundManager.combatGroup;
+
+        // 创建其他音频源并设置它们的输出混音组
+        movementAudioSource = CreateAudioSource(soundManager.movementGroup);
+        voiceAudioSource = CreateAudioSource(soundManager.voiceGroup);
+        magicAudioSource = CreateAudioSource(soundManager.magicGroup);
+        interactionAudioSource = CreateAudioSource(soundManager.interactionGroup);
+
+    }
+
+    private AudioSource CreateAudioSource(AudioMixerGroup mixerGroup)
+    {
+        AudioSource source = gameObject.AddComponent<AudioSource>();
+
+        source.outputAudioMixerGroup = mixerGroup;
+
+        // 配置播放器参数
+        source.playOnAwake = false;
+        source.loop = false;
+        source.spatialBlend = 1.0f; // 3D 音效
+        source.dopplerLevel = 0.0f; // 禁用多普勒效应
+        source.minDistance = 2.0f;
+        source.maxDistance = 25.0f;
+        source.rolloffMode = AudioRolloffMode.Logarithmic; // 对数衰减
+
+        return source;
+    }
+
+    public void PlaySoundFX(AudioClip soundFX, float volume = 1f, bool randomizePitch = true, float randomPitchRange = 0.1f, AudioSource source = null)
+    {
+        if (soundFX == null)
+            return;
+
+        if (source == null)
+            source = combatAudioSource;
+
+        if (source == null)
+            return;
+
+        source.pitch = 1f;
 
         if (randomizePitch)
         {
-            audioSource.pitch += UnityEngine.Random.Range(-randomPitchRange, randomPitchRange);
+            source.pitch += UnityEngine.Random.Range(-randomPitchRange, randomPitchRange);
         }
+
+        source.PlayOneShot(soundFX, volume);
     }
 
     public void PlayRollSFX()
     {
-        audioSource.PlayOneShot(WorldSoundFXManager.instance.rollSFX);
+        PlaySoundFX(WorldSoundFXManager.instance.rollSFX, source: movementAudioSource);
     }
 
     public virtual void PlayDamageGruntSFX()
@@ -62,7 +109,7 @@ public class CharacterSoundFXManager : MonoBehaviour
             return;
 
         AudioClip gruntClip = WorldSoundFXManager.instance.ChooseRandomSFXFromArray(damageGrunts);
-        PlaySoundFX(gruntClip);
+        PlaySoundFX(gruntClip, source: voiceAudioSource);
     }
 
     public virtual void PlayAttackGruntSFX()
@@ -71,32 +118,29 @@ public class CharacterSoundFXManager : MonoBehaviour
             return;
 
         AudioClip gruntClip = WorldSoundFXManager.instance.ChooseRandomSFXFromArray(attackGrunts);
-        PlaySoundFX(gruntClip);
+        PlaySoundFX(gruntClip, source: voiceAudioSource);
     }
 
     public virtual void PlayFootstepSFX(GameObject surfaceObject, CharacterManager character)
     {
-        if (footstepSFX.Length == 0)
-            return;
-
         AudioClip footstepClip = WorldSoundFXManager.instance.ChooseRandomFootstepSFXBasedOnSurfaceType(surfaceObject, character);
 
-        PlaySoundFX(footstepClip, 0.2f);
+        PlaySoundFX(footstepClip, 0.2f, source: movementAudioSource);
     }
 
     public virtual void PlayStanceBreakSFX()
     {
-        audioSource.PlayOneShot(WorldSoundFXManager.instance.stanceBreakSFX);
+        PlaySoundFX(WorldSoundFXManager.instance.stanceBreakSFX, source: combatAudioSource);
     }
 
     public virtual void PlayCriticalSrikeSoundFX()
     {
-        audioSource.PlayOneShot(WorldSoundFXManager.instance.criticalStrikeSFX);
+        PlaySoundFX(WorldSoundFXManager.instance.criticalStrikeSFX, randomizePitch: false, source: combatAudioSource);
     }
 
     public virtual void PlayBlockSFX()
     {
-
+        PlaySoundFX(WorldSoundFXManager.instance.blockSFX, source: combatAudioSource);
     }
 
 }

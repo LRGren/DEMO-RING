@@ -60,6 +60,17 @@ MonoBehaviour:
   flaskDrinkSFX: {fileID: 8300000, guid: 1d74880bed4586644a16a79a2d9dc8af, type: 3}
   stanceBreakSFX: {fileID: 8300000, guid: f484424462fac5e47ac8907ef8facec7, type: 3}
   criticalStrikeSFX: {fileID: 8300000, guid: 3516c279da18eaa40b97de96d4d0356d, type: 3}
+  blockSFX: {fileID: 8300000, guid: a37109c51cd477548ad1c882be3971d5, type: 3}
+  combatGroup: {fileID: -5314118167935035945, guid: 766c709ab53aa7d4ea97de67d284a5ca,
+    type: 2}
+  movementGroup: {fileID: -7901331830664133864, guid: 766c709ab53aa7d4ea97de67d284a5ca,
+    type: 2}
+  voiceGroup: {fileID: 5068482874145444247, guid: 766c709ab53aa7d4ea97de67d284a5ca,
+    type: 2}
+  magicGroup: {fileID: -9010485632931748195, guid: 766c709ab53aa7d4ea97de67d284a5ca,
+    type: 2}
+  interactionGroup: {fileID: 3614639875403830060, guid: 766c709ab53aa7d4ea97de67d284a5ca,
+    type: 2}
 --- !u!82 &734386162602046359
 AudioSource:
   m_ObjectHideFlags: 0
@@ -71,6 +82,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -167,6 +179,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1

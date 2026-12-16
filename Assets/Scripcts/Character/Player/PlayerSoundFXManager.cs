@@ -6,8 +6,9 @@ public class PlayerSoundFXManager : CharacterSoundFXManager
 {
     PlayerManager player;
 
-    void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         player = GetComponent<PlayerManager>();
     }
 

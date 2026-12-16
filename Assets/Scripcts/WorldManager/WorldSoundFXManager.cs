@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class WorldSoundFXManager : MonoBehaviour
 {
@@ -26,6 +27,16 @@ public class WorldSoundFXManager : MonoBehaviour
 
     [Header("Critical Strike SFX")]
     public AudioClip criticalStrikeSFX;
+
+    [Header("Block SFX")]
+    public AudioClip blockSFX;
+
+    [Header("Audio Mixer Groups")]
+    public AudioMixerGroup combatGroup;
+    public AudioMixerGroup movementGroup;
+    public AudioMixerGroup voiceGroup;
+    public AudioMixerGroup magicGroup;
+    public AudioMixerGroup interactionGroup;
 
     private void Awake()
     {
@@ -101,6 +112,9 @@ public class WorldSoundFXManager : MonoBehaviour
 
     public AudioClip ChooseRandomSFXFromArray(AudioClip[] array)
     {
+        if (array == null || array.Length == 0)
+            return null;
+
         int idx = Random.Range(0, array.Length);
         return array[idx];
     }
