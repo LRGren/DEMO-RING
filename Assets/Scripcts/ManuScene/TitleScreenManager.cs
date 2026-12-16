@@ -75,6 +75,7 @@ public class TitleScreenManager : MonoBehaviour
     {
         titleScreenMainMenu.SetActive(true);
         pressStartButton.gameObject.SetActive(false);
+        PlayerUIManager.instance?.PlayConfirmSoundFX();
         mainMenuNewGameButton.Select();
     }
 
@@ -103,6 +104,7 @@ public class TitleScreenManager : MonoBehaviour
         player.playerBodyManager.ToggleBodyType(isMale);
         player.playerBodyManager.LoadAppearance(appearance);
         player.InitializeNewCharacter(characterName, selectedStartingClass);
+        PlayerUIManager.instance?.PlayConfirmSoundFX();
 
         saveManager.AttemptToCreateNewGame();
     }
@@ -126,6 +128,7 @@ public class TitleScreenManager : MonoBehaviour
 
         titleScreenMainMenu.SetActive(false);
         titleScreenCharacterCreationMenu.SetActive(true);
+        PlayerUIManager.instance?.PlayMenuOpenSoundFX();
 
         SelectStartingClass(startingClasses[0].className);
         previewPlayer.playerBodyManager.ResetAppearance();
@@ -136,6 +139,7 @@ public class TitleScreenManager : MonoBehaviour
     {
         titleScreenMainMenu.SetActive(true);
         titleScreenCharacterCreationMenu.SetActive(false);
+        PlayerUIManager.instance?.PlayCancelSoundFX();
 
         mainMenuNewGameButton.Select();
     }
@@ -144,6 +148,7 @@ public class TitleScreenManager : MonoBehaviour
     {
         titleScreenMainMenu.SetActive(false);
         titleScreenLoadMenu.SetActive(true);
+        PlayerUIManager.instance?.PlayMenuOpenSoundFX();
 
         loadMenuReturnButton.Select();
     }
@@ -152,6 +157,7 @@ public class TitleScreenManager : MonoBehaviour
     {
         titleScreenMainMenu.SetActive(true);
         titleScreenLoadMenu.SetActive(false);
+        PlayerUIManager.instance?.PlayCancelSoundFX();
 
         mainMenuLoadGameButton.Select();
     }
@@ -159,12 +165,14 @@ public class TitleScreenManager : MonoBehaviour
     public void DisplayNoFreeCharacterSlotsPopUp()
     {
         noCharacterSlotsPopUp.SetActive(true);
+        PlayerUIManager.instance?.PlayErrorSoundFX();
         noCharacterSlotsOkayButton.Select();
     }
 
     public void CloseNoFreeCharacterSlotsPopUp()
     {
         noCharacterSlotsPopUp.SetActive(false);
+        PlayerUIManager.instance?.PlayCancelSoundFX();
         mainMenuNewGameButton.Select();
     }
 
@@ -183,6 +191,7 @@ public class TitleScreenManager : MonoBehaviour
         if (currentSelectedSlot != CharacterSlot.NO_SLOT)
         {
             deleteCharacterSlotPopUp.SetActive(true);
+            PlayerUIManager.instance?.PlayMenuOpenSoundFX();
             deleteCharacterSlotPopUpConfirmButton.Select();
         }
     }
@@ -191,6 +200,7 @@ public class TitleScreenManager : MonoBehaviour
     {
         deleteCharacterSlotPopUp.SetActive(false);
         WorldSaveGameManager.instance.DeleteGame(currentSelectedSlot);
+        PlayerUIManager.instance?.PlayConfirmSoundFX();
 
         titleScreenLoadMenu.SetActive(false);
         titleScreenLoadMenu.SetActive(true);
@@ -202,18 +212,21 @@ public class TitleScreenManager : MonoBehaviour
     {
         deleteCharacterSlotPopUp.SetActive(false);
         loadMenuReturnButton.Select();
+        PlayerUIManager.instance?.PlayCancelSoundFX();
     }
 
     public void OpenClassSelectionMenu()
     {
         FirstCLASSButton.Select();
         characterCreation_ClassSelectionMenu.SetActive(true);
+        PlayerUIManager.instance?.PlayMenuOpenSoundFX();
     }
 
     public void CloseClassSelectionMenu()
     {
         NAMEButton.Select();
         characterCreation_ClassSelectionMenu.SetActive(false);
+        PlayerUIManager.instance?.PlayCancelSoundFX();
     }
 
     public void SelectStartingClass(string startingClass)
@@ -223,6 +236,9 @@ public class TitleScreenManager : MonoBehaviour
 
         if (!TryGetPreviewPlayer() || !selectedStartingClass)
             return;
+
+        if (characterCreation_ClassSelectionMenu.activeInHierarchy)
+            PlayerUIManager.instance?.PlayConfirmSoundFX();
 
         previewPlayer.playerEquipmentManager.InitialAllSlotInPreview(selectedStartingClass);
 
@@ -255,6 +271,7 @@ public class TitleScreenManager : MonoBehaviour
             return;
 
         characterCreation_CharacterCustomizationMenu.SetActive(true);
+        PlayerUIManager.instance?.PlayMenuOpenSoundFX();
         FirstCUSTOMIZATIONButton.Select();
         RefreshAppearanceTexts();
     }
@@ -262,6 +279,7 @@ public class TitleScreenManager : MonoBehaviour
     public void CloseCharacterCustomizationMenu()
     {
         characterCreation_CharacterCustomizationMenu.SetActive(false);
+        PlayerUIManager.instance?.PlayCancelSoundFX();
         NAMEButton.Select();
     }
 
@@ -269,10 +287,17 @@ public class TitleScreenManager : MonoBehaviour
     public void OpenCharacterNameInputMenu()
     {
         characterCreation_NameInputMenu.SetActive(true);
+        PlayerUIManager.instance?.PlayMenuOpenSoundFX();
         characterNameInputField.Select();
     }
 
     public void CloseCharacterNameInputMenu()
+    {
+        PlayerUIManager.instance?.PlayCancelSoundFX();
+        HideCharacterNameInputMenu();
+    }
+
+    private void HideCharacterNameInputMenu()
     {
         characterCreation_NameInputMenu.SetActive(false);
         NAMEButton.Select();
@@ -281,9 +306,13 @@ public class TitleScreenManager : MonoBehaviour
     public void SetCharacterName()
     {
         if (string.IsNullOrEmpty(characterNameInputField.text))
+        {
+            PlayerUIManager.instance?.PlayErrorSoundFX();
             return;
+        }
         characterName = characterNameInputField.text;
-        CloseCharacterNameInputMenu();
+        PlayerUIManager.instance?.PlayConfirmSoundFX();
+        HideCharacterNameInputMenu();
     }
 
     // ------------------- Character Customization ------------------- //

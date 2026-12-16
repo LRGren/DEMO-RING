@@ -35,6 +35,7 @@ public class PlayerUIInventoryMenuManager : MonoBehaviour
     {
         Refresh(0);
         menu.SetActive(true);
+        PlayerUIManager.instance?.PlayMenuOpenSoundFX();
         showInfoWindow.SetActive(false);
         PlayerUIManager.instance.playerUIHudManager.ToggleHUD(false);
         PlayerUIManager.instance.menuWindowIsOpen = true;

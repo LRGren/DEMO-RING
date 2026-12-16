@@ -54,6 +54,7 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
     {
         RefreshWeaponsWindow();
         menu.SetActive(true);
+        PlayerUIManager.instance?.PlayMenuOpenSoundFX();
 
         showList.FirstOrDefault()?.GetComponent<Button>()?.Select();
 
@@ -84,6 +85,7 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
             popup.localPosition.z);
 
         choicePopUp.SetActive(true);
+        PlayerUIManager.instance?.PlayMenuOpenSoundFX();
         ashOfWarSelectWindow.SetActive(false);
         switchAshOfWarButtonInChoicePopUp.Select();
     }
@@ -104,6 +106,7 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
 
         RefreshAshOfWarSelectWindow();
         ashOfWarSelectWindow.SetActive(true);
+        PlayerUIManager.instance?.PlayMenuOpenSoundFX();
         choicePopUp.SetActive(false);
         ConfigureAshOfWarNavigation().Select();
     }
@@ -250,6 +253,7 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
             return;
 
         upgradeWeaponMenu.SetActive(true);
+        PlayerUIManager.instance?.PlayMenuOpenSoundFX();
         choicePopUp.SetActive(false);
         ashOfWarSelectWindow.SetActive(false);
         SetUpgradeWeaponInfo(currentWeaponSlot.weaponItem);

@@ -23,6 +23,7 @@ public class PlayerUICharacterMenuManager : MonoBehaviour
     {
         playerUIHudManager.ToggleHUD(false);
         PlayerUIManager.instance.menuWindowIsOpen = true;
+        PlayerUIManager.instance.PlayMainMenuOpenSoundFX();
         menu.SetActive(true);
     }
 
@@ -30,6 +31,7 @@ public class PlayerUICharacterMenuManager : MonoBehaviour
     {
         playerUIHudManager.ToggleHUD(true);
         PlayerUIManager.instance.menuWindowIsOpen = false;
+        PlayerUIManager.instance.PlayMenuCloseSoundFX();
         menu.SetActive(false);
     }
 
@@ -44,5 +46,10 @@ public class PlayerUICharacterMenuManager : MonoBehaviour
 
         PlayerUIManager.instance.menuWindowIsOpen = false;
         menu.SetActive(false);
+    }
+
+    public void PlayCloseMenuSoundFX()
+    {
+        PlayerUIManager.instance.PlayMenuCloseSoundFX();
     }
 }

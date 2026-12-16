@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
+using UnityEngine.EventSystems;
 
 public class PlayerUIManager : MonoBehaviour
 {
@@ -21,6 +22,18 @@ public class PlayerUIManager : MonoBehaviour
     [Header("UI Flags")]
     public bool menuWindowIsOpen = false;
     public bool popUpWindowIsOpen = false;
+
+    [Header("UI Sound FX")]
+    public AudioSource uiAudioSource;
+    public AudioClip mainMenuOpenSFX;
+    public AudioClip menuOpenSFX;
+    public AudioClip menuCloseSFX;
+    public AudioClip navigateSFX;
+    public AudioClip confirmSFX;
+    public AudioClip cancelSFX;
+    public AudioClip errorSFX;
+
+    private GameObject lastSelectedObject;
 
     private void Awake()
     {
@@ -56,6 +69,64 @@ public class PlayerUIManager : MonoBehaviour
             playerUIEquipmentManager.CloseEquipmentMenu();
             playerUISiteOfGraceManager.CloseMainMenu();
         }
+    }
+
+    public void PlayUISoundFX(AudioClip clip)
+    {
+        if (clip == null || uiAudioSource == null)
+            return;
+
+        uiAudioSource.PlayOneShot(clip);
+    }
+
+    public void PlayMenuCloseSoundFX()
+    {
+        lastSelectedObject = null;
+        PlayUISoundFX(menuCloseSFX);
+    }
+    public void PlayMenuOpenSoundFX()
+    {
+        lastSelectedObject = null;
+        PlayUISoundFX(menuOpenSFX);
+    }
+    public void PlayMainMenuOpenSoundFX()
+    {
+        lastSelectedObject = null;
+        PlayUISoundFX(mainMenuOpenSFX);
+    }
+    public void PlayConfirmSoundFX()
+    {
+        lastSelectedObject = null;
+        PlayUISoundFX(confirmSFX);
+    }
+    public void PlayCancelSoundFX()
+    {
+        lastSelectedObject = null;
+        PlayUISoundFX(cancelSFX);
+    }
+    public void PlayErrorSoundFX()
+    {
+        lastSelectedObject = null;
+        PlayUISoundFX(errorSFX);
+    }
+
+    void LateUpdate()
+    {
+        if ((!menuWindowIsOpen && TitleScreenManager.instance == null) || EventSystem.current == null)
+        {
+            lastSelectedObject = null;
+            return;
+        }
+
+        var currentSelectedObject = EventSystem.current.currentSelectedGameObject;
+        if (currentSelectedObject != lastSelectedObject)
+        {
+            if (lastSelectedObject != null && currentSelectedObject != null)
+                PlayUISoundFX(navigateSFX);
+
+            lastSelectedObject = currentSelectedObject;
+        }
+
     }
 
 }

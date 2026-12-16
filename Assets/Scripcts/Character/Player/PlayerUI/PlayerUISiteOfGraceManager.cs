@@ -84,6 +84,7 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
 
         PlayerUIManager.instance.menuWindowIsOpen = true;
         mainMenu.SetActive(true);
+        PlayerUIManager.instance?.PlayMenuOpenSoundFX();
 
         teleportMenu.SetActive(false);
         spellMenu.SetActive(false);
@@ -112,6 +113,7 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
     {
         mainMenu.SetActive(false);
         teleportMenu.SetActive(true);
+        PlayerUIManager.instance?.PlayMenuOpenSoundFX();
 
         teleportReturnButton.Select();
 
@@ -189,6 +191,7 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
     {
         mainMenu.SetActive(false);
         spellMenu.SetActive(true);
+        PlayerUIManager.instance?.PlayMenuOpenSoundFX();
 
         playerUISpellManager.RefreshSpellInventory();
     }
@@ -203,6 +206,7 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
     {
         mainMenu.SetActive(false);
         levelUpMenu.SetActive(true);
+        PlayerUIManager.instance?.PlayMenuOpenSoundFX();
 
         InitializeCurrentPlayerAtrributeDraft();
         vigorValueText.GetComponentInParent<Button>().Select();

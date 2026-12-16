@@ -55,6 +55,7 @@ public class PlayerUIEquipmentManager : MonoBehaviour
         menu.SetActive(false);
         PlayerUIManager.instance.menuWindowIsOpen = true;
         menu.SetActive(true);
+        PlayerUIManager.instance?.PlayMenuOpenSoundFX();
 
         equipmentInventoryWindow.SetActive(false);
 
@@ -347,6 +348,8 @@ public class PlayerUIEquipmentManager : MonoBehaviour
 
     public void LoadEquipmentInventorySlots()
     {
+        if (!equipmentInventoryWindow.activeSelf)
+            PlayerUIManager.instance?.PlayMenuOpenSoundFX();
         equipmentInventoryWindow.SetActive(true);
 
         switch (currentSelectedEquipmentType)
