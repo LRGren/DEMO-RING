@@ -92,6 +92,13 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
+      - time: 0.40625000
+        functionName: PlayWeaponSwingSFX
+        data:
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
       - time: 0.5
         functionName: DrainStaminaBasedOnAttack
         data:
@@ -110,6 +117,13 @@ ModelImporter:
         functionName: CloseDamageCollider
         data:
         objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.66666667
+        functionName: PlaySwordGroundSFX
+        data:
+        objectReferenceParameter: {fileID: 8300000, guid: dbd23058adf9444ab37c89acd444bb79, type: 3}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0

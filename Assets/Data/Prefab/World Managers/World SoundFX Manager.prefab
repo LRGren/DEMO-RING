@@ -52,6 +52,13 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 7cbd6cd765888ff418d01d98bd1ce9c2, type: 3}
   - {fileID: 8300000, guid: 3df9bbbc130ccb344af5f3fc793a630f, type: 3}
   - {fileID: 8300000, guid: 5174415e9879415498f7b0dd794d19c5, type: 3}
+  weaponSwitchSFX:
+  - {fileID: 8300000, guid: b82006fd955a49a28ff9386bb0ecb66e, type: 3}
+  - {fileID: 8300000, guid: f7de9b5187a84867982c0b254042f44f, type: 3}
+  - {fileID: 8300000, guid: a0a133751d664784b35f626bc3e243c0, type: 3}
+  jumpSFX: {fileID: 8300000, guid: 372a44c7c8e545799db194dd2a3268ed, type: 3}
+  landSFX: {fileID: 8300000, guid: 2c3aa48dcd1a416ead349736d3eed954, type: 3}
+  heavyLandSFX: {fileID: 8300000, guid: c48003cac8e24c1582241b6848fa0f52, type: 3}
   rollSFX: {fileID: 8300000, guid: 4e349dc959014a845b9aa317d1c2b7f0, type: 3}
   releaseArrowSFX:
   - {fileID: 8300000, guid: ec88629649970074bb8777ee1787280a, type: 3}

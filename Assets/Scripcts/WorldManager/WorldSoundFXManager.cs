@@ -17,6 +17,10 @@ public class WorldSoundFXManager : MonoBehaviour
     public AudioClip[] physicalDamageSFX;
 
     [Header("Action Sounds")]
+    public AudioClip[] weaponSwitchSFX;
+    public AudioClip jumpSFX;
+    public AudioClip landSFX;
+    public AudioClip heavyLandSFX;
     public AudioClip rollSFX;
     public AudioClip[] releaseArrowSFX;
     public AudioClip[] notchArrowSFX;

@@ -270,7 +270,24 @@ public class WorldSaveGameManager : MonoBehaviour
         player.SaveEquippedWeaponsToCurrentCharacterData(ref currentCharacterData);
         player.SaveQuickSlotItemsToCurrentCharacterData(ref currentCharacterData);
         player.SaveRangedProjectilesToCurrentCharacterData(ref currentCharacterData);
+        WriteCurrentCharacterData();
+    }
 
+    public void SaveLevelUp()
+    {
+        if (NetworkManager.Singleton.IsServer)
+        {
+            SaveHostGame();
+            return;
+        }
+
+        // Guests keep their own world position and progression.
+        player.SaveLevelProgress(currentCharacterData);
+        WriteCurrentCharacterData();
+    }
+
+    private void WriteCurrentCharacterData()
+    {
         var writer = new SaveFileDataWriter();
         writer.saveDataDirectoryPath = Application.persistentDataPath;
         writer.saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(currentCharacterSlotBeingUsed);
@@ -419,9 +436,35 @@ public class WorldSaveGameManager : MonoBehaviour
             localWorldPickUp.RefreshFromSave(currentCharacterData);
         }
 
-        player.LoadGameFromCurrentCharacterData(ref currentCharacterData);
+        StartCoroutine(LoadPlayerDataWhenReady(5f));
     }
 
+    private IEnumerator LoadPlayerDataWhenReady(float maxWaitTime)
+    {
+        // 带超时的等待：用 unscaledDeltaTime，避免暂停/慢动作影响超时判定
+        float elapsed = 0f;
+        while (player == null && elapsed < maxWaitTime)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        if (player == null)
+        {
+            Debug.LogWarning(
+                $"[LoadPlayerDataWhenReady] 等待 player 超时({maxWaitTime}s)，跳过加载。");
+            yield break;
+        }
+
+        if (currentCharacterData == null)
+        {
+            Debug.LogWarning(
+                "[LoadPlayerDataWhenReady] currentCharacterData 为空，跳过加载。");
+            yield break;
+        }
+
+        player.LoadGameFromCurrentCharacterData(ref currentCharacterData);
+    }
 
     public int GetWorldSceneIndex()
     {

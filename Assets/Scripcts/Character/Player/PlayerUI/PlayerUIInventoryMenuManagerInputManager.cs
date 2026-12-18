@@ -19,7 +19,7 @@ public class PlayerUIInventoryManagerInputManager : MonoBehaviour
         {
             playerControls = new PlayerControls();
 
-            playerControls.UI.B.performed += i => back = true;
+            playerControls.UI.B.started += i => back = true;
         }
 
         playerControls.Enable();
@@ -44,7 +44,7 @@ public class PlayerUIInventoryManagerInputManager : MonoBehaviour
             if (PlayerUIManager.instance.playerUIInventoryMenuManager.menu.activeSelf)
             {
                 playerUIInventoryMenuManager.CloseInventoryMenu();
-                PlayerUIManager.instance.playerUICharacterMenuManager.OpenCharacterMenu();
+                PlayerUIManager.instance.playerUICharacterMenuManager.ReturnToCharacterMenu();
             }
         }
     }

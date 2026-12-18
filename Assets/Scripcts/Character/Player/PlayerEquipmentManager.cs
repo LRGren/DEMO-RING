@@ -717,12 +717,40 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
             player.playerAnimatorManager.UpdateAnimatorController(player.playerInventoryManager.currentRightHandWeapon.weaponAnimator);
         }
     }
+    private void PlayWeaponSwitchSFX(bool slotChanged, WeaponItem previous, WeaponItem current)
+    {
+        if (!slotChanged)
+            return;
+
+        int unarmedID = WorldItemDatabase.instance.unarmedWeapon.itemID;
+        if ((previous == null || previous.itemID == unarmedID) && (current == null || current.itemID == unarmedID))
+            return;
+
+        var sounds = WorldSoundFXManager.instance;
+        if (sounds == null)
+            return;
+
+        var clip = sounds.ChooseRandomSFXFromArray(sounds.weaponSwitchSFX);
+        var audio = player.characterSoundFXManager;
+        if (clip != null)
+            audio.PlaySoundFX(clip, 0.5f, randomPitchRange: 0.03f, source: audio.movementAudioSource);
+    }
+
     public void SwitchRightWeapon()
     {
         if (!player.IsOwner)
             return;
 
         player.playerAnimatorManager.PlayerTargetActionAnimation("Swap_Right_Weapon_01", false, false, true, true);
+        var inventory = player.playerInventoryManager;
+        int previousIndex = inventory.rightWeaponIndex;
+        var previousWeapon = inventory.currentRightHandWeapon;
+        SelectNextRightWeapon();
+        PlayWeaponSwitchSFX(previousIndex != inventory.rightWeaponIndex, previousWeapon, inventory.currentRightHandWeapon);
+    }
+
+    private void SelectNextRightWeapon()
+    {
 
         //确认是否有其他武器，如果有，切换武器
         //如果没有，切换到空手
@@ -794,7 +822,7 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
 
         if (selectedWeapon == null && player.playerInventoryManager.rightWeaponIndex <= 2)
         {
-            SwitchRightWeapon();
+            SelectNextRightWeapon();
         }
     }
     public void RefreshRightWeapon()
@@ -864,6 +892,15 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
             return;
 
         player.playerAnimatorManager.PlayerTargetActionAnimation("Swap_Left_Weapon_01", false, false, true, true);
+        var inventory = player.playerInventoryManager;
+        int previousIndex = inventory.leftWeaponIndex;
+        var previousWeapon = inventory.currentLeftHandWeapon;
+        SelectNextLeftWeapon();
+        PlayWeaponSwitchSFX(previousIndex != inventory.leftWeaponIndex, previousWeapon, inventory.currentLeftHandWeapon);
+    }
+
+    private void SelectNextLeftWeapon()
+    {
 
         //确认是否有其他武器，如果有，切换武器
         //如果没有，切换到空手
@@ -932,7 +969,7 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
 
         if (selectedWeapon == null && player.playerInventoryManager.leftWeaponIndex <= 2)
         {
-            SwitchLeftWeapon();
+            SelectNextLeftWeapon();
         }
     }
     public void RefreshLeftWeapon()
@@ -1233,7 +1270,49 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
         if (pairedCollider != null)
             pairedCollider.EnableDamageCollider(chargedPoisePerHit);
 
-        player.characterSoundFXManager.PlaySoundFX(WorldSoundFXManager.instance.ChooseRandomSFXFromArray(weapon.wooshes));
+        // Keep the existing timing for clips that have not migrated yet.
+        if (UsesSwingEvents(weapon) && animationEvent != null && animationEvent.isFiredByAnimator)
+        {
+            foreach (var evt in animationEvent.animatorClipInfo.clip.events)
+                if (evt.functionName == nameof(PlayWeaponSwingSFX))
+                    return;
+        }
+
+        PlaySwingClip(weapon);
+    }
+
+    private static bool UsesSwingEvents(WeaponItem weapon)
+    {
+        return weapon.weaponClass == WeaponClass.CurvedSword
+            || weapon.weaponClass == WeaponClass.StraightSword
+            || weapon.weaponClass == WeaponClass.Greatsword
+            || weapon.weaponClass == WeaponClass.ColossalSword;
+    }
+
+    // Animation event: 0 = two-handed grip, 1 = right, 2 = left.
+    public void PlayWeaponSwingSFX(int hand)
+    {
+        var inventory = player.playerInventoryManager;
+        bool left = hand == 2 || (hand == 0 && player.playerNetworkManager.isTwoHandingLeftWeapon.Value);
+        var weapon = left ? inventory.currentLeftHandWeapon : inventory.currentRightHandWeapon;
+        if (weapon != null && UsesSwingEvents(weapon))
+            PlaySwingClip(weapon);
+    }
+
+    public void PlaySwordGroundSFX(AudioClip clip)
+    {
+        if (clip != null)
+            player.characterSoundFXManager.PlaySoundFX(clip, randomPitchRange: 0.04f);
+    }
+
+    private void PlaySwingClip(WeaponItem weapon)
+    {
+        if (weapon.wooshes == null || weapon.wooshes.Length == 0)
+            return;
+
+        var clip = WorldSoundFXManager.instance.ChooseRandomSFXFromArray(weapon.wooshes);
+        if (clip != null)
+            player.characterSoundFXManager.PlaySoundFX(clip);
     }
 
     public void OpenRightDamageCollider()

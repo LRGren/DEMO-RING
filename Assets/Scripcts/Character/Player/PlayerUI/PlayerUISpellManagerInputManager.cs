@@ -23,7 +23,7 @@ public class PlayerUISpellManagerInputManager : MonoBehaviour
         {
             playerControls = new PlayerControls();
 
-            playerControls.UI.B.performed += i => back = true;
+            playerControls.UI.B.started += i => back = true;
             playerControls.UI.X.performed += i => unequipedWeapon = true;
         }
 

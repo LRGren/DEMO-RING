@@ -139,7 +139,7 @@ public class TitleScreenManager : MonoBehaviour
     {
         titleScreenMainMenu.SetActive(true);
         titleScreenCharacterCreationMenu.SetActive(false);
-        PlayerUIManager.instance?.PlayCancelSoundFX();
+        PlayerUIManager.instance?.PlayMenuCloseSoundFX();
 
         mainMenuNewGameButton.Select();
     }
@@ -157,7 +157,7 @@ public class TitleScreenManager : MonoBehaviour
     {
         titleScreenMainMenu.SetActive(true);
         titleScreenLoadMenu.SetActive(false);
-        PlayerUIManager.instance?.PlayCancelSoundFX();
+        PlayerUIManager.instance?.PlayMenuCloseSoundFX();
 
         mainMenuLoadGameButton.Select();
     }
@@ -172,7 +172,7 @@ public class TitleScreenManager : MonoBehaviour
     public void CloseNoFreeCharacterSlotsPopUp()
     {
         noCharacterSlotsPopUp.SetActive(false);
-        PlayerUIManager.instance?.PlayCancelSoundFX();
+        PlayerUIManager.instance?.PlayMenuCloseSoundFX();
         mainMenuNewGameButton.Select();
     }
 
@@ -212,7 +212,7 @@ public class TitleScreenManager : MonoBehaviour
     {
         deleteCharacterSlotPopUp.SetActive(false);
         loadMenuReturnButton.Select();
-        PlayerUIManager.instance?.PlayCancelSoundFX();
+        PlayerUIManager.instance?.PlayMenuCloseSoundFX();
     }
 
     public void OpenClassSelectionMenu()
@@ -226,7 +226,7 @@ public class TitleScreenManager : MonoBehaviour
     {
         NAMEButton.Select();
         characterCreation_ClassSelectionMenu.SetActive(false);
-        PlayerUIManager.instance?.PlayCancelSoundFX();
+        PlayerUIManager.instance?.PlayMenuCloseSoundFX();
     }
 
     public void SelectStartingClass(string startingClass)
@@ -279,7 +279,7 @@ public class TitleScreenManager : MonoBehaviour
     public void CloseCharacterCustomizationMenu()
     {
         characterCreation_CharacterCustomizationMenu.SetActive(false);
-        PlayerUIManager.instance?.PlayCancelSoundFX();
+        PlayerUIManager.instance?.PlayMenuCloseSoundFX();
         NAMEButton.Select();
     }
 
@@ -293,7 +293,7 @@ public class TitleScreenManager : MonoBehaviour
 
     public void CloseCharacterNameInputMenu()
     {
-        PlayerUIManager.instance?.PlayCancelSoundFX();
+        PlayerUIManager.instance?.PlayMenuCloseSoundFX();
         HideCharacterNameInputMenu();
     }
 

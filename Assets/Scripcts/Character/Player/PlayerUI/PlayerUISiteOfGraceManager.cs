@@ -97,6 +97,7 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
         if (!mainMenu.activeSelf)
             return;
 
+        PlayerUIManager.instance?.PlayMenuCloseSoundFX();
         StartCoroutine(CloseTeleportMenuCoroutine());
 
         if (WorldSaveGameManager.instance.currentCharacterData.siteOfGraceActivated.ContainsKey(currentSiteOfGraceID)
@@ -122,6 +123,7 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
 
     public void CloseTeleportMenu()
     {
+        PlayerUIManager.instance?.PlayMenuCloseSoundFX();
         mainMenu.SetActive(true);
         teleportMenu.SetActive(false);
     }
@@ -139,6 +141,7 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
         SiteOfGraceInteractable targetSiteOfGrace = WorldObjectManager.instance.siteOfGraces.Find(sog => sog.siteOfGraceID == siteOfGraceID);
         if (targetSiteOfGrace != null && targetSiteOfGrace.teleportPosition != null)
         {
+            PlayerUIManager.instance.PlayConfirmSoundFX();
             StartCoroutine(CloseTeleportMenuCoroutine());
 
             UpdateCurrentSiteOfGraceID(siteOfGraceID);
@@ -198,6 +201,7 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
 
     public void CloseSpellMenu()
     {
+        PlayerUIManager.instance?.PlayMenuCloseSoundFX();
         mainMenu.SetActive(true);
         spellMenu.SetActive(false);
     }
@@ -214,6 +218,7 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
 
     public void CloseLevelUpMenu()
     {
+        PlayerUIManager.instance?.PlayMenuCloseSoundFX();
         mainMenu.SetActive(true);
         levelUpMenu.SetActive(false);
     }
@@ -366,13 +371,14 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
             player = NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerManager>();
 
         CalculateAndDisplayGoldCost();
-        if (!canUpgrade)
+        var save = WorldSaveGameManager.instance;
+        if (!canUpgrade || !save || save.player != player || save.currentCharacterData == null ||
+            player.playerNetworkManager.level.Value != currentPlayerAtrributeDraft.level ||
+            !player.playerNetworkManager.TrySpendGold(currentCost))
         {
             CancelLevelUp();
             return;
         }
-
-        player.playerNetworkManager.SendGoldReward(-currentCost);
         currentCost = 0;
 
         player.playerNetworkManager.level.Value = temporaryPlayerAtrributeDraft.level + deltaLevel;
@@ -394,11 +400,8 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
         player.playerEquipmentManager.RefreshUpgradedWeaponDamage(player.playerInventoryManager.currentRightHandWeapon);
         player.playerEquipmentManager.RefreshUpgradedWeaponDamage(player.playerInventoryManager.currentLeftHandWeapon);
 
-        // 更新右下角数量
-
         deltaLevel = 0;
-        // ApplyLevelUp() 末尾，写回等级和属性之后
-        WorldSaveGameManager.instance.SaveHostGame();
+        save.SaveLevelUp();
         InitializeCurrentPlayerAtrributeDraft();
     }
 
@@ -416,6 +419,7 @@ public class PlayerUISiteOfGraceManager : MonoBehaviour
 
     public void CloseWeaponMenu()
     {
+        PlayerUIManager.instance?.PlayMenuCloseSoundFX();
         mainMenu.SetActive(true);
         playerUIWeaponMenuManager.CloseMenu();
     }

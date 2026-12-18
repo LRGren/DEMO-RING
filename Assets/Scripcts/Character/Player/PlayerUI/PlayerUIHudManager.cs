@@ -368,7 +368,7 @@ public class PlayerUIHudManager : MonoBehaviour
     }
     public void ShowGoldAdditionText(int goldAdded)
     {
-        goldAdditionText.text = "+" + goldAdded.ToString();
+        goldAdditionText.text = goldAdded.ToString("+0;-0;0");
         StartCoroutine(FadeInThenFadeOutText(0.5f, 1f, goldAdditionText));
     }
     private IEnumerator UpdateGoldTextWithAnimation(int newGoldAmount, float duration)

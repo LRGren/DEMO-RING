@@ -713,6 +713,8 @@ public class PlayerUIEquipmentManager : MonoBehaviour
         PlayerManager player = NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerManager>();
         Item unequippedWeapon;
 
+        bool hasUnequipped = false;
+
         switch (PlayerUIManager.instance.playerUIEquipmentManager.currentSelectedEquipmentType)
         {
             case EquipmentType.RightWeapon01:
@@ -725,6 +727,7 @@ public class PlayerUIEquipmentManager : MonoBehaviour
                     if (unequippedWeapon.itemID != WorldItemDatabase.instance.unarmedWeapon.itemID)
                     {
                         player.playerInventoryManager.AddItemToInventory(unequippedWeapon);
+                        hasUnequipped = true;
                     }
                 }
 
@@ -742,6 +745,7 @@ public class PlayerUIEquipmentManager : MonoBehaviour
                     if (unequippedWeapon.itemID != WorldItemDatabase.instance.unarmedWeapon.itemID)
                     {
                         player.playerInventoryManager.AddItemToInventory(unequippedWeapon);
+                        hasUnequipped = true;
                     }
                 }
                 if (player.playerInventoryManager.rightWeaponIndex == 1)
@@ -758,6 +762,7 @@ public class PlayerUIEquipmentManager : MonoBehaviour
                     if (unequippedWeapon.itemID != WorldItemDatabase.instance.unarmedWeapon.itemID)
                     {
                         player.playerInventoryManager.AddItemToInventory(unequippedWeapon);
+                        hasUnequipped = true;
                     }
                 }
                 if (player.playerInventoryManager.rightWeaponIndex == 2)
@@ -774,6 +779,7 @@ public class PlayerUIEquipmentManager : MonoBehaviour
                     if (unequippedWeapon.itemID != WorldItemDatabase.instance.unarmedWeapon.itemID)
                     {
                         player.playerInventoryManager.AddItemToInventory(unequippedWeapon);
+                        hasUnequipped = true;
                     }
                 }
                 if (player.playerInventoryManager.leftWeaponIndex == 0)
@@ -790,6 +796,7 @@ public class PlayerUIEquipmentManager : MonoBehaviour
                     if (unequippedWeapon.itemID != WorldItemDatabase.instance.unarmedWeapon.itemID)
                     {
                         player.playerInventoryManager.AddItemToInventory(unequippedWeapon);
+                        hasUnequipped = true;
                     }
                 }
                 if (player.playerInventoryManager.leftWeaponIndex == 1)
@@ -806,6 +813,7 @@ public class PlayerUIEquipmentManager : MonoBehaviour
                     if (unequippedWeapon.itemID != WorldItemDatabase.instance.unarmedWeapon.itemID)
                     {
                         player.playerInventoryManager.AddItemToInventory(unequippedWeapon);
+                        hasUnequipped = true;
                     }
                 }
                 if (player.playerInventoryManager.leftWeaponIndex == 2)
@@ -820,6 +828,7 @@ public class PlayerUIEquipmentManager : MonoBehaviour
                     player.playerInventoryManager.headEquipment = null;
 
                     player.playerInventoryManager.AddItemToInventory(unequippedHeadEquipment);
+                    hasUnequipped = true;
                 }
                 player.playerEquipmentManager.LoadHeadEquipment(null);
                 break;
@@ -830,6 +839,7 @@ public class PlayerUIEquipmentManager : MonoBehaviour
                     player.playerInventoryManager.bodyEquipment = null;
 
                     player.playerInventoryManager.AddItemToInventory(unequippedBodyEquipment);
+                    hasUnequipped = true;
                 }
                 player.playerEquipmentManager.LoadBodyEquipment(null);
                 break;
@@ -840,6 +850,7 @@ public class PlayerUIEquipmentManager : MonoBehaviour
                     player.playerInventoryManager.handEquipment = null;
 
                     player.playerInventoryManager.AddItemToInventory(unequippedHandEquipment);
+                    hasUnequipped = true;
                 }
                 player.playerEquipmentManager.LoadHandEquipment(null);
                 break;
@@ -850,6 +861,7 @@ public class PlayerUIEquipmentManager : MonoBehaviour
                     player.playerInventoryManager.legEquipment = null;
 
                     player.playerInventoryManager.AddItemToInventory(unequippedLegEquipment);
+                    hasUnequipped = true;
                 }
                 player.playerEquipmentManager.LoadLegEquipment(null);
                 break;
@@ -860,6 +872,7 @@ public class PlayerUIEquipmentManager : MonoBehaviour
                     player.playerInventoryManager.mainProjectile = null;
 
                     player.playerInventoryManager.AddItemToInventory(unequippedMainProjectile);
+                    hasUnequipped = true;
                 }
                 SetMainProjectileCountText(0, false);
                 player.playerEquipmentManager.LoadMainProjectileEquipment(null);
@@ -871,6 +884,7 @@ public class PlayerUIEquipmentManager : MonoBehaviour
                     player.playerInventoryManager.secondaryProjectile = null;
 
                     player.playerInventoryManager.AddItemToInventory(unequippedSecondaryProjectile);
+                    hasUnequipped = true;
                 }
                 SetSecondaryProjectileCountText(0, false);
                 player.playerEquipmentManager.LoadSecondaryProjectileEquipment(null);
@@ -892,6 +906,7 @@ public class PlayerUIEquipmentManager : MonoBehaviour
                     player.playerInventoryManager.quickSlotItemInventory[quickSlotIndex] = null;
 
                     player.playerInventoryManager.AddItemToInventory(unequippedQuickSlotItem);
+                    hasUnequipped = true;
                 }
 
                 SetQuickSlotCountText(currentSelectedEquipmentType, 0, false);
@@ -903,6 +918,9 @@ public class PlayerUIEquipmentManager : MonoBehaviour
                 player.playerInventoryManager.SetItemInQuickSlot(null, quickSlotIndex);
                 break;
         }
+
+        if (hasUnequipped)
+            PlayerUIManager.instance.PlayUnequipSoundFX();
 
         RefreshMenu();
 

@@ -98,6 +98,18 @@ public class CharacterSoundFXManager : MonoBehaviour
         source.PlayOneShot(soundFX, volume);
     }
 
+    public virtual void PlayJumpSFX()
+    {
+        PlaySoundFX(WorldSoundFXManager.instance.jumpSFX, 0.32f, randomPitchRange: 0.04f, source: movementAudioSource);
+    }
+
+    public virtual void PlayLandSFX(bool heavy)
+    {
+        var sounds = WorldSoundFXManager.instance;
+        PlaySoundFX(heavy ? sounds.heavyLandSFX : sounds.landSFX, heavy ? 0.52f : 0.38f,
+            randomPitchRange: 0.04f, source: movementAudioSource);
+    }
+
     public void PlayRollSFX()
     {
         PlaySoundFX(WorldSoundFXManager.instance.rollSFX, source: movementAudioSource);

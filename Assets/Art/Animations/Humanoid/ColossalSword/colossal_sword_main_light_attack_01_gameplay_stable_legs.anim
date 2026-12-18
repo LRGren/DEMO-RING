@@ -82259,6 +82259,13 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
+  - time: 0.6583333
+    functionName: PlayWeaponSwingSFX
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 1
+    messageOptions: 0
   - time: 0.7
     functionName: DisableRotate
     data: 
@@ -82284,6 +82291,13 @@ AnimationClip:
     functionName: CloseDamageCollider
     data: 
     objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0.8666666
+    functionName: PlaySwordGroundSFX
+    data: 
+    objectReferenceParameter: {fileID: 8300000, guid: c83ccdd9304d419c9d88d2371862dca1, type: 3}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0

@@ -155,6 +155,20 @@ public class PlayerNetworkManager : CharacterNetworkManager
         currentFocusPoints.Value = maxFocus.Value;
     }
 
+    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Owner, Delivery = RpcDelivery.Unreliable)]
+    public void PlayJumpSoundRpc()
+    {
+        if (player && player.characterSoundFXManager)
+            player.characterSoundFXManager.PlayJumpSFX();
+    }
+
+    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Owner, Delivery = RpcDelivery.Unreliable)]
+    public void PlayLandingSoundRpc(bool heavy)
+    {
+        if (player && player.characterSoundFXManager)
+            player.characterSoundFXManager.PlayLandSFX(heavy);
+    }
+
     public void UpdateCurrentGold(int newGoldAmount)
     {
         currentGold.Value = newGoldAmount;
@@ -174,7 +188,24 @@ public class PlayerNetworkManager : CharacterNetworkManager
         if (!IsOwner)
             return;
 
-        UpdateCurrentGold(currentGold.Value + amount);
+        ApplyGoldChange(amount);
+    }
+
+    public bool TrySpendGold(int cost)
+    {
+        if (!IsOwner || !IsSpawned || cost <= 0 || currentGold.Value < cost)
+            return false;
+
+        ApplyGoldChange(-cost);
+        return true;
+    }
+
+    private void ApplyGoldChange(int amount)
+    {
+        int previousGold = currentGold.Value;
+        UpdateCurrentGold(previousGold + amount);
+        if (currentGold.Value != previousGold && PlayerUIManager.instance)
+            PlayerUIManager.instance.PlayRuinChangedSoundFX();
 
         var ui = PlayerUIManager.instance;
         if (ui && ui.playerUIHudManager)

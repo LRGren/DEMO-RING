@@ -162,7 +162,10 @@ public class PlayerUISpellManager : MonoBehaviour
         if (selected != null)
         {
             if (selected.GetComponent<UI_SpellInventorySlot>() && !selected.GetComponent<UI_SpellInventorySlot>().isEquippedSlot)
+            {
+                PlayerUIManager.instance.PlayMenuCloseSoundFX();
                 equippedSpells[currentSelectedSlotIndex].GetComponent<Button>().Select();
+            }
             else if (selected.GetComponent<UI_SpellInventorySlot>() && selected.GetComponent<UI_SpellInventorySlot>().isEquippedSlot)
                 PlayerUIManager.instance.playerUISiteOfGraceManager.CloseSpellMenu();
         }

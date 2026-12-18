@@ -18,6 +18,9 @@ public class UI_AshOfWar : MonoBehaviour
     {
         var menu = PlayerUIManager.instance.playerUISiteOfGraceManager.playerUIWeaponMenuManager;
         if (menu.currentWeaponSlot != null && menu.currentWeaponSlot.ApplyAshOfWar(ashOfWar, sourceWeapon))
-            menu.CloseSwitchAshOfWarMenu();
+        {
+            PlayerUIManager.instance.PlayExchangeAshOfWarSoundFX();
+            menu.HideSwitchAshOfWarMenu();
+        }
     }
 }

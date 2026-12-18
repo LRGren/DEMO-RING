@@ -197,7 +197,7 @@ public class PlayerInputManager : MonoBehaviour
             playerControls.PlayerActions.X.performed += i => use_Item_Input = true;
 
             //UI Inputs
-            playerControls.UI.Start.performed += i => openCharacterMenuInput = true;
+            playerControls.UI.Start.started += i => openCharacterMenuInput = true;
 
             // Other Check
             playerControls.PlayerActions.RBChanneling.performed += i => isChannelingSpell_Right = true;

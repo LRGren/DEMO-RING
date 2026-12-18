@@ -23,7 +23,8 @@ $py = '..\..\.venv-audio\Scripts\python.exe'
 
 ## 网页改名导出
 
-双击 Review.cmd 打开最近一次完成的报告，或把含 results.json 的报告文件夹拖到 Review.cmd。Match.cmd 匹配后也会自动开启本机服务。使用期间保持命令窗口打开，结束时按 Ctrl+C。直接打开 index.html 只可试听。
+双击 Review.cmd 打开最近一次完成的报告，或把含 results.json 的报告文件夹拖到 Review.cmd。Match.cmd 匹配后也会自动开启本机服务。使用期间保持命令窗口打开，结束时按 Ctrl+C。直接打开 index.html 可调整起止时间试听预览音轨。双击报告目录的 Open.cmd 可从原视频选段并导出。
 展开时间点，在候选旁输入新文件名，回车或点击“改名导出”。原始文件按原格式复制到 D:\Gamings\eldenring\unpack\content\sound\output，重名自动加 (2)、(3) 等。页面中同一来源同步显示导出状态，刷新后状态清空，已导出文件保留。修改 review.py 的 OUTPUT 可更换目录。运行 python test_export.py 测试接口。
 
 展开时间点可编辑原视频音轨起止秒数，点击“听录像片段”复核，再导出 WAV。默认从起音前 0.25 秒到起音后 1.6 秒，最长 60 秒，超出结尾时截到音轨末尾。保留录制时的混音。
+

@@ -46,7 +46,7 @@ input{background:#101618;border:1px solid #48645d;color:white;border-radius:6px;
     page.append("""<script>
 const p=document.querySelector('audio'), info=document.querySelector('#status');
 const local=location.protocol==='file:', groups=new Map();
-if(local) document.querySelector('#folder').textContent='要改名导出，请双击 Tools/AudioFinder/Review.cmd 打开 UI 报告。其他报告请将报告文件夹拖到 Review.cmd。';
+if(local) document.querySelector('#folder').textContent='当前使用预览音轨，可调整时间试听。要从原视频导出，请双击本目录的 Open.cmd，或将报告文件夹拖到 Review.cmd。';
 for(const row of document.querySelectorAll('.row')){
  const path=row.dataset.path, box=row.querySelector('input'), save=row.querySelector('.save');
  if(!groups.has(path)) groups.set(path,[]);
@@ -72,7 +72,12 @@ for(const row of document.querySelectorAll('.row')){
 }
 let blob, generation=0;
 for(const form of document.querySelectorAll('.segment')){
- if(local){form.querySelectorAll('label,input,[type=submit]').forEach(el=>el.hidden=true);continue}
+ if(local){
+   form.querySelector('[name=titleText]').hidden=true;
+   form.querySelector('[type=submit]').hidden=true;
+   form.onsubmit=e=>{e.preventDefault();form.querySelector('button').click()};
+   continue;
+ }
  const [listen,save]=form.querySelectorAll('button'), result=form.querySelector('output');
  async function request(preview){
    if(!form.reportValidity())return;
@@ -106,11 +111,24 @@ generation++;
 p.pause();end=Infinity;
 p.src=btn.dataset.url||'reference.wav';
 info.textContent=btn.dataset.url?btn.parentElement.textContent:'录像 '+t+' 秒';
-if(t!==undefined){p.currentTime=Math.max(0,t-.25);end=t+1.6}
+if(t!==undefined){
+ const form=btn.closest('form');
+ const start=form.elements.namedItem('start').valueAsNumber;
+ const stop=form.elements.namedItem('stop').valueAsNumber;
+ if(!form.reportValidity()||!(stop>start)||stop-start>60){
+   info.textContent='结束时间须晚于开始时间，单段最长 60 秒';return;
+ }
+ info.textContent='预览音轨 '+start+' – '+stop+' 秒';
+ p.src='reference.wav#t='+start+','+stop;
+ p.currentTime=start;end=stop;
+}
 p.play().catch(e=>info.textContent=e.message);
 }
 </script></html>""")
     (out/"index.html").write_text("\n".join(page),"utf8")
+
+    if out.resolve().parent == Path(__file__).resolve().parent/"runs":
+        (out/"Open.cmd").write_text('@echo off\n"%~dp0..\\..\\Review.cmd" "%~dp0."\n',encoding="ascii")
 
 def shortlist(report,out):
     import json

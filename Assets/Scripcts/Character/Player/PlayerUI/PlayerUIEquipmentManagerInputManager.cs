@@ -24,7 +24,7 @@ public class PlayerUIEquipmentManagerInputManager : MonoBehaviour
             playerControls = new PlayerControls();
 
             playerControls.UI.X.performed += i => unequipedWeapon = true;
-            playerControls.UI.B.performed += i => back = true;
+            playerControls.UI.B.started += i => back = true;
         }
 
         playerControls.Enable();
@@ -52,6 +52,7 @@ public class PlayerUIEquipmentManagerInputManager : MonoBehaviour
                 if (PlayerUIManager.instance.playerUIEquipmentManager.equipmentInventoryWindow.activeSelf)
                 {
                     playerUIEquipmentManager.FromEquipmentInventoryWindowBackToEquipmentMenu();
+                    PlayerUIManager.instance.PlayMenuCloseSoundFX();
                     playerUIEquipmentManager.RefreshMenu();
                 }
                 return;
@@ -67,12 +68,13 @@ public class PlayerUIEquipmentManagerInputManager : MonoBehaviour
             if (PlayerUIManager.instance.playerUIEquipmentManager.equipmentInventoryWindow.activeSelf)
             {
                 playerUIEquipmentManager.FromEquipmentInventoryWindowBackToEquipmentMenu();
+                PlayerUIManager.instance.PlayMenuCloseSoundFX();
                 playerUIEquipmentManager.RefreshMenu();
             }
             else if (PlayerUIManager.instance.playerUIEquipmentManager.menu.activeSelf)
             {
                 PlayerUIManager.instance.playerUIEquipmentManager.CloseEquipmentMenu();
-                PlayerUIManager.instance.playerUICharacterMenuManager.OpenCharacterMenu();
+                PlayerUIManager.instance.playerUICharacterMenuManager.ReturnToCharacterMenu();
             }
         }
     }

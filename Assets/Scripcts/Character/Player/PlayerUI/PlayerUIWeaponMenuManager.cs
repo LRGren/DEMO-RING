@@ -92,6 +92,7 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
 
     public void CloseChoicePopUp()
     {
+        PlayerUIManager.instance?.PlayMenuCloseSoundFX();
         choicePopUp.SetActive(false);
         ashOfWarSelectWindow.SetActive(false);
 
@@ -143,6 +144,12 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
     }
 
     public void CloseSwitchAshOfWarMenu()
+    {
+        PlayerUIManager.instance?.PlayMenuCloseSoundFX();
+        HideSwitchAshOfWarMenu();
+    }
+
+    public void HideSwitchAshOfWarMenu()
     {
         ashOfWarSelectWindow.SetActive(false);
         choicePopUp.SetActive(false);
@@ -262,6 +269,7 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
 
     public void CloseUpgradeWeaponMenu()
     {
+        PlayerUIManager.instance?.PlayMenuCloseSoundFX();
         upgradeWeaponMenu.SetActive(false);
         choicePopUp.SetActive(false);
         ashOfWarSelectWindow.SetActive(false);
@@ -412,6 +420,7 @@ public class PlayerUIWeaponMenuManager : MonoBehaviour
         }
 
         weapon.weaponLevel = nextSettings.targetWeaponLevel;
+        PlayerUIManager.instance.PlayConfirmSoundFX();
         player.playerEquipmentManager.RefreshUpgradedWeaponDamage(weapon);
 
         if (network.IsServer)

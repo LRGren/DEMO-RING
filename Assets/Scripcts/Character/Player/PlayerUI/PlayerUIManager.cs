@@ -33,6 +33,12 @@ public class PlayerUIManager : MonoBehaviour
     public AudioClip cancelSFX;
     public AudioClip errorSFX;
 
+    public AudioClip equipSFX;
+    public AudioClip unequipSFX;
+
+    public AudioClip ruinChangedSFX;
+    public AudioClip exchangeAshOfWarSFX;
+
     private GameObject lastSelectedObject;
 
     private void Awake()
@@ -79,8 +85,15 @@ public class PlayerUIManager : MonoBehaviour
         uiAudioSource.PlayOneShot(clip);
     }
 
+    private int lastMenuCloseFrame = -1;
+
     public void PlayMenuCloseSoundFX()
     {
+        // CloseAllWindows can close multiple panels in one frame.
+        if (lastMenuCloseFrame == Time.frameCount)
+            return;
+
+        lastMenuCloseFrame = Time.frameCount;
         lastSelectedObject = null;
         PlayUISoundFX(menuCloseSFX);
     }
@@ -108,6 +121,29 @@ public class PlayerUIManager : MonoBehaviour
     {
         lastSelectedObject = null;
         PlayUISoundFX(errorSFX);
+    }
+
+    public void PlayEquipSoundFX()
+    {
+        lastSelectedObject = null;
+        PlayUISoundFX(equipSFX);
+    }
+
+    public void PlayUnequipSoundFX()
+    {
+        lastSelectedObject = null;
+        PlayUISoundFX(unequipSFX);
+    }
+
+    public void PlayRuinChangedSoundFX()
+    {
+        PlayUISoundFX(ruinChangedSFX);
+    }
+
+    public void PlayExchangeAshOfWarSoundFX()
+    {
+        lastSelectedObject = null;
+        PlayUISoundFX(exchangeAshOfWarSFX);
     }
 
     void LateUpdate()

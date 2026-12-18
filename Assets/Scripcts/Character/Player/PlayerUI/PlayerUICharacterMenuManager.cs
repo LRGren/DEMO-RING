@@ -21,9 +21,20 @@ public class PlayerUICharacterMenuManager : MonoBehaviour
 
     public void OpenCharacterMenu()
     {
+        PlayerUIManager.instance.PlayMainMenuOpenSoundFX();
+        ShowCharacterMenu();
+    }
+
+    public void ReturnToCharacterMenu()
+    {
+        PlayerUIManager.instance.PlayMenuCloseSoundFX();
+        ShowCharacterMenu();
+    }
+
+    private void ShowCharacterMenu()
+    {
         playerUIHudManager.ToggleHUD(false);
         PlayerUIManager.instance.menuWindowIsOpen = true;
-        PlayerUIManager.instance.PlayMainMenuOpenSoundFX();
         menu.SetActive(true);
     }
 

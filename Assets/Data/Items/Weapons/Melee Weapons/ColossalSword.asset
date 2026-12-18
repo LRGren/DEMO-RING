@@ -82,8 +82,9 @@ MonoBehaviour:
   oh_LB_Block_Action: {fileID: 11400000, guid: 4609420e1337d1c4d8e66d9d718e80eb, type: 2}
   ashOfWar_Action: {fileID: 0}
   wooshes:
-  - {fileID: 8300000, guid: 482611fe6bc559142a00be6e726b4862, type: 3}
-  - {fileID: 8300000, guid: 4d4ef7516a431934681038a3dc391e55, type: 3}
+  - {fileID: 8300000, guid: 38684956a25b49279e2f938529ec174d, type: 3}
+  - {fileID: 8300000, guid: d6e373fe972a426da9d9898d21b3e25d, type: 3}
+  - {fileID: 8300000, guid: 4863dc8276c04c74a74edfd20e431102, type: 3}
   blocks:
   - {fileID: 8300000, guid: 738e3bff6c9edfe409dcb5b68d82d66a, type: 3}
   weaponUpgradeSettings:

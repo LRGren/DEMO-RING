@@ -812,6 +812,10 @@ MonoBehaviour:
   confirmSFX: {fileID: 8300000, guid: dede664d62e647d47b965f6d858ba37d, type: 3}
   cancelSFX: {fileID: 8300000, guid: 98683178d8a749cfb8fc3d6fd2cfd1ac, type: 3}
   errorSFX: {fileID: 8300000, guid: d2123325aca41894996e5b90e3d199f2, type: 3}
+  equipSFX: {fileID: 8300000, guid: 36a2ea8c231f2fd4ba7c14d52f3140da, type: 3}
+  unequipSFX: {fileID: 8300000, guid: 81a78941560925248a4d90059a445b7e, type: 3}
+  ruinChangedSFX: {fileID: 8300000, guid: a14728eee2683194b95e3124fd869169, type: 3}
+  exchangeAshOfWarSFX: {fileID: 8300000, guid: 4680bc58cd5bd054a801c799e8102b49, type: 3}
 --- !u!223 &6243521782692426510
 Canvas:
   m_ObjectHideFlags: 0
@@ -24216,7 +24220,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 477136925202440096}
         m_TargetAssemblyTypeName: PlayerUICharacterMenuManager, Assembly-CSharp
-        m_MethodName: OpenCharacterMenu
+        m_MethodName: ReturnToCharacterMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

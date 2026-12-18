@@ -228,6 +228,7 @@ public class UI_EquipmentInventorySlot : MonoBehaviour
         {
             player.playerNetworkManager.isTwoHandingWeapon.Value = false;
         }
+        PlayerUIManager.instance.PlayEquipSoundFX();
         PlayerUIManager.instance.playerUIEquipmentManager.FromEquipmentInventoryWindowBackToEquipmentMenu();
     }
 

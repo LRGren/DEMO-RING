@@ -26,6 +26,12 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     [SerializeField] private float freeFallSpeed = 2f;
     [SerializeField, Min(0f)] private float lateJumpAttackWindow = 0.55f;
 
+    [Header("Landing Audio")]
+    [SerializeField, Min(0f)] private float minLandingAirTime = 0.15f;
+    [SerializeField, Min(0f)] private float heavyLandingAirTime = 0.95f;
+    private bool landingAudioReady;
+    private float landingAirTime;
+
     private WeaponItem queuedJumpWeapon;
     private WeaponItem queuedRightWeapon;
     private WeaponItem queuedLeftWeapon;
@@ -55,6 +61,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     protected override void Update()
     {
         base.Update();
+        UpdateLandingAudio();
 
         if (player.IsOwner)
         {
@@ -526,11 +533,41 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         queuedLeftWeapon = null;
     }
 
+    // Sample after controller.Move. The ground-check sphere can touch down early.
+    private void UpdateLandingAudio()
+    {
+        var controller = player.characterController;
+        if (!player.IsSpawned || !player.IsOwner || player.isDead.Value ||
+            !controller || !controller.enabled || !controller.gameObject.activeInHierarchy)
+        {
+            landingAudioReady = false;
+            landingAirTime = 0f;
+            return;
+        }
+
+        if (!controller.isGrounded)
+        {
+            if (landingAudioReady)
+                landingAirTime += Time.deltaTime;
+            return;
+        }
+
+        // Ignore the initial drop while spawning and short gaps on steps.
+        landingAudioReady = true;
+        if (landingAirTime > 0f && landingAirTime >= minLandingAirTime)
+            player.playerNetworkManager.PlayLandingSoundRpc(landingAirTime >= heavyLandingAirTime);
+
+        landingAirTime = 0f;
+    }
+
     public void ApplyJumpVelocity()
     {
         player.playerCombatManager.EnableCanPerformJumpAttack();
 
         yVelocity.y = Mathf.Sqrt(jumpHeight * -2 * gravityForce);
+
+        if (player.IsSpawned && player.IsOwner && !player.isDead.Value)
+            player.playerNetworkManager.PlayJumpSoundRpc();
     }
 
     public void ChangeRotationSpeed(float newRotationSpeed)

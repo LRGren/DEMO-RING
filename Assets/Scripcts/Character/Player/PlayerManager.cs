@@ -463,6 +463,20 @@ public class PlayerManager : CharacterManager
         playerNetworkManager.currentSpellID.Value = playerInventoryManager.currentSpell != null ? playerInventoryManager.currentSpell.itemID : -1;
     }
 
+    public void SaveLevelProgress(CharacterSaveData currentCharacterSaveData)
+    {
+        currentCharacterSaveData.currentGold = playerNetworkManager.currentGold.Value;
+        currentCharacterSaveData.level = playerNetworkManager.level.Value;
+        currentCharacterSaveData.vigor = playerNetworkManager.vigor.Value;
+        currentCharacterSaveData.endurance = playerNetworkManager.endurance.Value;
+        currentCharacterSaveData.mind = playerNetworkManager.mind.Value;
+        currentCharacterSaveData.strength = playerNetworkManager.strength.Value;
+        currentCharacterSaveData.dexterity = playerNetworkManager.dexterity.Value;
+        currentCharacterSaveData.intelligence = playerNetworkManager.intelligence.Value;
+        currentCharacterSaveData.faith = playerNetworkManager.faith.Value;
+        currentCharacterSaveData.arcane = playerNetworkManager.arcane.Value;
+    }
+
     public void SaveGameToCurrentCharacterData(ref CharacterSaveData currentCharacterSaveData)
     {
         currentCharacterSaveData.sceneIndex = SceneManager.GetActiveScene().buildIndex;
@@ -477,21 +491,11 @@ public class PlayerManager : CharacterManager
         currentCharacterSaveData.yPosition = transform.position.y;
         currentCharacterSaveData.zPosition = transform.position.z;
 
-        currentCharacterSaveData.currentGold = playerNetworkManager.currentGold.Value;
+        SaveLevelProgress(currentCharacterSaveData);
 
         currentCharacterSaveData.currentHealth = playerNetworkManager.currentHealth.Value;
         currentCharacterSaveData.currentStamina = playerNetworkManager.currentStamina.Value;
         currentCharacterSaveData.currentFocus = playerNetworkManager.currentFocusPoints.Value;
-
-        currentCharacterSaveData.level = playerNetworkManager.level.Value;
-        currentCharacterSaveData.vigor = playerNetworkManager.vigor.Value;
-        currentCharacterSaveData.endurance = playerNetworkManager.endurance.Value;
-        currentCharacterSaveData.mind = playerNetworkManager.mind.Value;
-        currentCharacterSaveData.strength = playerNetworkManager.strength.Value;
-        currentCharacterSaveData.dexterity = playerNetworkManager.dexterity.Value;
-        currentCharacterSaveData.intelligence = playerNetworkManager.intelligence.Value;
-        currentCharacterSaveData.faith = playerNetworkManager.faith.Value;
-        currentCharacterSaveData.arcane = playerNetworkManager.arcane.Value;
 
         currentCharacterSaveData.siteOfGraceActivated = WorldSaveGameManager.instance.currentCharacterData.siteOfGraceActivated;
 

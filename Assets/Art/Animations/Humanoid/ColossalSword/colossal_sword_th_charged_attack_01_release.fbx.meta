@@ -99,6 +99,13 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
+      - time: 0.15350878
+        functionName: PlayWeaponSwingSFX
+        data:
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
       - time: 0.1754386
         functionName: DisableRotate
         data:
@@ -124,6 +131,13 @@ ModelImporter:
         functionName: CloseDamageCollider
         data:
         objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.24561404
+        functionName: PlaySwordGroundSFX
+        data:
+        objectReferenceParameter: {fileID: 8300000, guid: c83ccdd9304d419c9d88d2371862dca1, type: 3}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
@@ -177,6 +191,13 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
+      - time: 0.17229729
+        functionName: PlayWeaponSwingSFX
+        data:
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
       - time: 0.18918919
         functionName: DisableRotate
         data:
@@ -202,6 +223,13 @@ ModelImporter:
         functionName: CloseDamageCollider
         data:
         objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.24324324
+        functionName: PlaySwordGroundSFX
+        data:
+        objectReferenceParameter: {fileID: 8300000, guid: dbd23058adf9444ab37c89acd444bb79, type: 3}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
