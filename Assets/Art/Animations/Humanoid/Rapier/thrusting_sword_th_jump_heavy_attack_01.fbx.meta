@@ -127,6 +127,13 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
+      - time: 0.63176470
+        functionName: PlayWeaponSwingSFX
+        data:
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
       - time: 0.70588235
         functionName: DrainStaminaBasedOnAttack
         data:

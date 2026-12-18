@@ -174,21 +174,44 @@ public class PlayerNetworkManager : CharacterNetworkManager
         currentGold.Value = newGoldAmount;
     }
 
-    public void SendGoldReward(int amount)
+    public void SendGoldReward(int amount, bool bossReward = false, AICharacterManager criticalVictim = null)
     {
         if (!IsServer || !IsSpawned)
             return;
 
-        GrantGoldRewardRpc(amount, RpcTarget.Single(OwnerClientId, RpcTargetUse.Temp));
+        // Keep the payout on the recipient so hiding the corpse cannot cancel it.
+        if (amount > 0)
+            StartCoroutine(GrantGoldAfterDeath(amount, bossReward, OwnerClientId, criticalVictim));
+    }
+
+    private IEnumerator GrantGoldAfterDeath(int amount, bool bossReward, ulong recipient, AICharacterManager criticalVictim)
+    {
+        // Critical damage lands before the victim transitions into the death animation.
+        // Bound the wait in case the animator is culled or the event is skipped.
+        float deadline = Time.time + 7f;
+        while (criticalVictim && criticalVictim.IsSpawned && criticalVictim.isDead.Value &&
+               criticalVictim.isActiveAndEnabled && criticalVictim.characterSoundFXManager &&
+               !criticalVictim.characterSoundFXManager.DeathAnimationStarted && Time.time < deadline)
+        {
+            yield return null;
+        }
+
+        yield return new WaitForSeconds(1.5f);
+        if (!IsSpawned || !IsServer || OwnerClientId != recipient)
+            yield break;
+
+        GrantGoldRewardRpc(amount, bossReward, RpcTarget.Single(recipient, RpcTargetUse.Temp));
     }
 
     [Rpc(SendTo.SpecifiedInParams, InvokePermission = RpcInvokePermission.Server)]
-    private void GrantGoldRewardRpc(int amount, RpcParams rpcParams = default)
+    private void GrantGoldRewardRpc(int amount, bool bossReward, RpcParams rpcParams = default)
     {
         if (!IsOwner)
             return;
 
         ApplyGoldChange(amount);
+        if (bossReward && WorldSaveGameManager.instance)
+            WorldSaveGameManager.instance.SaveLevelUp();
     }
 
     public bool TrySpendGold(int cost)
@@ -204,10 +227,15 @@ public class PlayerNetworkManager : CharacterNetworkManager
     {
         int previousGold = currentGold.Value;
         UpdateCurrentGold(previousGold + amount);
-        if (currentGold.Value != previousGold && PlayerUIManager.instance)
-            PlayerUIManager.instance.PlayRuinChangedSoundFX();
-
         var ui = PlayerUIManager.instance;
+        if (ui && currentGold.Value != previousGold)
+        {
+            if (amount > 0 && ui.runeGainSFX)
+                ui.PlayUISoundFX(ui.runeGainSFX);
+            else
+                ui.PlayRuinChangedSoundFX();
+        }
+
         if (ui && ui.playerUIHudManager)
         {
             ui.playerUIHudManager.ShowGoldAdditionText(amount);

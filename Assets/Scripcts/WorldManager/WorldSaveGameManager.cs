@@ -453,6 +453,7 @@ public class WorldSaveGameManager : MonoBehaviour
         {
             Debug.LogWarning(
                 $"[LoadPlayerDataWhenReady] 等待 player 超时({maxWaitTime}s)，跳过加载。");
+            LoadWorldScene(worldSceneIndex); // 尝试重新加载场景
             yield break;
         }
 

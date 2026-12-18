@@ -153,6 +153,12 @@ public class AICharacterManager : CharacterManager
 
     public override IEnumerator ProcessDeathEvent(bool manuallySelectedDeathAnimation = false)
     {
+        ScheduleGoldRewards();
+        return base.ProcessDeathEvent(manuallySelectedDeathAnimation);
+    }
+
+    protected void ScheduleGoldRewards()
+    {
         if (IsServer)
         {
             foreach (var client in NetworkManager.ConnectedClientsList)
@@ -162,10 +168,9 @@ public class AICharacterManager : CharacterManager
                     continue;
 
                 int randomGoldDrop = Random.Range(goldDropAmount - goldDropRandomRange, goldDropAmount + goldDropRandomRange);
-                player.SendGoldReward(randomGoldDrop);
+                player.SendGoldReward(randomGoldDrop, this is AIBossCharacterManager,
+                    characterNetworkManager.isBeingRiposted.Value ? this : null);
             }
         }
-
-        return base.ProcessDeathEvent(manuallySelectedDeathAnimation);
     }
 }

@@ -148,6 +148,9 @@ public class CharacterNetworkManager : NetworkBehaviour
 
     public virtual void OnIsDeadChanged(bool old, bool newStatus)
     {
+        if (!newStatus && character.characterSoundFXManager)
+            character.characterSoundFXManager.ResetDeathSFX();
+
         character.characterCombatManager.CloseAllDamageColliders();
         character.animator.SetBool("isDead", character.isDead.Value);
     }

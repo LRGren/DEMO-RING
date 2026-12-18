@@ -135,6 +135,13 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
+      - time: 0.28888889
+        functionName: PlayWeaponSwingSFX
+        data:
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
       - time: 0.33333333
         functionName: OpenDamageCollider
         data:
@@ -156,7 +163,7 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.61111111
+      - time: 0.57407407
         functionName: EnableDoCombo
         data:
         objectReferenceParameter: {instanceID: 0}
@@ -199,6 +206,13 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
+      - time: 0.30000000
+        functionName: PlayWeaponSwingSFX
+        data:
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
       - time: 0.35714286
         functionName: OpenDamageCollider
         data:
@@ -220,7 +234,7 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.71428571
+      - time: 0.64285714
         functionName: EnableDoCombo
         data:
         objectReferenceParameter: {instanceID: 0}

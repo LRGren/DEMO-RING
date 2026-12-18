@@ -45,6 +45,9 @@ public class DoorInteractable : Interactable
             return;
         // 播放开门动画
         doorAnimator.SetTrigger("Open");
+        var sounds = WorldSoundFXManager.instance;
+        if (sounds)
+            sounds.PlayInteractionSFX(sounds.doorOpenSFX, centerTransform ? centerTransform.position : doorAnimator.transform.position);
 
         // 关闭交互
         interactableCollider.enabled = false;

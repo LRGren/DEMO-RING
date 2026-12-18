@@ -79,6 +79,9 @@ public class TreasureChestInteractable : Interactable
         // Play the opening animation
         player.playerAnimatorManager.PlayerTargetActionAnimation(openAnimationName, true);
         chestAnimation.Play();
+        var sounds = WorldSoundFXManager.instance;
+        if (sounds)
+            sounds.PlayInteractionSFX(sounds.chestOpenSFX, treasureSpawnPoint.position);
         player.playerNetworkManager.HideWeaponsServerRpc();
 
         isOpened = true;

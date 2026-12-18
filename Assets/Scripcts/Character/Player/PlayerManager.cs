@@ -285,6 +285,8 @@ public class PlayerManager : CharacterManager
     {
         if (IsOwner)
         {
+            if (WorldSoundFXManager.instance) WorldSoundFXManager.instance.OnLocalPlayerDeath();
+            if (PlayerUIManager.instance) PlayerUIManager.instance.playerUIPopUpManager.HideLocation();
             if (playerCombatManager.isChannelingSpell)
                 playerCombatManager.StopChannelingSpell(false);
         }
@@ -314,6 +316,7 @@ public class PlayerManager : CharacterManager
             playerAnimatorManager.PlayerTargetActionAnimation("Empty", false);
 
             isDead.Value = false;
+            if (PlayerUIManager.instance) PlayerUIManager.instance.playerUIPopUpManager.ShowLocation();
         }
     }
 

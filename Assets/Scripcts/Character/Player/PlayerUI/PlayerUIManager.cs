@@ -37,6 +37,7 @@ public class PlayerUIManager : MonoBehaviour
     public AudioClip unequipSFX;
 
     public AudioClip ruinChangedSFX;
+    public AudioClip runeGainSFX;
     public AudioClip exchangeAshOfWarSFX;
 
     private GameObject lastSelectedObject;
@@ -82,7 +83,7 @@ public class PlayerUIManager : MonoBehaviour
         if (clip == null || uiAudioSource == null)
             return;
 
-        uiAudioSource.PlayOneShot(clip);
+        uiAudioSource.PlayOneShot(clip, WorldSoundFXManager.GetSFXVolume(clip));
     }
 
     private int lastMenuCloseFrame = -1;

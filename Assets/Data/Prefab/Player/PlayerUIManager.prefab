@@ -815,6 +815,7 @@ MonoBehaviour:
   equipSFX: {fileID: 8300000, guid: 36a2ea8c231f2fd4ba7c14d52f3140da, type: 3}
   unequipSFX: {fileID: 8300000, guid: 81a78941560925248a4d90059a445b7e, type: 3}
   ruinChangedSFX: {fileID: 8300000, guid: a14728eee2683194b95e3124fd869169, type: 3}
+  runeGainSFX: {fileID: 8300000, guid: 10e8f408141f4e18a96831164844a935, type: 3}
   exchangeAshOfWarSFX: {fileID: 8300000, guid: 4680bc58cd5bd054a801c799e8102b49, type: 3}
 --- !u!223 &6243521782692426510
 Canvas:
@@ -2907,6 +2908,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1631adf080385e44bba4568060a4efd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  locationName: Forgotten Dungeon
+  locationSFX: {fileID: 8300000, guid: 360756f9bbcb4b6da20399b942324146, type: 3}
   messagePopUpGameObject: {fileID: 7680756227591159165}
   messagePopUpText: {fileID: 8163164336397331277}
   itemPopUpGameObject: {fileID: 8964857779213618126}

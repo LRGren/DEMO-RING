@@ -58,7 +58,8 @@ public class PlayerSoundFXManager : CharacterSoundFXManager
 
         // Share the ground sound's pitch without changing it again for this step.
         if (clip)
-            movementAudioSource.PlayOneShot(clip, (armored ? armoredStepVolume : unarmoredStepVolume) * volumeMultiplier);
+            movementAudioSource.PlayOneShot(clip, WorldSoundFXManager.GetSFXVolume(clip,
+                (armored ? armoredStepVolume : unarmoredStepVolume) * volumeMultiplier));
     }
 
     public override void PlayBlockSFX()

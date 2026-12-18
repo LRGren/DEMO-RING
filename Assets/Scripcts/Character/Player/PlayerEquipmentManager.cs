@@ -1286,6 +1286,12 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
         return weapon.weaponClass == WeaponClass.CurvedSword
             || weapon.weaponClass == WeaponClass.StraightSword
             || weapon.weaponClass == WeaponClass.Greatsword
+            || weapon.weaponClass == WeaponClass.Rapier
+            || weapon.weaponClass == WeaponClass.Axe
+            || weapon.weaponClass == WeaponClass.GreatAxe
+            || weapon.weaponClass == WeaponClass.Hammer
+            || weapon.weaponClass == WeaponClass.LightShield
+            || weapon.weaponClass == WeaponClass.MediumShield
             || weapon.weaponClass == WeaponClass.ColossalSword;
     }
 

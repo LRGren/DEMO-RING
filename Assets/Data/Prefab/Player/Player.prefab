@@ -61628,6 +61628,8 @@ MonoBehaviour:
   jumpingForwardSpeed: 5
   freeFallSpeed: 2
   lateJumpAttackWindow: 0.55
+  minLandingAirTime: 0.15
+  heavyLandingAirTime: 0.95
   dodgeStaminaCost: 25
 --- !u!114 &2031708461828761784
 MonoBehaviour:
@@ -61878,17 +61880,6 @@ MonoBehaviour:
   - {fileID: 8300000, guid: c39ba448713aff147bdc2b9b4126b1d8, type: 3}
   - {fileID: 8300000, guid: 9ef3f6cb1b48c67419812b50793d9da6, type: 3}
   attackGrunts: []
-  unarmoredStepSFX:
-  - {fileID: 8300000, guid: c916ae365e3d4e92aa5b6144dfc08b8e, type: 3}
-  - {fileID: 8300000, guid: 8b562579dbbe4349bbcacc65679bdf57, type: 3}
-  - {fileID: 8300000, guid: b1d5420da3e942758515212fef569cf2, type: 3}
-  unarmoredStepVolume: 0.085
-  armoredStepSFX:
-  - {fileID: 8300000, guid: 15eeaa7a00164b119d9d065d3a124651, type: 3}
-  - {fileID: 8300000, guid: e7ffc6daed964a49b0ad0fc13b82b82f, type: 3}
-  - {fileID: 8300000, guid: 7a3e0381c6c04d1f94336e5d258af535, type: 3}
-  - {fileID: 8300000, guid: fd860764fad040af90c695f30e91697d, type: 3}
-  armoredStepVolume: 0.23
   footstepSFX:
   - {fileID: 8300000, guid: 39710c265baf4963874d2a014736cc6e, type: 3}
   footstepSFXGrass:
@@ -61902,7 +61893,22 @@ MonoBehaviour:
   restoreSiteOfGraceSFX: {fileID: 8300000, guid: 3019f0ef412825045a9160a4cc3900cf,
     type: 3}
   flaskDrinkSFX: {fileID: 0}
-  audioSource: {fileID: 6761140775019134779}
+  combatAudioSource: {fileID: 0}
+  movementAudioSource: {fileID: 0}
+  voiceAudioSource: {fileID: 0}
+  magicAudioSource: {fileID: 0}
+  interactionAudioSource: {fileID: 0}
+  unarmoredStepSFX:
+  - {fileID: 8300000, guid: c916ae365e3d4e92aa5b6144dfc08b8e, type: 3}
+  - {fileID: 8300000, guid: 8b562579dbbe4349bbcacc65679bdf57, type: 3}
+  - {fileID: 8300000, guid: b1d5420da3e942758515212fef569cf2, type: 3}
+  unarmoredStepVolume: 0.085
+  armoredStepSFX:
+  - {fileID: 8300000, guid: 15eeaa7a00164b119d9d065d3a124651, type: 3}
+  - {fileID: 8300000, guid: e7ffc6daed964a49b0ad0fc13b82b82f, type: 3}
+  - {fileID: 8300000, guid: 7a3e0381c6c04d1f94336e5d258af535, type: 3}
+  - {fileID: 8300000, guid: fd860764fad040af90c695f30e91697d, type: 3}
+  armoredStepVolume: 0.23
 --- !u!114 &6251675675731569420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61942,7 +61948,7 @@ CharacterController:
   m_Height: 1.8
   m_Radius: 0.23
   m_SlopeLimit: 45
-  m_StepOffset: 0.5
+  m_StepOffset: 0.35
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 1, z: 0}

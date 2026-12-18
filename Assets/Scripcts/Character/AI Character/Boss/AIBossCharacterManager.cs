@@ -158,6 +158,7 @@ public class AIBossCharacterManager : AICharacterManager
 
     public override IEnumerator ProcessDeathEvent(bool manuallySelectedDeathAnimation = false)
     {
+        ScheduleGoldRewards();
         PlayerUIManager.instance.playerUIPopUpManager.SendBossDefeatedPopUp("GREAT FOE FELLED");
 
         if (IsOwner)

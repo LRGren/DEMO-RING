@@ -148,6 +148,13 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
+      - time: 0.21410714
+        functionName: PlayWeaponSwingSFX
+        data:
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
       - time: 0.23214286
         functionName: DisableRotate
         data:
@@ -176,7 +183,7 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.46428571
+      - time: 0.39285714
         functionName: EnableDoCombo
         data:
         objectReferenceParameter: {instanceID: 0}

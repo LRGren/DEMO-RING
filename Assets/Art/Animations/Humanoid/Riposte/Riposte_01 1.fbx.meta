@@ -60,7 +60,14 @@ ModelImporter:
       mirror: 0
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
       curves: []
-      events: []
+      events:
+      - time: 0.07894737
+        functionName: PlayCriticalStrikeSFX
+        data:
+        objectReferenceParameter: {fileID: 8300000, guid: 72be8eb7c7df4a01acfca796ca25f5b7, type: 3}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
       transformMask: []
       maskType: 3
       maskSource: {instanceID: 0}

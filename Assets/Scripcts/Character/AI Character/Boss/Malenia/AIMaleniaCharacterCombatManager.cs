@@ -184,7 +184,7 @@ public class AIMaleniaCharacterCombatManager : AIBossCharacterCombatManager
         network.currentHealth.Value = Mathf.Max(0, network.currentHealth.Value - damage);
         Vector3 hitPoint = grabbedChest != null ? grabbedChest.position : player.transform.position;
         player.characterEffectsManager.PlayCriticalBloodSplatterVFX(hitPoint);
-        player.characterSoundFXManager.PlayCriticalSrikeSoundFX();
+        player.characterSoundFXManager.PlaySoundFX(WorldSoundFXManager.instance.throwImpactSFX, randomizePitch: false);
     }
 
     private void LateUpdate()

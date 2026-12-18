@@ -35,6 +35,7 @@ public class CharacterSoundFXManager : MonoBehaviour
 
     [Header("Audio Sources")]
     public AudioSource combatAudioSource;
+    private AudioSource criticalAudioSource;
     public AudioSource movementAudioSource;
     public AudioSource voiceAudioSource;
     public AudioSource magicAudioSource;
@@ -95,7 +96,7 @@ public class CharacterSoundFXManager : MonoBehaviour
             source.pitch += UnityEngine.Random.Range(-randomPitchRange, randomPitchRange);
         }
 
-        source.PlayOneShot(soundFX, volume);
+        source.PlayOneShot(soundFX, WorldSoundFXManager.GetSFXVolume(soundFX, volume));
     }
 
     public virtual void PlayJumpSFX()
@@ -114,6 +115,23 @@ public class CharacterSoundFXManager : MonoBehaviour
     {
         PlaySoundFX(WorldSoundFXManager.instance.rollSFX, source: movementAudioSource);
     }
+
+    public bool DeathAnimationStarted { get; private set; }
+
+    public void PlayDeathSFX(AnimationEvent evt)
+    {
+        // A restored corpse starts on the last frame, not at the moment of death.
+        if (DeathAnimationStarted || (evt.isFiredByAnimator && evt.animatorStateInfo.normalizedTime >= 1f))
+            return;
+
+        DeathAnimationStarted = true;
+        if (WorldSoundFXManager.instance)
+        {
+            PlaySoundFX(WorldSoundFXManager.instance.deathSFX, 0.8f, false);
+        }
+    }
+
+    public void ResetDeathSFX() => DeathAnimationStarted = false;
 
     public virtual void PlayDamageGruntSFX()
     {
@@ -145,9 +163,16 @@ public class CharacterSoundFXManager : MonoBehaviour
         PlaySoundFX(WorldSoundFXManager.instance.stanceBreakSFX, source: combatAudioSource);
     }
 
-    public virtual void PlayCriticalSrikeSoundFX()
+    // Animation event on the attacker. Each clip includes both the strike and withdrawal.
+    public void PlayCriticalStrikeSFX(AudioClip timingVariant)
     {
-        PlaySoundFX(WorldSoundFXManager.instance.criticalStrikeSFX, randomizePitch: false, source: combatAudioSource);
+        var clip = timingVariant != null ? timingVariant : WorldSoundFXManager.instance.criticalStrikeSFX;
+        if (!criticalAudioSource)
+        {
+            criticalAudioSource = CreateAudioSource(combatAudioSource.outputAudioMixerGroup);
+            criticalAudioSource.minDistance = 4f;
+        }
+        PlaySoundFX(clip, randomizePitch: false, source: criticalAudioSource);
     }
 
     public virtual void PlayBlockSFX()

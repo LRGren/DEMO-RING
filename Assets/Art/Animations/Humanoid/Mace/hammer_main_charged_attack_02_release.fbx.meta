@@ -148,6 +148,13 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
+      - time: 0.18627118
+        functionName: PlayWeaponSwingSFX
+        data:
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 1
+        messageOptions: 0
       - time: 0.20338983
         functionName: DisableRotate
         data:
@@ -176,7 +183,7 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.62711864
+      - time: 0.38983051
         functionName: EnableDoCombo
         data:
         objectReferenceParameter: {instanceID: 0}
@@ -226,6 +233,13 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
+      - time: 0.21717392
+        functionName: PlayWeaponSwingSFX
+        data:
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 1
+        messageOptions: 0
       - time: 0.23913043
         functionName: DisableRotate
         data:
@@ -254,7 +268,7 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.7826087
+      - time: 0.45652174
         functionName: EnableDoCombo
         data:
         objectReferenceParameter: {instanceID: 0}

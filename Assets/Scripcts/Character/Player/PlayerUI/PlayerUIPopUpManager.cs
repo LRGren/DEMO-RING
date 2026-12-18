@@ -6,6 +6,62 @@ using TMPro;
 
 public class PlayerUIPopUpManager : MonoBehaviour
 {
+    [Header("Location")]
+    [SerializeField] private string locationName = "Forgotten Dungeon";
+    [SerializeField] private AudioClip locationSFX;
+    private TextMeshProUGUI locationTitle;
+    private Coroutine locationRoutine;
+
+    public void HideLocation()
+    {
+        if (locationRoutine != null) StopCoroutine(locationRoutine);
+        locationRoutine = null;
+        if (locationTitle) locationTitle.gameObject.SetActive(false);
+    }
+
+    public void ShowLocation()
+    {
+        HideLocation();
+        locationRoutine = StartCoroutine(RevealLocation());
+    }
+
+    private IEnumerator RevealLocation()
+    {
+        yield return null;
+        var ui = PlayerUIManager.instance;
+        var loading = ui.playerUILoadingScreenManager;
+        while (loading && loading.loadingScreen && loading.loadingScreen.activeInHierarchy)
+            yield return null;
+
+        if (!locationTitle)
+        {
+            locationTitle = new GameObject("Location Title", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+            var rect = locationTitle.rectTransform;
+            rect.SetParent(transform, false);
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.72f);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = new Vector2(1200f, 110f);
+            locationTitle.font = bossDefeatedPopUpText.font;
+            locationTitle.fontSize = 60f;
+            locationTitle.characterSpacing = 5f;
+            locationTitle.alignment = TextAlignmentOptions.Center;
+            locationTitle.color = new Color(1f, 0.94f, 0.8f);
+            locationTitle.raycastTarget = false;
+            locationTitle.outlineWidth = 0.12f;
+        }
+
+        locationTitle.text = locationName;
+        locationTitle.gameObject.SetActive(true);
+        ui.PlayUISoundFX(locationSFX);
+        for (float t = 0; t < 3.6f; t += Time.unscaledDeltaTime)
+        {
+            locationTitle.alpha = Mathf.SmoothStep(0f, 1f, Mathf.Min(t / 0.45f, (3.6f - t) / 0.8f));
+            yield return null;
+        }
+        locationTitle.gameObject.SetActive(false);
+        locationRoutine = null;
+    }
+
     [Header("Message Pop Up")]
     [SerializeField] private GameObject messagePopUpGameObject;
     [SerializeField] private TextMeshProUGUI messagePopUpText;

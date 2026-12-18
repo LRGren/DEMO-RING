@@ -130,7 +130,6 @@ public class CharacterCombatManager : NetworkBehaviour
     public void ApplyCriticalDamage()
     {
         characterManager.characterEffectsManager.PlayCriticalBloodSplatterVFX(lockOnTransform.position);
-        characterManager.characterSoundFXManager.PlayCriticalSrikeSoundFX();
 
         if (characterManager.IsOwner)
         {
